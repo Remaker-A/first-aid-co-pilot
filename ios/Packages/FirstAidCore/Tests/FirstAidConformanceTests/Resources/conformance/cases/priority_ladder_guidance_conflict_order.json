@@ -1,0 +1,64 @@
+{
+  "case_id": "priority_ladder_guidance_conflict_order",
+  "description": "GUIDANCE_CONFLICT_PRIORITY_ORDER must be strictly decreasing, and every arbitration source must map to the documented rank.",
+  "expected": {
+    "default_rank": 10,
+    "order": [
+      "RULE_CRITICAL_CORRECTION",
+      "STATE_MACHINE_CRITICAL",
+      "RULE_FLOW_FAST_PATH",
+      "GEMMA_AUTONOMY",
+      "GEMMA_REWORD",
+      "DETERMINISTIC_FALLBACK"
+    ],
+    "ranks": [
+      {
+        "name": "RULE_CRITICAL_CORRECTION",
+        "rank": 60
+      },
+      {
+        "name": "STATE_MACHINE_CRITICAL",
+        "rank": 50
+      },
+      {
+        "name": "RULE_FLOW_FAST_PATH",
+        "rank": 40
+      },
+      {
+        "name": "GEMMA_AUTONOMY",
+        "rank": 30
+      },
+      {
+        "name": "GEMMA_REWORD",
+        "rank": 20
+      },
+      {
+        "name": "DETERMINISTIC_FALLBACK",
+        "rank": 10
+      }
+    ],
+    "source_ranks": {
+      "gemma_agent": 20,
+      "gemma_autonomy": 30,
+      "gemma_fallback": 10,
+      "rule_fast_path": 40,
+      "rule_feedback_critical": 60,
+      "rule_flow_fast_path": 40,
+      "state_machine": 10,
+      "state_machine_critical": 50
+    },
+    "strictly_decreasing": true,
+    "unknown_source_rank": 10
+  },
+  "kind": "priority_ladder",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "guidance_arbitration"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "action": {
+    "action_id": "act_fixture_cpr_haptic_stop",
+    "haptic": {
+      "enabled": false
+    },
+    "intent": "stop_cpr_loop",
+    "log_event": {
+      "detail": "stop_metronome",
+      "intent": "stop_cpr_loop",
+      "log_event_id": "log_fixture_cpr_haptic_stop",
+      "metadata": {
+        "fixture": true
+      },
+      "reason_codes": [
+        "handover_started"
+      ],
+      "schema_version": "log_event.v0.1",
+      "session_id": "sess_android_fixture",
+      "source": "state_machine",
+      "stage": "S9_HANDOVER",
+      "timestamp": "2026-06-03T20:31:00+08:00",
+      "type": "cpr_haptic"
+    },
+    "min_interval_ms": 0,
+    "priority": "normal",
+    "reason_codes": [
+      "handover_started"
+    ],
+    "schema_version": "guidance_action.v0.1",
+    "session_id": "sess_android_fixture",
+    "source": "state_machine",
+    "stage": "S9_HANDOVER",
+    "throttle_key": "cpr.metronome",
+    "timestamp": "2026-06-03T20:31:00+08:00",
+    "tool_actions": [
+      {
+        "requires_user_confirmation": false,
+        "type": "stop_haptic_metronome"
+      }
+    ],
+    "ttl_ms": 5000,
+    "tts": {
+      "interrupt_policy": "queue",
+      "speed": "normal",
+      "text": "可以停止按压了，急救员接手。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "停止按压",
+      "primary_button": null,
+      "quality_score": null,
+      "secondary_text": "急救员已接手",
+      "status_tags": [
+        "停止",
+        "交接"
+      ]
+    },
+    "visual_overlay": null
+  },
+  "case_id": "dispatch_04_cpr_haptic_stop",
+  "description": "Dispatch fixture 04_cpr_haptic_stop.json: covers ui, tts, haptic_stop.",
+  "expected": {
+    "channels": [
+      "ui",
+      "tts",
+      "haptic"
+    ],
+    "deliveries": [
+      {
+        "channel": "ui",
+        "payload": {
+          "banner": "info",
+          "fallback": false,
+          "fallback_reason": null,
+          "main_text": "停止按压",
+          "primary_button": null,
+          "quality_score": null,
+          "secondary_text": "急救员已接手",
+          "status_tags": [
+            "停止",
+            "交接"
+          ],
+          "visual_overlay": null
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tts",
+        "payload": {
+          "interrupt_policy": "queue",
+          "mode": "queue",
+          "priority": "normal",
+          "speed": "normal",
+          "text": "可以停止按压了，急救员接手。",
+          "tone": "calm_firm"
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "haptic",
+        "command": "stop",
+        "payload": {
+          "bpm": null,
+          "command": "stop",
+          "pattern": null,
+          "running": false,
+          "was_running": false
+        },
+        "status": "delivered"
+      }
+    ],
+    "expected_android_channels": [
+      "ui",
+      "tts",
+      "haptic",
+      "log"
+    ],
+    "fallback": false,
+    "unknown_intent": false,
+    "warnings": []
+  },
+  "kind": "dispatch_only",
+  "schema_version": "firstaid_conformance.v1",
+  "source_fixture": "android/app/src/main/assets/fixtures/04_cpr_haptic_stop.json",
+  "tags": [
+    "dispatch",
+    "ui",
+    "tts",
+    "haptic_stop"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "routing_observation_scene_safe",
+  "description": "Observation fact: \"周围安全\" at S1_SCENE_SAFE.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "scene_safe",
+          "intent_raw": "scene_safe",
+          "rule_index": 1,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "scene_safe",
+      "intent_raw": "scene_safe",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "scene_safe",
+      "intent_raw": "scene_safe",
+      "needs_clarification": false,
+      "slots": {
+        "scene_safe": {
+          "confidence": 0.9,
+          "value": true
+        }
+      },
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S1_SCENE_SAFE",
+    "transcript": "周围安全"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "observation"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

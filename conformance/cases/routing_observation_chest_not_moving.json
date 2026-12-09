@@ -1,0 +1,52 @@
+{
+  "case_id": "routing_observation_chest_not_moving",
+  "description": "Observation fact: \"胸口没有起伏\" at S3_CHECK_BREATHING.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "no_normal_breathing",
+          "intent_raw": "no_normal_breathing",
+          "rule_index": 5,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "no_normal_breathing",
+      "intent_raw": "no_normal_breathing",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "no_normal_breathing",
+      "intent_raw": "no_normal_breathing",
+      "needs_clarification": false,
+      "slots": {
+        "normal_breathing": {
+          "confidence": 0.9,
+          "value": false
+        }
+      },
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S3_CHECK_BREATHING",
+    "transcript": "胸口没有起伏"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "observation"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

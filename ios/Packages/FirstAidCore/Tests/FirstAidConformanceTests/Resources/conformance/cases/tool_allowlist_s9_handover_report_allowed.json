@@ -1,0 +1,94 @@
+{
+  "candidate": {
+    "intent": "state_tool_probe",
+    "priority": "normal",
+    "source": "state_machine",
+    "stage": "S9_HANDOVER",
+    "tool_actions": [
+      {
+        "requires_user_confirmation": false,
+        "type": "generate_handover_report"
+      }
+    ],
+    "tts": {
+      "text": "继续按提示操作。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "继续",
+      "secondary_text": ""
+    }
+  },
+  "case_id": "tool_allowlist_s9_handover_report_allowed",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "Report generation is an S9 tool.",
+  "expected": {
+    "action": {
+      "haptic": null,
+      "intent": "state_tool_probe",
+      "log_event": {
+        "detail": "state_tool_probe",
+        "type": "state_tool_probe"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [],
+      "session_id": "sess_unknown",
+      "source": "state_machine",
+      "stage": "S9_HANDOVER",
+      "throttle_key": "state_tool_probe",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": [
+        {
+          "requires_user_confirmation": false,
+          "type": "generate_handover_report"
+        }
+      ],
+      "tool_actions": [
+        {
+          "requires_user_confirmation": false,
+          "type": "generate_handover_report"
+        }
+      ],
+      "ttl_ms": 5000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "继续按提示操作。",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "继续",
+        "primary_action": null,
+        "quality_score": null,
+        "secondary_text": "",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "ok": true,
+    "rejected_action": null,
+    "violations": []
+  },
+  "kind": "validate_action",
+  "schema_version": "firstaid_conformance.v1",
+  "state": {
+    "current_stage": "S9_HANDOVER"
+  },
+  "tags": [
+    "action_validator",
+    "tool_allowlist"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

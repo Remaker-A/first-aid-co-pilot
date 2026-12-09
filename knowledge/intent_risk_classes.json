@@ -1,0 +1,91 @@
+{
+  "schema_version": "intent_risk_classes.v1",
+  "knowledge_version": "adult_cpr_mvp_2026_05_30",
+  "language": "zh-CN",
+  "description": "每个意图『判错』的临床代价分级。两处消费：L0 的非断言护栏用它决定该降级谁；L1 的阶段答案打分器用它选阈值。放宽召回在急救里只有两个方向是危险的——对还在呼吸/还有反应的人做 CPR，以及对还需要按压的人停手。这张表就是把这两个方向单独圈出来，其余一律放宽。",
+  "consumers": [
+    "FirstAidRouting/TranscriptNormalizer.swift（护栏命中后该降级哪些意图）",
+    "FirstAidRouting/StageAnswerScorer.swift（每个候选用哪个阈值）"
+  ],
+  "class_order": ["fact_critical", "fact_funnel", "fact_gated", "fact_conservative", "clarification", "question"],
+  "class_order_why": "JSON 对象在 Swift 的 [String: JSONValue] 里是无序的，而 intent_patterns 的兜底匹配对顺序敏感。显式给出顺序，让两端的查表结果可复现。加载时会校验各 class 的 intents 集合互不相交。",
+  "fields": {
+    "threshold": "L1 打分器采纳该意图所需的最低分。",
+    "requires_not_hedged": "命中犹豫标记（nlu_slots.json escalation_markers.uncertain）时是否拒绝提交。",
+    "blocked_by_nonassertive_guards": "命中 transcript_normalization.json 的 nonassertive_guards 时是否拒绝提交。"
+  },
+  "classes": {
+    "fact_critical": {
+      "threshold": 0.78,
+      "requires_not_hedged": true,
+      "blocked_by_nonassertive_guards": true,
+      "why": "判错会**开始**或**停止**胸外按压的事实。两个方向都致命：把在呼吸的人判成无呼吸 → 对活人按压；把无呼吸的人判成有呼吸、或把按压中的人判成已恢复 → 撤掉唯一有效的干预。0.78 沿用 nlu_slots.json 的 cpr_trigger_floor，不新造数字。scene_safe 也在这一档：它的误判伤的是施救者本人。",
+      "intents": [
+        "no_normal_breathing",
+        "normal_breathing",
+        "agonal_breathing",
+        "patient_responsive",
+        "emergency_called",
+        "paramedics_arrived",
+        "signs_of_life",
+        "patient_recovered",
+        "scene_safe"
+      ]
+    },
+    "fact_funnel": {
+      "threshold": 0.7,
+      "requires_not_hedged": false,
+      "blocked_by_nonassertive_guards": true,
+      "why": "只把判断漏斗往前推一格，既不开始也不停止按压。patient_unresponsive 的下一步是『看他的胸口』——一个观察动作。所以这里**刻意允许犹豫措辞**：『他好像没什么反应』必须能推进到 S3，卡在 S2 反复追问才是现场最常见的失败模式。真正的把关在 S3。",
+      "intents": ["patient_unresponsive"]
+    },
+    "fact_gated": {
+      "threshold": 0.6,
+      "requires_not_hedged": false,
+      "blocked_by_nonassertive_guards": true,
+      "why": "S6 的『开始按压』确认闸。骤停判定在上游已经做完，误判的唯一代价是早一步起播节拍器；而确认闸本来就被设计成一个词就能过（docs/live_speech_test_flow.md §4.1），按 fact_critical 收严反而是退步。仍然必须被疑问/否定护栏挡住：『准备好了吗』和『我还没准备好』都不是就绪声明。",
+      "intents": ["continue_cpr"]
+    },
+    "fact_conservative": {
+      "threshold": 0.6,
+      "requires_not_hedged": false,
+      "blocked_by_nonassertive_guards": true,
+      "why": "误触发会让流程更保守：留在原地、去 S8 但继续按压、或者再问一次。误判代价低，阈值放中等。",
+      "intents": [
+        "scene_unsafe",
+        "aed_available",
+        "step_done",
+        "compressions_reported"
+      ]
+    },
+    "clarification": {
+      "threshold": 0.6,
+      "requires_not_hedged": false,
+      "blocked_by_nonassertive_guards": false,
+      "why": "『再问一次』本身。**必须**不受非断言护栏和犹豫标记限制，否则逻辑是循环的：护栏之所以命中，正是因为这句话不确定；再用不确定去否掉『我不确定』这个结论，结果就只剩静音。而护栏命中后的降级目标恰恰就是这一档（IntentResolver+ParaphraseRecovery.clarificationIntent 从 nlu_slots.json 取 clarify_*），所以它必须可达。误判代价 = 多问一句。",
+      "intents": ["clarify_breathing", "clarify_response"]
+    },
+    "question": {
+      "threshold": 0.55,
+      "requires_not_hedged": false,
+      "blocked_by_nonassertive_guards": false,
+      "why": "被动问答。误判的最坏后果是多播一句本来就正确的固定安全话术，既不改 stage 也不改按压节奏。所以召回放得最开，而且**不受非断言护栏限制**——提问本身就是疑问句，用疑问护栏去挡它是自相矛盾。",
+      "intent_patterns": ["^ask_[a-z0-9_]+$"],
+      "intents": [
+        "ask_next_step",
+        "ask_can_stop",
+        "ask_cpr_quality",
+        "ask_aed_help",
+        "ask_aed_cpr_alternation",
+        "ask_emergency_call",
+        "ask_breathing_check"
+      ]
+    }
+  },
+  "default_class": "fact_conservative",
+  "guard_notes": [
+    "既有的 isUncertainBreathingClaim（UNCERTAINTY / POLAR_QUESTION / CONTRASTIVE_NEGATION 三条，仅对 no_normal_breathing 生效）保持原样不动。它是关于**呼吸语义**的专用护栏，agonal_breathing 被刻意排除在外——src/voice/intentResolver.js:20-23 的注释说明了原因：濒死呼吸靠『偶尔喘一下』这类具体观察表达，不会被疑问句误匹配，降级它会延误 CPR。",
+    "本表配套的 nonassertive_guards 是关于**句子语气**的，不是关于呼吸语义的：疑问、条件、时间对比、双重否定、自我修正、否定的动作、主观担忧、主语转移。这一层对所有 fact_* 类一律生效，包括 agonal_breathing——一句疑问或条件语气的濒死呼吸描述同样不是断言。",
+    "护栏命中后的降级目标：该 stage 的 allowed_intents 里若有澄清意图（S3 的 clarify_breathing）就降级为它；没有就降级为空意图，由 L3 澄清追问出声再问一次。**绝不能是静音**。"
+  ]
+}

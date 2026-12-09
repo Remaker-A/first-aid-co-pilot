@@ -1,0 +1,47 @@
+{
+  "case_id": "routing_paramedics_arrived_medics_arrived",
+  "description": "\"医护人员赶到了\" is a real arrival: paramedics_arrived.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "paramedics_arrived",
+          "intent_raw": "paramedics_arrived",
+          "rule_index": 18,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "paramedics_arrived",
+      "intent_raw": "paramedics_arrived",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "paramedics_arrived",
+      "intent_raw": "paramedics_arrived",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "医护人员赶到了"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "paramedics"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

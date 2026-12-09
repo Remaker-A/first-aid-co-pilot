@@ -76,7 +76,7 @@ Execution    is Android-driven —— UI / 语音 / 节拍 / 工具调用由 And
 | 负责      | 阶段切换、用户提问、安抚、报告生成                 | 节拍、按压中断、频率、手位、手臂姿势           |
 | 驱动      | 状态机 + Gemma                       | 感知模型 + RuleFeedbackEngine 规则 |
 | 是否等 LLM | 可短超时调用 Gemma，超时即回退模板              | 绝不等 LLM，即时反馈                 |
-| 典型延迟    | 关键路径 p95 < 1000ms / 开放问答 < 2500ms | ~500ms，与单轮服务消息解耦             |
+| 典型延迟    | 关键路径 p95 < 1000ms / 开放问答 < 3000ms | ~500ms，与单轮服务消息解耦             |
 
 
 设计取舍：CPR 按压过程中的高频反馈不能等待 LLM 推理，因此由规则与感知直接生成 GuidanceAction；Gemma 只在状态切换、提问、安抚、报告时介入。这保证了 Gemma 是"增强驱动"而非"单点故障"。
@@ -219,6 +219,8 @@ DecisionFrame 是喂给 Gemma 的受控上下文：current_stage + allowed_inten
 
 **(E) 呼吸 NLU 兜底**：优先走 EdgeTinyNluResolver / TFLite 文本嵌入分类，Gemma NLU 仅在 regex + 拼音都 miss 后异步纠正。
 
+> 当前 MVP 中 `.tflite` 嵌入模型尚未生成（见 `docs/edge_breathing_nlu_runbook.md`），实际运行路径为规则分类器兜底。
+
 设计护栏：
 
 - 独占单一 OnDeviceGemmaDriver（generate() 加 Mutex 串行）
@@ -350,7 +352,7 @@ CPR 按压质量识别基于 MediaPipe Pose：
 
 ### 10.1 测试规模
 
-test/ 下共 34 个测试文件，全部基于 Node.js 内置 node:test，可离线快速回归：
+test/ 下共 37 个测试文件，全部基于 Node.js 内置 node:test，可离线快速回归：
 
 
 | 主题                      | 验证重点                                                  |
@@ -397,7 +399,7 @@ test/ 下共 34 个测试文件，全部基于 Node.js 内置 node:test，可离
 | Android     | Kotlin · Jetpack Compose · MVVM · Coroutine/StateFlow · CameraX      |
 | Android SDK | compileSdk 35, minSdk 26, targetSdk 35, AGP 8.7.3, Kotlin 2.0.21     |
 | 协议          | PerceptionEvent / SessionState / GuidanceAction（Node 与 Android 共享契约） |
-| 测试          | 34 个 node:test 文件 + Android JVM 单元测试 + 端侧四功能套件 + 真机验收                |
+| 测试          | 37 个 node:test 文件 + Android JVM 单元测试 + 端侧四功能套件 + 真机验收                |
 
 
 ---
@@ -411,6 +413,9 @@ test/ 下共 34 个测试文件，全部基于 Node.js 内置 node:test，可离
 - E2B 模型对复杂多轮对话能力有限（通过 DecisionFrame 的 facts 间接传递上下文）
 - 当前仅覆盖成人疑似心脏骤停 CPR（MVP 范围）
 - 节拍器用 AudioTrack 实现，不是真正的触觉反馈
+- 长会话（>30分钟）存在事件 TTL 过期风险，可能导致教练中途静音（修复中）
+- 视觉按压检测在极端相机噪声下可能产生幻影按压计数，抑制中断提示（修复中）
+- 纠错冷却（min_interval_ms）机制正在实现中，当前版本可能在高频视觉帧下重复播报同一纠正
 
 **未来规划：**
 

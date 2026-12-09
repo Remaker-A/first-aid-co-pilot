@@ -1,0 +1,68 @@
+<style>
+  .apple-wrap{max-width:980px;margin:0 auto}.apple-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+  .apple-option{padding:15px;border-radius:27px;border:1px solid rgba(255,255,255,.12);background:rgba(12,14,19,.72);cursor:pointer;transition:.22s}.apple-option:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.38)}.apple-option.selected{outline:3px solid #0a84ff;background:rgba(10,132,255,.10)}
+  .iphone{position:relative;width:350px;height:680px;margin:0 auto;overflow:hidden;border-radius:49px;border:9px solid #000;background:#15171a;box-shadow:0 32px 70px rgba(0,0,0,.42),inset 0 0 0 1px #42444b;color:white;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
+  .iphone .island{position:absolute;z-index:10;top:10px;left:50%;transform:translateX(-50%);width:113px;height:30px;border-radius:20px;background:#000}
+  .camera-a{position:absolute;inset:0;background:radial-gradient(ellipse at 53% 46%,#66726d 0 13%,#3a4645 14% 27%,#222a2c 28% 50%,#11151a 75%);filter:saturate(.65)}
+  .camera-a:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.52),transparent 20%,transparent 63%,rgba(0,0,0,.68))}
+  .topline{position:absolute;z-index:8;top:54px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}.topline h4{margin:0;font-size:17px;letter-spacing:-.02em}.topline small{display:block;margin-top:2px;color:rgba(255,255,255,.62);font-size:10px;font-weight:500}
+  .seg{display:flex;padding:2px;border-radius:10px;background:rgba(0,0,0,.34);backdrop-filter:blur(18px);font-size:9px;color:rgba(255,255,255,.55)}.seg span{padding:6px 8px}.seg b{padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.18);box-shadow:0 1px 3px rgba(0,0,0,.2);color:#fff}
+  .quiet-status{position:absolute;z-index:8;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;padding:7px 10px;border-radius:999px;background:rgba(15,15,17,.45);backdrop-filter:blur(18px);font-size:10px;font-weight:600;color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.10)}.status-dot{width:6px;height:6px;border-radius:50%;background:#30d158;box-shadow:0 0 7px rgba(48,209,88,.65)}
+  .skeleton-a{position:absolute;z-index:5;left:40px;top:150px;width:270px;height:340px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+  .measure-pill{position:absolute;z-index:7;top:343px;left:50%;transform:translateX(-50%);padding:7px 10px;border-radius:999px;background:rgba(242,242,247,.92);color:#111;font-size:11px;font-weight:700;box-shadow:0 5px 15px rgba(0,0,0,.28)}.measure-pill small{font-weight:600;color:#666;margin-left:3px}
+  .sheet-a{position:absolute;z-index:8;left:13px;right:13px;bottom:13px;padding:18px 18px 15px;border-radius:28px;background:rgba(25,25,28,.76);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(28px) saturate(150%);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .sheet-head{display:flex;justify-content:space-between;align-items:flex-start}.sheet-label{color:rgba(255,255,255,.58);font-size:10px;font-weight:600}.sheet-value{font-size:38px;line-height:1;margin:5px 0 0;letter-spacing:-.05em;font-weight:650}.sheet-value span{font-size:14px;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.62)}.demo-label{padding:4px 6px;border-radius:6px;background:rgba(255,159,10,.14);color:#ffb340;font-size:8px;font-weight:700}
+  .wave-a{margin:13px 0 9px;width:100%;height:42px}.stats-a{display:grid;grid-template-columns:repeat(3,1fr);padding-top:11px;border-top:1px solid rgba(255,255,255,.09)}.stat-a{text-align:center}.stat-a:first-child{text-align:left}.stat-a:last-child{text-align:right}.stat-a small{display:block;color:rgba(255,255,255,.46);font-size:8px;margin-bottom:4px}.stat-a b{font-size:13px;font-weight:600}
+  .caption{padding:14px 5px 2px}.caption h3{margin:0 0 6px;font-size:17px}.caption p{margin:0;color:#99a4b5;font-size:12px;line-height:1.5}.recommended{display:inline-block;margin-left:6px;padding:3px 6px;border-radius:999px;background:#0a84ff;color:white;font-size:8px;vertical-align:2px}
+  /* visionOS direction */
+  .camera-b{position:absolute;inset:0;background:radial-gradient(circle at 50% 43%,rgba(79,160,174,.52),transparent 27%),radial-gradient(circle at 34% 33%,#51505b,transparent 28%),linear-gradient(145deg,#40474d,#151b21 67%);filter:saturate(.7)}
+  .orb{position:absolute;z-index:3;left:32px;right:32px;top:125px;height:370px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:radial-gradient(circle at 43% 36%,rgba(255,255,255,.15),rgba(120,190,220,.08) 35%,rgba(10,20,32,.18) 70%);box-shadow:inset 0 0 55px rgba(255,255,255,.05),0 18px 45px rgba(0,0,0,.23);backdrop-filter:blur(5px)}
+  .rings{position:absolute;z-index:4;left:72px;top:175px;width:207px;height:275px;border-radius:50%;border:1px solid rgba(100,210,255,.25);transform:rotate(-4deg)}.rings:before,.rings:after{content:"";position:absolute;border-radius:50%;inset:30px;border:1px solid rgba(175,145,255,.25)}.rings:after{inset:64px;border-color:rgba(255,255,255,.23)}
+  .skeleton-b{position:absolute;z-index:6;left:61px;top:170px;width:230px;height:290px;filter:drop-shadow(0 0 8px rgba(255,255,255,.24))}
+  .float-card{position:absolute;z-index:8;border:1px solid rgba(255,255,255,.2);background:rgba(245,245,250,.13);backdrop-filter:blur(26px) saturate(145%);box-shadow:0 9px 28px rgba(0,0,0,.26);color:#fff}.float-one{left:18px;right:18px;bottom:22px;border-radius:24px;padding:15px}.float-chip{position:absolute;top:108px;right:17px;border-radius:15px;padding:9px 11px;font-size:9px}.float-chip b{display:block;font-size:15px;margin-top:2px}.float-row{display:flex;align-items:center;justify-content:space-between}.float-row strong{font-size:28px;letter-spacing:-.04em}.float-row strong span{font-size:11px;color:rgba(255,255,255,.6)}.source-line{display:flex;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.12);font-size:9px;color:rgba(255,255,255,.6)}.source-line b{color:#fff;font-weight:600}.source-line i{width:6px;height:6px;border-radius:50%;background:#30d158;display:inline-block;margin-right:4px}
+  .compare-note{margin-top:26px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);color:#aeb8c6;font-size:12px;line-height:1.55}.compare-note b{color:#f4f4f7}
+  @media(max-width:830px){.apple-grid{grid-template-columns:1fr}.iphone{width:340px;height:660px}}
+</style>
+
+<div class="apple-wrap">
+  <h2>A 方案 · Apple 化视觉方向</h2>
+  <p class="subtitle">减少技术面板，改用系统字体、克制的材质、明确的主次关系。点击选择更符合你心中“Apple 感”的版本。</p>
+
+  <div class="apple-grid">
+    <div class="apple-option" data-choice="apple-fitness" onclick="toggleSelect(this)">
+      <div class="iphone">
+        <div class="camera-a"></div><div class="island"></div>
+        <div class="topline"><div><h4>开始按压</h4><small>支架固定</small></div><div class="seg"><span>指导</span><b>空间</b></div></div>
+        <div class="quiet-status"><i class="status-dot"></i>3D 姿态与深度已融合</div>
+        <svg class="skeleton-a" viewBox="0 0 270 340">
+          <defs><linearGradient id="appleDepth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64d2ff"/><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#ffd60a"/></linearGradient></defs>
+          <g opacity=".18" fill="none" stroke="#64d2ff" stroke-width="3" transform="translate(0,-10)"><path d="M76 45L191 59M76 45L44 132L119 211M191 59L226 137L130 211M76 45L94 278M191 59L176 278M94 278L176 278"/></g>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M76 45L191 59M76 45L94 278M191 59L176 278M94 278L176 278" stroke="rgba(255,255,255,.88)" stroke-width="5"/><path d="M76 45L44 132L119 211M191 59L226 137L130 211" stroke="url(#appleDepth)" stroke-width="7"/><path d="M94 91L181 101" stroke="#ffd60a" stroke-width="2" stroke-dasharray="6 5" opacity=".78"/></g>
+          <g fill="#fff"><circle cx="76" cy="45" r="4"/><circle cx="191" cy="59" r="4"/><circle cx="44" cy="132" r="4"/><circle cx="226" cy="137" r="4"/><circle cx="119" cy="211" r="4"/><circle cx="130" cy="211" r="4"/></g>
+          <ellipse cx="124" cy="211" rx="18" ry="9" fill="none" stroke="#ffd60a" stroke-width="3"/>
+        </svg>
+        <div class="measure-pill">4.8 cm <small>Z 轴位移</small></div>
+        <div class="sheet-a">
+          <div class="sheet-head"><div><div class="sheet-label">实验性按压位移</div><div class="sheet-value">4.8 <span>cm</span></div></div><span class="demo-label">DEMO</span></div>
+          <svg class="wave-a" viewBox="0 0 300 42"><path d="M1 34C15 34 15 8 28 8S42 35 56 35 70 7 84 7 98 35 112 35 126 8 140 8 154 34 168 34 182 7 196 7 210 35 224 35 238 8 252 8 268 33 299 33" fill="none" stroke="#ffd60a" stroke-width="2.3"/><path d="M1 38H299" stroke="rgba(255,255,255,.12)"/></svg>
+          <div class="stats-a"><div class="stat-a"><small>3D 肘角</small><b>168°</b></div><div class="stat-a"><small>相机距离</small><b>1.42 m</b></div><div class="stat-a"><small>深度同步</small><b>4 ms</b></div></div>
+        </div>
+      </div>
+      <div class="caption"><h3>Apple Fitness / Camera <span class="recommended">推荐</span></h3><p>真实画面优先，数据只在需要的位置出现。最接近 iPhone 原生健康与相机体验，也最适合 CPR 主流程。</p></div>
+    </div>
+
+    <div class="apple-option" data-choice="visionos-spatial" onclick="toggleSelect(this)">
+      <div class="iphone">
+        <div class="camera-b"></div><div class="island"></div>
+        <div class="topline"><div><h4>空间按压</h4><small>深度融合视图</small></div><div class="seg"><span>指导</span><b>空间</b></div></div>
+        <div class="orb"></div><div class="rings"></div>
+        <svg class="skeleton-b" viewBox="0 0 230 290"><defs><linearGradient id="spatialLine"><stop stop-color="#b7edff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#d9c8ff"/></linearGradient></defs><g fill="none" stroke="url(#spatialLine)" stroke-width="5" stroke-linecap="round"><path d="M66 40L165 53M66 40L40 115L101 180M165 53L193 120L111 180M66 40L80 240M165 53L151 240M80 240L151 240"/></g><g fill="#fff"><circle cx="66" cy="40" r="4"/><circle cx="165" cy="53" r="4"/><circle cx="40" cy="115" r="4"/><circle cx="193" cy="120" r="4"/><circle cx="101" cy="180" r="4"/><circle cx="111" cy="180" r="4"/></g></svg>
+        <div class="float-card float-chip">相机距离<b>1.42 m</b></div>
+        <div class="float-card float-one"><div class="float-row"><div><div style="font-size:9px;color:rgba(255,255,255,.55)">空间位移 · DEMO</div><strong>4.8 <span>cm</span></strong></div><svg width="105" height="35" viewBox="0 0 105 35"><path d="M1 26C9 26 10 7 18 7S27 28 35 28 44 7 52 7 61 27 69 27 78 8 86 8 94 27 104 27" fill="none" stroke="#fff" stroke-width="2"/></svg></div><div class="source-line"><span><i></i><b>3D 姿态</b> Tracking</span><span><i></i><b>真实深度</b> Synced</span></div></div>
+      </div>
+      <div class="caption"><h3>visionOS Spatial Glass</h3><p>用空间球体、同心深度层和悬浮玻璃面板体现“空间计算”。舞台感更强，但比第一版更偏 Demo 展示。</p></div>
+    </div>
+  </div>
+
+  <div class="compare-note"><b>共同原则：</b>不再同时展示 RGB fps、Depth fps、有效像素、置信度等工程指标；这些进入可展开的“技术详情”。默认界面只留下一个融合状态、一项主指标和三个辅助指标。深度中断时，融合状态由绿色改为橙色，并显示“仅 3D 推断”。</div>
+</div>

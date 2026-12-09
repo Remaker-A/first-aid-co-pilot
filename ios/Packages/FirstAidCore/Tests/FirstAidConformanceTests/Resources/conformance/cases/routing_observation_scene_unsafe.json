@@ -1,0 +1,58 @@
+{
+  "case_id": "routing_observation_scene_unsafe",
+  "description": "Observation fact: \"现场有危险，不可以靠近\" at S1_SCENE_SAFE.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "scene_unsafe",
+          "intent_raw": "scene_unsafe",
+          "rule_index": 0,
+          "score": 0.9
+        },
+        {
+          "intent_normalized": "scene_safe",
+          "intent_raw": "scene_safe",
+          "rule_index": 1,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "scene_unsafe",
+      "intent_raw": "scene_unsafe",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "scene_unsafe",
+      "intent_raw": "scene_unsafe",
+      "needs_clarification": false,
+      "slots": {
+        "scene_safe": {
+          "confidence": 0.9,
+          "value": false
+        }
+      },
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S1_SCENE_SAFE",
+    "transcript": "现场有危险，不可以靠近"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "observation"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case_id": "routing_uncertain_breathing_seems_not_breathing",
+  "description": "\"他好像没有呼吸吧\" is hedged: downgraded to clarify_breathing, never a confident CPR trigger.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "no_normal_breathing",
+          "intent_raw": "no_normal_breathing",
+          "rule_index": 5,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "no_normal_breathing",
+      "intent_raw": "no_normal_breathing",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "clarify_breathing",
+      "intent_raw": "clarify_breathing",
+      "needs_clarification": true,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S3_CHECK_BREATHING",
+    "transcript": "他好像没有呼吸吧"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "uncertainty_guard"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

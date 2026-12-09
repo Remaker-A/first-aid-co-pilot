@@ -1,0 +1,40 @@
+{
+  "case_id": "routing_phonetic_shared_prefix_is_not_a_match",
+  "description": "能不能救 shares a prefix with 能不能停 but 救/jiu is a different syllable: must stay unmatched.",
+  "expected": {
+    "classify": {
+      "candidates": [],
+      "intent_normalized": null,
+      "intent_raw": null,
+      "score": 0
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": null,
+      "intent_raw": null,
+      "needs_clarification": true,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "他还能不能救回来呀"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "phonetic"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

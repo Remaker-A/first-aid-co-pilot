@@ -1,0 +1,273 @@
+{
+  "case_id": "null_vs_absent_responsive_key_absent_is_skipped",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "responsive absent from patient_state: the confirmed boolean survives untouched.",
+  "events": [
+    {
+      "event_id": "evt_conf_0001",
+      "event_type": "patient_state_update",
+      "patient_state": {
+        "adult_likely": true,
+        "confidence": 0.4
+      },
+      "session_id": "sess_conformance",
+      "source": "vision_patient",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "ttl_ms": 5000
+    }
+  ],
+  "expected": [
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "ask_breathing_check",
+        "log_event": {
+          "detail": "ask_breathing_check",
+          "type": "breathing_check_started"
+        },
+        "min_interval_ms": 0,
+        "priority": "high",
+        "reason_codes": [
+          "unresponsive_or_uncertain"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S3_CHECK_BREATHING",
+        "throttle_key": "ask_breathing_check",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "看他的胸口。只是偶尔大口喘，或者完全不动，都算没有呼吸。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "检查呼吸",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "偶尔大口喘或不动，都算没有呼吸",
+          "status_tags": [
+            "看胸口",
+            "没有呼吸"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": null,
+          "agonal_breathing_source": null,
+          "breathing_confidence": null,
+          "breathing_source": null,
+          "conflicts": [],
+          "evidence": [],
+          "normal_breathing": null,
+          "normal_breathing_confidence": null,
+          "normal_breathing_source": null,
+          "recheck_required": false,
+          "responsive": false,
+          "responsive_confidence": 0.9,
+          "responsive_source": "stt",
+          "suspected_cardiac_arrest": false
+        },
+        "cpr_state": {
+          "arm_straight": null,
+          "average_rate": null,
+          "current_rate": null,
+          "hand_position": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": null,
+          "quality_source": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "S3_CHECK_BREATHING",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_conf_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "patient_state_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_conf_0001",
+          "event_type": "patient_state_update",
+          "sequence_id": null,
+          "source": "vision_patient",
+          "stage_hint": null,
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "location": null,
+        "mode": "demo_assisted",
+        "previous_stage": "S2_CHECK_RESPONSE",
+        "rescuer_state": {
+          "confidence": null,
+          "emotion": null,
+          "fatigue_level": null,
+          "hesitation_seconds": 0,
+          "source": null
+        },
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.4,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": null,
+          "handover_generated": false,
+          "network": null,
+          "recording_status": "not_started"
+        },
+        "updated_at": "2026-01-01T00:00:00.000Z"
+      },
+      "transition": {
+        "current_stage": "S2_CHECK_RESPONSE",
+        "decision": "PREPARE_EMERGENCY_CALL",
+        "next_stage": "S3_CHECK_BREATHING"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "initial_state": {
+    "action_control": {
+      "active_priority": "normal",
+      "cooldowns": {}
+    },
+    "confirmed_facts": {
+      "agonal_breathing": null,
+      "agonal_breathing_confidence": null,
+      "agonal_breathing_source": null,
+      "breathing_confidence": null,
+      "breathing_source": null,
+      "conflicts": [],
+      "evidence": [],
+      "normal_breathing": null,
+      "normal_breathing_confidence": null,
+      "normal_breathing_source": null,
+      "recheck_required": false,
+      "responsive": false,
+      "responsive_confidence": 0.9,
+      "responsive_source": "stt",
+      "suspected_cardiac_arrest": false
+    },
+    "cpr_state": {
+      "arm_straight": null,
+      "average_rate": null,
+      "current_rate": null,
+      "hand_position": null,
+      "last_correction": null,
+      "last_interruption_seconds": 0,
+      "quality_confidence": null,
+      "quality_score": null,
+      "quality_source": null,
+      "started": false,
+      "started_at": null,
+      "total_compressions": 0
+    },
+    "current_stage": "S2_CHECK_RESPONSE",
+    "demo_state": {
+      "current_step": null,
+      "elapsed_ms": 0,
+      "script_id": null
+    },
+    "dialogue_state": {
+      "last_tts_at": null,
+      "last_tts_intent": null,
+      "pending_question": null,
+      "repeat_count": 0,
+      "spoken_intents": []
+    },
+    "handover_timeline": [],
+    "last_event": null,
+    "location": null,
+    "mode": "demo_assisted",
+    "previous_stage": null,
+    "rescuer_state": {
+      "confidence": null,
+      "emotion": null,
+      "fatigue_level": null,
+      "hesitation_seconds": 0,
+      "source": null
+    },
+    "scope": {
+      "adult_likely": true,
+      "adult_likely_confidence": 0.9,
+      "adult_likely_source": "vision_patient",
+      "scenario": "adult_suspected_cardiac_arrest_cpr",
+      "scene_safe": true,
+      "scene_safe_confidence": 0.9,
+      "scene_safe_source": "vision_patient"
+    },
+    "session_id": "sess_conformance",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "timestamp": "2026-01-01T00:00:00.000Z",
+    "tool_state": {
+      "emergency_call_status": "not_started",
+      "gps_attached": false,
+      "gps_available": null,
+      "handover_generated": false,
+      "network": null,
+      "recording_status": "not_started"
+    },
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "kind": "reduce_and_act",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "reducer",
+    "null_vs_absent",
+    "responsive"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

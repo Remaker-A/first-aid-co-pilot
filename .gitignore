@@ -28,3 +28,13 @@ android/app/libs/*.aar
 android/app/model-assets/
 outputs/
 android/captures/
+node_modules
+.worktrees/
+.superpowers/
+
+# Apple / Swift build products (recreated locally; never commit derived data)
+ios/**/.build/
+ios/**/.build-ios/
+ios/**/.derived-data*/
+ios/**/*.xcodeproj/xcuserdata/
+ios/**/*.xcworkspace/xcuserdata/

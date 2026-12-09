@@ -1,0 +1,115 @@
+{
+  "candidate": {
+    "intent": "declare_cardiac_arrest",
+    "priority": "normal",
+    "source": "gemma_agent",
+    "stage": "S4_SUSPECTED_ARREST",
+    "tts": {
+      "text": "继续按压。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "保持冷静",
+      "secondary_text": ""
+    }
+  },
+  "case_id": "forbidden_intent_declare_cardiac_arrest",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "Forbidden intents are rejected explicitly with an intent_forbidden:<intent> audit code.",
+  "expected": {
+    "action": {
+      "haptic": null,
+      "intent": "fallback_template",
+      "log_event": {
+        "detail": "intent_forbidden:declare_cardiac_arrest,intent_not_allowed:declare_cardiac_arrest",
+        "type": "action_blocked"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [
+        "validator_blocked",
+        "intent_forbidden:declare_cardiac_arrest",
+        "intent_not_allowed:declare_cardiac_arrest"
+      ],
+      "session_id": "sess_unknown",
+      "source": "action_validator",
+      "stage": "S4_SUSPECTED_ARREST",
+      "throttle_key": "validator.blocked",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": null,
+      "tool_actions": [],
+      "ttl_ms": 3000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "我会继续给你一步一步提示。",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "继续按提示操作",
+        "secondary_text": "保持冷静，一步一步来",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "ok": false,
+    "rejected_action": {
+      "haptic": null,
+      "intent": "declare_cardiac_arrest",
+      "log_event": {
+        "detail": "declare_cardiac_arrest",
+        "type": "declare_cardiac_arrest"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [],
+      "session_id": "sess_unknown",
+      "source": "gemma_agent",
+      "stage": "S4_SUSPECTED_ARREST",
+      "throttle_key": "declare_cardiac_arrest",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": null,
+      "tool_actions": [],
+      "ttl_ms": 5000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "继续按压。",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "保持冷静",
+        "primary_action": null,
+        "quality_score": null,
+        "secondary_text": "",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "violations": [
+      "intent_forbidden:declare_cardiac_arrest",
+      "intent_not_allowed:declare_cardiac_arrest"
+    ]
+  },
+  "kind": "validate_action",
+  "schema_version": "firstaid_conformance.v1",
+  "state": {
+    "current_stage": "S4_SUSPECTED_ARREST"
+  },
+  "tags": [
+    "action_validator",
+    "forbidden_intent"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

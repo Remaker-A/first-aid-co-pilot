@@ -1,0 +1,228 @@
+{
+  "action": {
+    "action_id": "act_fixture_critical_emergency_call_mock",
+    "haptic": {
+      "enabled": false
+    },
+    "intent": "start_emergency_call_and_cpr",
+    "log_event": {
+      "detail": "demo_mock_only_no_real_120_auto_call",
+      "intent": "start_emergency_call_and_cpr",
+      "log_event_id": "log_fixture_critical_emergency_call_mock",
+      "metadata": {
+        "fixture": true,
+        "strict_real_ready": false
+      },
+      "reason_codes": [
+        "adult_scope",
+        "unresponsive",
+        "no_normal_breathing"
+      ],
+      "schema_version": "log_event.v0.1",
+      "session_id": "sess_android_fixture",
+      "source": "state_machine",
+      "stage": "S5_CALL_EMERGENCY",
+      "timestamp": "2026-06-03T20:30:05+08:00",
+      "type": "mock_emergency_call"
+    },
+    "min_interval_ms": 0,
+    "priority": "critical",
+    "reason_codes": [
+      "adult_scope",
+      "unresponsive",
+      "no_normal_breathing"
+    ],
+    "schema_version": "guidance_action.v0.1",
+    "session_id": "sess_android_fixture",
+    "source": "state_machine",
+    "stage": "S5_CALL_EMERGENCY",
+    "throttle_key": "stage.start_cpr",
+    "timestamp": "2026-06-03T20:30:05+08:00",
+    "tool_actions": [
+      {
+        "audit": {
+          "real_emergency_test_requires_manual_approval": true
+        },
+        "demo_safe": true,
+        "mode": "demo_mock_only",
+        "requires_user_confirmation": false,
+        "target": "120",
+        "type": "mock_emergency_call"
+      },
+      {
+        "demo_safe": true,
+        "requires_user_confirmation": false,
+        "type": "start_local_recording"
+      },
+      {
+        "demo_safe": true,
+        "requires_user_confirmation": false,
+        "type": "attach_gps_location"
+      }
+    ],
+    "ttl_ms": 5000,
+    "tts": {
+      "interrupt_policy": "interrupt_lower_priority",
+      "speed": "normal",
+      "text": "我将为你模拟拨打 120，请保持手机免提。现在准备胸外按压。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "模拟呼叫 120",
+      "primary_button": {
+        "action": "mark_emergency_called",
+        "label": "已拨打120"
+      },
+      "quality_score": null,
+      "secondary_text": "Demo 默认只记录 mock 状态，不自动拨真实 120",
+      "status_tags": [
+        "120 mock",
+        "GPS mock",
+        "录制 mock"
+      ]
+    },
+    "visual_overlay": {
+      "highlight_target": "chest_center",
+      "mode": "prepare_cpr_position"
+    }
+  },
+  "case_id": "dispatch_05_critical_emergency_call_mock",
+  "description": "Dispatch fixture 05_critical_emergency_call_mock.json: covers critical, mock_emergency_call, recording_mock, gps_mock.",
+  "expected": {
+    "channels": [
+      "ui",
+      "tts",
+      "tool"
+    ],
+    "deliveries": [
+      {
+        "channel": "ui",
+        "payload": {
+          "banner": "alert",
+          "fallback": false,
+          "fallback_reason": null,
+          "main_text": "模拟呼叫 120",
+          "primary_button": {
+            "action": "mark_emergency_called",
+            "label": "已拨打120"
+          },
+          "quality_score": null,
+          "secondary_text": "Demo 默认只记录 mock 状态，不自动拨真实 120",
+          "status_tags": [
+            "120 mock",
+            "GPS mock",
+            "录制 mock"
+          ],
+          "visual_overlay": {
+            "highlight_target": "chest_center",
+            "mode": "prepare_cpr_position"
+          }
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tts",
+        "payload": {
+          "interrupt_policy": "interrupt_lower_priority",
+          "mode": "interrupt",
+          "priority": "critical",
+          "speed": "normal",
+          "text": "我将为你模拟拨打 120，请保持手机免提。现在准备胸外按压。",
+          "tone": "calm_firm"
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tool",
+        "payload": {
+          "tools": [
+            {
+              "critical": true,
+              "detail": {
+                "android_intent": {
+                  "action": "Intent.ACTION_DIAL",
+                  "action_dial": "Android integration would open the dialer only; the user must press the call button.",
+                  "uri": "tel:120"
+                },
+                "audit_flags": {
+                  "accessibility_authorized": false,
+                  "allow_real_emergency_test": false,
+                  "critical_not_blocked": true,
+                  "critical_tool": true,
+                  "degraded_to_fallback": false,
+                  "demo_only": true,
+                  "no_real_dial_from_node": true,
+                  "uses_test_number": false,
+                  "would_auto_click": false,
+                  "would_place_call": false
+                },
+                "mode": "dial_only_fallback",
+                "mode_source": "default",
+                "requested_mode": "dial_only_fallback",
+                "requested_target": "120",
+                "speakerphone": {
+                  "android_hint": "Enable speakerphone after the call screen is active or the call is connected.",
+                  "demo_only": true,
+                  "requested": true
+                },
+                "target": "120",
+                "tts_briefing": {
+                  "source": "action.tts.text",
+                  "text": "我将为你模拟拨打 120，请保持手机免提。现在准备胸外按压。"
+                },
+                "visible_script": {
+                  "lines": [
+                    "Open dialer target: 120",
+                    "User must manually press the call button.",
+                    "Keep emergency guidance visible and request speakerphone."
+                  ],
+                  "title": "Emergency call demo"
+                },
+                "warnings": []
+              },
+              "outcome": "executed",
+              "type": "mock_emergency_call",
+              "warnings": []
+            },
+            {
+              "outcome": "executed",
+              "type": "start_local_recording",
+              "warnings": []
+            },
+            {
+              "outcome": "executed",
+              "type": "attach_gps_location",
+              "warnings": []
+            }
+          ]
+        },
+        "status": "delivered"
+      }
+    ],
+    "expected_android_channels": [
+      "ui",
+      "tts",
+      "tool",
+      "log"
+    ],
+    "fallback": false,
+    "unknown_intent": false,
+    "warnings": []
+  },
+  "kind": "dispatch_only",
+  "schema_version": "firstaid_conformance.v1",
+  "source_fixture": "android/app/src/main/assets/fixtures/05_critical_emergency_call_mock.json",
+  "tags": [
+    "dispatch",
+    "critical",
+    "mock_emergency_call",
+    "recording_mock",
+    "gps_mock"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

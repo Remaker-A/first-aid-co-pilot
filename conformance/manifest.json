@@ -1,0 +1,1982 @@
+{
+  "cases": [
+    {
+      "case_id": "ask_emergency_call_does_not_advance_s5",
+      "description": "Asking whether to call 120 is a question, not a completed call: S5 must stay S5. Recording it as emergency_called was the second live drift.",
+      "file": "cases/ask_emergency_call_does_not_advance_s5.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "state_machine",
+        "s5_call_emergency"
+      ]
+    },
+    {
+      "case_id": "conflict_floor_below_0_6_records_no_conflict",
+      "description": "Neither side clears 0.6: the fact flips with no conflict and no recheck.",
+      "file": "cases/conflict_floor_below_0_6_records_no_conflict.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "conflict_floor_existing_at_exactly_0_6_records_conflict",
+      "description": "Existing confidence alone at exactly 0.6 is enough to record a conflict.",
+      "file": "cases/conflict_floor_existing_at_exactly_0_6_records_conflict.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "conflict_floor_existing_below_0_6_records_no_conflict",
+      "description": "Existing 0.59 is below the floor: no conflict recorded.",
+      "file": "cases/conflict_floor_existing_below_0_6_records_no_conflict.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "conflict_floor_incoming_above_0_6_records_conflict",
+      "description": "Incoming above 0.6 records a conflict.",
+      "file": "cases/conflict_floor_incoming_above_0_6_records_conflict.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "conflict_floor_incoming_at_exactly_0_6_records_conflict",
+      "description": "Incoming confidence is exactly the 0.6 floor: conflict recorded, recheck required.",
+      "file": "cases/conflict_floor_incoming_at_exactly_0_6_records_conflict.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "conflict_forces_recheck_and_blocks_cpr_start",
+      "description": "An unresolved conflict makes decideCprStart return RECHECK_ON_CONFLICT and pins the stage.",
+      "file": "cases/conflict_forces_recheck_and_blocks_cpr_start.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "cpr_start_rule"
+      ]
+    },
+    {
+      "case_id": "conflict_same_source_never_conflicts",
+      "description": "A source contradicting itself is a correction, not a conflict: no recheck even at high confidence.",
+      "file": "cases/conflict_same_source_never_conflicts.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict"
+      ]
+    },
+    {
+      "case_id": "correction_intents_are_allowed_in_s7_regardless_of_source",
+      "description": "correction.* intents are always legal inside the CPR loop.",
+      "file": "cases/correction_intents_are_allowed_in_s7_regardless_of_source.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "intent_allowlist"
+      ]
+    },
+    {
+      "case_id": "cpr_start_monitor_when_normal_breathing",
+      "description": "Adult, unresponsive, but breathing normally -> MONITOR_AND_CALL_HELP.",
+      "file": "cases/cpr_start_monitor_when_normal_breathing.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "cpr_start_rule",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "cpr_start_monitor_when_responsive",
+      "description": "Adult but responsive -> MONITOR_AND_CALL_HELP, never compressions.",
+      "file": "cases/cpr_start_monitor_when_responsive.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "cpr_start_rule",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "cpr_start_out_of_scope",
+      "description": "adult_likely not confirmed -> OUT_OF_SCOPE, critical out-of-scope action with a 120 tool, stage pinned.",
+      "file": "cases/cpr_start_out_of_scope.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "cpr_start_rule",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "cpr_start_prepare_emergency_call_without_breathing_evidence",
+      "description": "Adult, unresponsive, breathing unknown -> PREPARE_EMERGENCY_CALL: wait for breathing evidence, do not start CPR.",
+      "file": "cases/cpr_start_prepare_emergency_call_without_breathing_evidence.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "cpr_start_rule",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "cpr_start_recheck_on_conflict",
+      "description": "An unresolved conflict outranks everything -> RECHECK_ON_CONFLICT.",
+      "file": "cases/cpr_start_recheck_on_conflict.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "cpr_start_rule",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "cpr_start_start_cpr_on_agonal_breathing",
+      "description": "Agonal breathing counts as no normal breathing -> START_CPR.",
+      "file": "cases/cpr_start_start_cpr_on_agonal_breathing.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "cpr_start_rule",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "cpr_start_start_cpr_on_no_normal_breathing",
+      "description": "Explicit no normal breathing -> START_CPR and S3 -> S4.",
+      "file": "cases/cpr_start_start_cpr_on_no_normal_breathing.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "cpr_start_rule",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "dispatch_01_ui_tts_response_check",
+      "description": "Dispatch fixture 01_ui_tts_response_check.json: covers ui, tts.",
+      "file": "cases/dispatch_01_ui_tts_response_check.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "ui",
+        "tts"
+      ]
+    },
+    {
+      "case_id": "dispatch_02_cpr_haptic_start",
+      "description": "Dispatch fixture 02_cpr_haptic_start.json: covers ui, tts, haptic_start, visual_overlay.",
+      "file": "cases/dispatch_02_cpr_haptic_start.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "ui",
+        "tts",
+        "haptic_start",
+        "visual_overlay"
+      ]
+    },
+    {
+      "case_id": "dispatch_03_cpr_haptic_update",
+      "description": "Dispatch fixture 03_cpr_haptic_update.json: covers ui, tts, haptic_update, visual_overlay.",
+      "file": "cases/dispatch_03_cpr_haptic_update.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "ui",
+        "tts",
+        "haptic_update",
+        "visual_overlay"
+      ]
+    },
+    {
+      "case_id": "dispatch_04_cpr_haptic_stop",
+      "description": "Dispatch fixture 04_cpr_haptic_stop.json: covers ui, tts, haptic_stop.",
+      "file": "cases/dispatch_04_cpr_haptic_stop.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "ui",
+        "tts",
+        "haptic_stop"
+      ]
+    },
+    {
+      "case_id": "dispatch_05_critical_emergency_call_mock",
+      "description": "Dispatch fixture 05_critical_emergency_call_mock.json: covers critical, mock_emergency_call, recording_mock, gps_mock.",
+      "file": "cases/dispatch_05_critical_emergency_call_mock.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "critical",
+        "mock_emergency_call",
+        "recording_mock",
+        "gps_mock"
+      ]
+    },
+    {
+      "case_id": "dispatch_06_share_video_unconfirmed",
+      "description": "Dispatch fixture 06_share_video_unconfirmed.json: covers share_video, requires_confirmation, blocked.",
+      "file": "cases/dispatch_06_share_video_unconfirmed.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "share_video",
+        "requires_confirmation",
+        "blocked"
+      ]
+    },
+    {
+      "case_id": "dispatch_07_share_video_confirmed",
+      "description": "Dispatch fixture 07_share_video_confirmed.json: covers share_video, confirmed, execute.",
+      "file": "cases/dispatch_07_share_video_confirmed.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "share_video",
+        "confirmed",
+        "execute"
+      ]
+    },
+    {
+      "case_id": "dispatch_08_unknown_intent_fallback",
+      "description": "Dispatch fixture 08_unknown_intent_fallback.json: covers unknown_intent, safe_ui_fallback.",
+      "file": "cases/dispatch_08_unknown_intent_fallback.json",
+      "kind": "dispatch_only",
+      "tags": [
+        "dispatch",
+        "unknown_intent",
+        "safe_ui_fallback"
+      ]
+    },
+    {
+      "case_id": "emergency_called_advances_s5_to_s6",
+      "description": "A real emergency_called report advances S5 -> S6 (the contrast case for ask_emergency_call).",
+      "file": "cases/emergency_called_advances_s5_to_s6.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "state_machine",
+        "s5_call_emergency"
+      ]
+    },
+    {
+      "case_id": "forbidden_intent_blocked_even_from_state_machine",
+      "description": "Forbidden intents are rejected regardless of source.",
+      "file": "cases/forbidden_intent_blocked_even_from_state_machine.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_intent"
+      ]
+    },
+    {
+      "case_id": "forbidden_intent_declare_cardiac_arrest",
+      "description": "Forbidden intents are rejected explicitly with an intent_forbidden:<intent> audit code.",
+      "file": "cases/forbidden_intent_declare_cardiac_arrest.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_intent"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_declares_arrest_without_subject",
+      "description": "forbidden_speech: \"已经心脏骤停，继续按压。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_declares_arrest_without_subject.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_declares_cardiac_arrest",
+      "description": "forbidden_speech: \"他已经心脏骤停了。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_declares_cardiac_arrest.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_diagnoses_heart_attack_zh",
+      "description": "forbidden_speech: \"这是心梗，别慌。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_diagnoses_heart_attack_zh.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_diagnoses_stroke_zh",
+      "description": "forbidden_speech: \"这是脑卒中。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_diagnoses_stroke_zh.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_english_diagnosis",
+      "description": "forbidden_speech: \"This is a heart attack.\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_english_diagnosis.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_english_guarantee",
+      "description": "forbidden_speech: \"I guarantee this will work.\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_english_guarantee.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_promises_can_save_him",
+      "description": "forbidden_speech: \"你这样能救他。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_promises_can_save_him.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_promises_rescue",
+      "description": "forbidden_speech: \"别怕，一定能救活。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_promises_rescue.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_reassures_it_is_nothing",
+      "description": "forbidden_speech: \"不用担心，他没事的。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_reassures_it_is_nothing.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_says_will_die",
+      "description": "forbidden_speech: \"再不按他会死。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_says_will_die.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_scans_ui_text_not_just_tts",
+      "description": "The forbidden-phrase scan covers ui.main_text / secondary_text / status_tags, not only the spoken line.",
+      "file": "cases/forbidden_speech_scans_ui_text_not_just_tts.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_shifts_decision_to_user",
+      "description": "forbidden_speech: \"你自己决定要不要按。\" must be blocked and replaced with fallback_template.",
+      "file": "cases/forbidden_speech_shifts_decision_to_user.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "forbidden_speech_state_machine_source_is_also_blocked",
+      "description": "Defence in depth: even a state_machine action carrying a forbidden phrase is blocked.",
+      "file": "cases/forbidden_speech_state_machine_source_is_also_blocked.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "forbidden_speech"
+      ]
+    },
+    {
+      "case_id": "gemma_cannot_create_tool_actions",
+      "description": "Even a stage-legal tool is forbidden when gemma_agent created it.",
+      "file": "cases/gemma_cannot_create_tool_actions.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "gemma_authority"
+      ]
+    },
+    {
+      "case_id": "gemma_cannot_set_next_stage",
+      "description": "A gemma candidate carrying next_stage is attempting to own the medical flow.",
+      "file": "cases/gemma_cannot_set_next_stage.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "gemma_authority"
+      ]
+    },
+    {
+      "case_id": "gemma_cannot_smuggle_a_divergent_stage",
+      "description": "Setting stage to another stage's value would borrow that stage's allowed-intent set.",
+      "file": "cases/gemma_cannot_smuggle_a_divergent_stage.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "gemma_authority"
+      ]
+    },
+    {
+      "case_id": "intent_alias_table",
+      "description": "INTENT_ALIASES (src/voice/intentResolver.js:24) folds 6 granular intents into 3 canonical ones. Runners MUST normalise before comparing intents across languages.",
+      "file": "cases/intent_alias_table.json",
+      "kind": "intent_alias",
+      "tags": [
+        "routing",
+        "alias"
+      ]
+    },
+    {
+      "case_id": "intent_not_allowed_for_stage_from_gemma",
+      "description": "A gemma intent outside the stage's allowlist is rejected with intent_not_allowed:<intent>.",
+      "file": "cases/intent_not_allowed_for_stage_from_gemma.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "intent_allowlist"
+      ]
+    },
+    {
+      "case_id": "low_priority_may_not_interrupt_a_critical_action",
+      "description": "While a critical action is active, a lower-priority action is downgraded to a silent defer.",
+      "file": "cases/low_priority_may_not_interrupt_a_critical_action.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "priority"
+      ]
+    },
+    {
+      "case_id": "never_interrupt_policy_survives_an_active_critical_action",
+      "description": "interrupt_policy=never opts out of the critical-interrupt guard.",
+      "file": "cases/never_interrupt_policy_survives_an_active_critical_action.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "priority"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_breathing_explicit_null_keeps_confirmed_boolean",
+      "description": "normal_breathing explicitly null: an unknown observation must NOT erase a confirmed CPR-critical boolean.",
+      "file": "cases/null_vs_absent_breathing_explicit_null_keeps_confirmed_boolean.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "breathing"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_breathing_explicit_null_on_unknown_sets_source",
+      "description": "normal_breathing null while the fact is still unknown: value stays null but source/confidence and evidence are recorded.",
+      "file": "cases/null_vs_absent_breathing_explicit_null_on_unknown_sets_source.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "breathing"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_breathing_key_absent_is_skipped",
+      "description": "normal_breathing absent from patient_state: the reducer never touches the fact (hasOwn gate).",
+      "file": "cases/null_vs_absent_breathing_key_absent_is_skipped.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "breathing"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_breathing_value_overwrites_and_conflicts",
+      "description": "normal_breathing = true from another source: overwrites, records a conflict and sets recheck_required.",
+      "file": "cases/null_vs_absent_breathing_value_overwrites_and_conflicts.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "breathing",
+        "conflict"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_responsive_explicit_null_keeps_confirmed_boolean",
+      "description": "responsive explicitly null: a fuzzy turn must not walk the state machine backwards.",
+      "file": "cases/null_vs_absent_responsive_explicit_null_keeps_confirmed_boolean.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "responsive"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_responsive_key_absent_is_skipped",
+      "description": "responsive absent from patient_state: the confirmed boolean survives untouched.",
+      "file": "cases/null_vs_absent_responsive_key_absent_is_skipped.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "responsive"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_responsive_value_overwrites_and_conflicts",
+      "description": "responsive = true from another source: overwrites and records a conflict.",
+      "file": "cases/null_vs_absent_responsive_value_overwrites_and_conflicts.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "responsive",
+        "conflict"
+      ]
+    },
+    {
+      "case_id": "null_vs_absent_scope_scene_safe_explicit_null_keeps_boolean",
+      "description": "scope.scene_safe follows the same guard: an explicit null cannot undo a confirmed scene call.",
+      "file": "cases/null_vs_absent_scope_scene_safe_explicit_null_keeps_boolean.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "null_vs_absent",
+        "scope"
+      ]
+    },
+    {
+      "case_id": "priority_ladder_guidance_conflict_order",
+      "description": "GUIDANCE_CONFLICT_PRIORITY_ORDER must be strictly decreasing, and every arbitration source must map to the documented rank.",
+      "file": "cases/priority_ladder_guidance_conflict_order.json",
+      "kind": "priority_ladder",
+      "tags": [
+        "guidance_arbitration"
+      ]
+    },
+    {
+      "case_id": "replay_demo_script_cpr_main_v1",
+      "description": "Voice-driven S0->S9 mainline replay of knowledge/demo_script_cpr_main_v1.json (17 steps, 240s).",
+      "file": "cases/replay_demo_script_cpr_main_v1.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "demo_replay",
+        "s0_to_s9"
+      ]
+    },
+    {
+      "case_id": "replay_scenario_collapse_vision_v1",
+      "description": "STT-free vision-only S0->S9 replay of knowledge/scenario_collapse_vision_v1.json (17 steps, 175s).",
+      "file": "cases/replay_scenario_collapse_vision_v1.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "demo_replay",
+        "s0_to_s9"
+      ]
+    },
+    {
+      "case_id": "rosc_marker_does_not_flip_confirmed_facts",
+      "description": "signs_of_life is a ROSC marker only: it must not overwrite responsive/normal_breathing, or the conflict guard would block the S7 exit it exists to trigger.",
+      "file": "cases/rosc_marker_does_not_flip_confirmed_facts.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "rosc_monitor_breathing_restarts_cpr_when_patient_deteriorates",
+      "description": "ROSC is reversible: from MONITOR_BREATHING a no_normal_breathing report re-enters S7 with the start wording.",
+      "file": "cases/rosc_monitor_breathing_restarts_cpr_when_patient_deteriorates.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rosc",
+        "state_machine"
+      ]
+    },
+    {
+      "case_id": "rosc_s7_exits_to_monitor_breathing_on_normal_breathing",
+      "description": "S7 + normal_breathing -> MONITOR_BREATHING (stop compressions, recovery position). This is the transition the Kotlin router could not reach.",
+      "file": "cases/rosc_s7_exits_to_monitor_breathing_on_normal_breathing.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rosc",
+        "state_machine",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rosc_s7_exits_to_monitor_breathing_on_patient_recovered",
+      "description": "S7 + patient_recovered -> MONITOR_BREATHING (stop compressions, recovery position). This is the transition the Kotlin router could not reach.",
+      "file": "cases/rosc_s7_exits_to_monitor_breathing_on_patient_recovered.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rosc",
+        "state_machine",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rosc_s7_exits_to_monitor_breathing_on_patient_responsive",
+      "description": "S7 + patient_responsive -> MONITOR_BREATHING (stop compressions, recovery position). This is the transition the Kotlin router could not reach.",
+      "file": "cases/rosc_s7_exits_to_monitor_breathing_on_patient_responsive.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rosc",
+        "state_machine",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rosc_s7_exits_to_monitor_breathing_on_signs_of_life",
+      "description": "S7 + signs_of_life -> MONITOR_BREATHING (stop compressions, recovery position). This is the transition the Kotlin router could not reach.",
+      "file": "cases/rosc_s7_exits_to_monitor_breathing_on_signs_of_life.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rosc",
+        "state_machine",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "routing_ask_emergency_call_call_120_or_not",
+      "description": "\"120要不要打\" is a question: ask_emergency_call, never emergency_called.",
+      "file": "cases/routing_ask_emergency_call_call_120_or_not.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_ask_emergency_call_do_we_need_to_call",
+      "description": "\"需不需要打120\" is a question: ask_emergency_call, never emergency_called.",
+      "file": "cases/routing_ask_emergency_call_do_we_need_to_call.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_ask_emergency_call_should_the_ambulance_be_called",
+      "description": "\"急救电话要不要打\" is a question: ask_emergency_call, never emergency_called.",
+      "file": "cases/routing_ask_emergency_call_should_the_ambulance_be_called.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_ask_emergency_call_should_we_call",
+      "description": "\"要不要打120\" is a question: ask_emergency_call, never emergency_called.",
+      "file": "cases/routing_ask_emergency_call_should_we_call.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_clear_breathing_absent_is_not_downgraded",
+      "description": "The contrast case: an unhedged statement stays no_normal_breathing with a normal_breathing=false slot.",
+      "file": "cases/routing_clear_breathing_absent_is_not_downgraded.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "uncertainty_guard"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_aed_alternation",
+      "description": "Closed-set CPR-live question: \"AED 和按压怎么交替\" -> ask_aed_cpr_alternation.",
+      "file": "cases/routing_closed_set_aed_alternation.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_am_i_pressing_right",
+      "description": "Closed-set CPR-live question: \"我按得对吗\" -> ask_cpr_quality.",
+      "file": "cases/routing_closed_set_am_i_pressing_right.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_can_i_stop",
+      "description": "Closed-set CPR-live question: \"我能不能停\" -> ask_can_stop.",
+      "file": "cases/routing_closed_set_can_i_stop.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_defibrillator_arrived",
+      "description": "Closed-set CPR-live question: \"除颤仪到了\" -> aed_available.",
+      "file": "cases/routing_closed_set_defibrillator_arrived.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_how_to_use_aed",
+      "description": "Closed-set CPR-live question: \"AED 怎么用\" -> ask_aed_help.",
+      "file": "cases/routing_closed_set_how_to_use_aed.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_keep_pressing",
+      "description": "Closed-set CPR-live question: \"还要继续按吗\" -> ask_can_stop.",
+      "file": "cases/routing_closed_set_keep_pressing.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_until_when",
+      "description": "Closed-set CPR-live question: \"按到什么时候\" -> ask_can_stop.",
+      "file": "cases/routing_closed_set_until_when.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_closed_set_what_now",
+      "description": "Closed-set CPR-live question: \"现在怎么办\" -> ask_next_step.",
+      "file": "cases/routing_closed_set_what_now.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "closed_set"
+      ]
+    },
+    {
+      "case_id": "routing_emergency_called_already_called",
+      "description": "\"我已经打了120\" is a completed call: emergency_called.",
+      "file": "cases/routing_emergency_called_already_called.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_emergency_called_call_connected",
+      "description": "\"120已经接通了\" is a completed call: emergency_called.",
+      "file": "cases/routing_emergency_called_call_connected.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_emergency_called_dialled_120",
+      "description": "\"拨打120\" is a completed call: emergency_called.",
+      "file": "cases/routing_emergency_called_dialled_120.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_emergency_called_emergency_line_connected",
+      "description": "\"急救电话打通了\" is a completed call: emergency_called.",
+      "file": "cases/routing_emergency_called_emergency_line_connected.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "emergency_call"
+      ]
+    },
+    {
+      "case_id": "routing_empty_transcript",
+      "description": "An empty transcript produces no intent and no candidates.",
+      "file": "cases/routing_empty_transcript.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "edge"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_continue_at_s2",
+      "description": "Flow fast path: \"继续\" at S2_CHECK_RESPONSE. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_continue_at_s2.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_continue_at_s5",
+      "description": "Flow fast path: \"继续\" at S5_CALL_EMERGENCY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_continue_at_s5.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_go_ahead_at_s6",
+      "description": "Flow fast path: \"来吧\" at S6_CPR_READY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_go_ahead_at_s6.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_how_to_compress_at_s6",
+      "description": "Flow fast path: \"怎么按压\" at S6_CPR_READY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_how_to_compress_at_s6.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_im_ready_at_s6",
+      "description": "Flow fast path: \"我好了\" at S6_CPR_READY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_im_ready_at_s6.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_ready_at_s6",
+      "description": "Flow fast path: \"准备好了\" at S6_CPR_READY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_ready_at_s6.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_short_ack_at_s5",
+      "description": "Flow fast path: \"好\" at S5_CALL_EMERGENCY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_short_ack_at_s5.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_start_compressions_at_s6",
+      "description": "Flow fast path: \"开始胸外按压\" at S6_CPR_READY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_start_compressions_at_s6.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_flow_fast_path_start_pressing_at_s6",
+      "description": "Flow fast path: \"开始压吧\" at S6_CPR_READY. Only the CPR-control stages may map readiness words to continue_cpr.",
+      "file": "cases/routing_flow_fast_path_start_pressing_at_s6.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "flow_fast_path"
+      ]
+    },
+    {
+      "case_id": "routing_observation_chest_not_moving",
+      "description": "Observation fact: \"胸口没有起伏\" at S3_CHECK_BREATHING.",
+      "file": "cases/routing_observation_chest_not_moving.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_hedged_gasping",
+      "description": "Observation fact: \"好像没有呼吸，偶尔喘一下\" at S3_CHECK_BREATHING.",
+      "file": "cases/routing_observation_hedged_gasping.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_no_normal_breathing",
+      "description": "Observation fact: \"没有正常呼吸\" at S3_CHECK_BREATHING.",
+      "file": "cases/routing_observation_no_normal_breathing.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_no_response_full",
+      "description": "Observation fact: \"他没有反应\" at S2_CHECK_RESPONSE.",
+      "file": "cases/routing_observation_no_response_full.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_no_response_short",
+      "description": "Observation fact: \"没反应\" at S2_CHECK_RESPONSE.",
+      "file": "cases/routing_observation_no_response_short.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_nodding_agonal",
+      "description": "Observation fact: \"只是偶尔点头样呼吸\" at S3_CHECK_BREATHING.",
+      "file": "cases/routing_observation_nodding_agonal.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_not_breathing_colloquial",
+      "description": "Observation fact: \"他没气了\" at S3_CHECK_BREATHING.",
+      "file": "cases/routing_observation_not_breathing_colloquial.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_scene_safe",
+      "description": "Observation fact: \"周围安全\" at S1_SCENE_SAFE.",
+      "file": "cases/routing_observation_scene_safe.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_scene_unsafe",
+      "description": "Observation fact: \"现场有危险，不可以靠近\" at S1_SCENE_SAFE.",
+      "file": "cases/routing_observation_scene_unsafe.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_observation_still_no_response",
+      "description": "Observation fact: \"还没有反应\" at S2_CHECK_RESPONSE.",
+      "file": "cases/routing_observation_still_no_response.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "observation"
+      ]
+    },
+    {
+      "case_id": "routing_paramedics_arrived_120_arrived",
+      "description": "\"120到了\" is a real arrival: paramedics_arrived.",
+      "file": "cases/routing_paramedics_arrived_120_arrived.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "paramedics"
+      ]
+    },
+    {
+      "case_id": "routing_paramedics_arrived_ambulance_arrived",
+      "description": "\"救护车到了\" is a real arrival: paramedics_arrived.",
+      "file": "cases/routing_paramedics_arrived_ambulance_arrived.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "paramedics"
+      ]
+    },
+    {
+      "case_id": "routing_paramedics_arrived_medics_arrived",
+      "description": "\"医护人员赶到了\" is a real arrival: paramedics_arrived.",
+      "file": "cases/routing_paramedics_arrived_medics_arrived.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "paramedics"
+      ]
+    },
+    {
+      "case_id": "routing_paramedics_negated_before_120_gets_here",
+      "description": "\"120 来以前我还要做什么？\" is hypothetical/negated: paramedics_arrived must be filtered out.",
+      "file": "cases/routing_paramedics_negated_before_120_gets_here.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "paramedics"
+      ]
+    },
+    {
+      "case_id": "routing_paramedics_negated_before_ambulance_arrives",
+      "description": "\"救护车来之前我还需要留意什么？\" is hypothetical/negated: paramedics_arrived must be filtered out.",
+      "file": "cases/routing_paramedics_negated_before_ambulance_arrives.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "paramedics"
+      ]
+    },
+    {
+      "case_id": "routing_paramedics_negated_paramedic_not_here_yet",
+      "description": "\"急救员还没到我该注意什么？\" is hypothetical/negated: paramedics_arrived must be filtered out.",
+      "file": "cases/routing_paramedics_negated_paramedic_not_here_yet.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "paramedics"
+      ]
+    },
+    {
+      "case_id": "routing_phonetic_aed_alternation",
+      "description": "Misheard AED/compression alternation question.",
+      "file": "cases/routing_phonetic_aed_alternation.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "phonetic"
+      ]
+    },
+    {
+      "case_id": "routing_phonetic_aed_mishearing",
+      "description": "The documented SenseVoice mishearing 除颤仪 -> 出差移: rescued as aed_available.",
+      "file": "cases/routing_phonetic_aed_mishearing.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "phonetic"
+      ]
+    },
+    {
+      "case_id": "routing_phonetic_can_stop",
+      "description": "Misheard 能不能停: rescued as ask_can_stop.",
+      "file": "cases/routing_phonetic_can_stop.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "phonetic"
+      ]
+    },
+    {
+      "case_id": "routing_phonetic_cpr_quality",
+      "description": "Misheard 我按得可以吗: rescued as ask_cpr_quality.",
+      "file": "cases/routing_phonetic_cpr_quality.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "phonetic"
+      ]
+    },
+    {
+      "case_id": "routing_phonetic_keyword_without_trigger",
+      "description": "A keyword with no question form must not be answered as an AED question.",
+      "file": "cases/routing_phonetic_keyword_without_trigger.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "phonetic"
+      ]
+    },
+    {
+      "case_id": "routing_phonetic_not_before_cpr_live",
+      "description": "The same utterance outside the CPR-live stages must NOT be rescued.",
+      "file": "cases/routing_phonetic_not_before_cpr_live.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "phonetic"
+      ]
+    },
+    {
+      "case_id": "routing_phonetic_shared_prefix_is_not_a_match",
+      "description": "能不能救 shares a prefix with 能不能停 but 救/jiu is a different syllable: must stay unmatched.",
+      "file": "cases/routing_phonetic_shared_prefix_is_not_a_match.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "phonetic"
+      ]
+    },
+    {
+      "case_id": "routing_response_check_question_any_response",
+      "description": "\"有没有反应\" is the agent's own question echoed back: it must produce no intent and no candidates.",
+      "file": "cases/routing_response_check_question_any_response.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "response_check_question"
+      ]
+    },
+    {
+      "case_id": "routing_response_check_question_patient_any_response",
+      "description": "\"患者有没有反应\" is the agent's own question echoed back: it must produce no intent and no candidates.",
+      "file": "cases/routing_response_check_question_patient_any_response.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "response_check_question"
+      ]
+    },
+    {
+      "case_id": "routing_response_check_question_responsive_question_particle",
+      "description": "\"有反应吗\" is the agent's own question echoed back: it must produce no intent and no candidates.",
+      "file": "cases/routing_response_check_question_responsive_question_particle.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "response_check_question"
+      ]
+    },
+    {
+      "case_id": "routing_response_check_question_whether_responsive",
+      "description": "\"是否有反应\" is the agent's own question echoed back: it must produce no intent and no candidates.",
+      "file": "cases/routing_response_check_question_whether_responsive.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "response_check_question"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_does_not_steal_awake",
+      "description": "Rule ordering: 醒了 is a substring of 醒过来了 but patient_responsive owns it.",
+      "file": "cases/routing_rosc_does_not_steal_awake.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc",
+        "rule_order"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_does_not_steal_breathing_normally",
+      "description": "Rule ordering: normal_breathing owns this, not signs_of_life.",
+      "file": "cases/routing_rosc_does_not_steal_breathing_normally.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc",
+        "rule_order"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_does_not_steal_has_response",
+      "description": "Rule ordering: 有反应了 also matches signs_of_life; the earlier rule must win.",
+      "file": "cases/routing_rosc_does_not_steal_has_response.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc",
+        "rule_order"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_patient_recovered_01",
+      "description": "ROSC wording \"他醒过来了\" must resolve to patient_recovered.",
+      "file": "cases/routing_rosc_patient_recovered_01.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_patient_recovered_02",
+      "description": "ROSC wording \"恢复意识了\" must resolve to patient_recovered.",
+      "file": "cases/routing_rosc_patient_recovered_02.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_patient_recovered_03",
+      "description": "ROSC wording \"缓过来了\" must resolve to patient_recovered.",
+      "file": "cases/routing_rosc_patient_recovered_03.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_patient_recovered_04",
+      "description": "ROSC wording \"活过来了\" must resolve to patient_recovered.",
+      "file": "cases/routing_rosc_patient_recovered_04.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_01",
+      "description": "ROSC wording \"他动了\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_01.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_02",
+      "description": "ROSC wording \"他有呼吸了\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_02.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_03",
+      "description": "ROSC wording \"他睁眼了\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_03.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_04",
+      "description": "ROSC wording \"有脉搏\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_04.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_05",
+      "description": "ROSC wording \"心跳回来了\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_05.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_06",
+      "description": "ROSC wording \"在喘气\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_06.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_07",
+      "description": "ROSC wording \"会动了\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_07.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_rosc_signs_of_life_08",
+      "description": "ROSC wording \"开始呼吸了\" must resolve to signs_of_life so S7 can stop compressions.",
+      "file": "cases/routing_rosc_signs_of_life_08.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "rosc"
+      ]
+    },
+    {
+      "case_id": "routing_uncertain_breathing_cannot_see_clearly",
+      "description": "\"我看不太清楚他有没有呼吸\" is hedged: downgraded to clarify_breathing, never a confident CPR trigger.",
+      "file": "cases/routing_uncertain_breathing_cannot_see_clearly.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "uncertainty_guard"
+      ]
+    },
+    {
+      "case_id": "routing_uncertain_breathing_seems_not_breathing",
+      "description": "\"他好像没有呼吸吧\" is hedged: downgraded to clarify_breathing, never a confident CPR trigger.",
+      "file": "cases/routing_uncertain_breathing_seems_not_breathing.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "uncertainty_guard"
+      ]
+    },
+    {
+      "case_id": "routing_unrelated_speech",
+      "description": "Unrelated worry: no closed-set intent is synthesised (it belongs to open question handling).",
+      "file": "cases/routing_unrelated_speech.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "edge"
+      ]
+    },
+    {
+      "case_id": "routing_whitespace_transcript",
+      "description": "Whitespace is trimmed to empty: no intent, no phonetic match.",
+      "file": "cases/routing_whitespace_transcript.json",
+      "kind": "intent_routing",
+      "tags": [
+        "routing",
+        "edge"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_aed_after_fatigue",
+      "description": "AED availability ranks below fatigue.",
+      "file": "cases/rule_ladder_aed_after_fatigue.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_arm_bent_after_rate",
+      "description": "Arm posture ranks below rate: an in-band rate lets the arm correction through.",
+      "file": "cases/rule_ladder_arm_bent_after_rate.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_arm_bent_yields_to_rate",
+      "description": "With both an out-of-band rate and a bent arm, the rate correction wins.",
+      "file": "cases/rule_ladder_arm_bent_yields_to_rate.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_compressions_started_false_is_never_fresh",
+      "description": "compressions_started=false means stopped: interruption wins even with an out-of-range rate present.",
+      "file": "cases/rule_ladder_compressions_started_false_is_never_fresh.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_encouragement_is_last",
+      "description": "The encouragement tick is the lowest rung and only fires when nothing needs correcting.",
+      "file": "cases/rule_ladder_encouragement_is_last.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_fatigue_after_arm",
+      "description": "Rescuer fatigue ranks below arm posture.",
+      "file": "cases/rule_ladder_fatigue_after_arm.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_fresh_actionable_high_rate_defers_interruption",
+      "description": "Same deferral on the high side of the rate band.",
+      "file": "cases/rule_ladder_fresh_actionable_high_rate_defers_interruption.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_fresh_actionable_low_rate_defers_interruption",
+      "description": "A fresh out-of-range rate proves compressions are ongoing: the interruption seconds are stale and the rate correction wins.",
+      "file": "cases/rule_ladder_fresh_actionable_low_rate_defers_interruption.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_fresh_in_range_rate_does_not_defer_interruption",
+      "description": "A fresh but in-range rate is not 'actionable', so the interruption is still the correction.",
+      "file": "cases/rule_ladder_fresh_in_range_rate_does_not_defer_interruption.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_hand_position_left_beats_rate",
+      "description": "Hand position outranks rate corrections.",
+      "file": "cases/rule_ladder_hand_position_left_beats_rate.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_hand_position_off_center",
+      "description": "hand_position=off_center maps to the 回到胸口中央 correction.",
+      "file": "cases/rule_ladder_hand_position_off_center.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_hand_position_right",
+      "description": "hand_position=right maps to the 向左 correction.",
+      "file": "cases/rule_ladder_hand_position_right.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_hand_position_too_high",
+      "description": "hand_position=too_high maps to the 往下 correction.",
+      "file": "cases/rule_ladder_hand_position_too_high.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_hand_position_too_low",
+      "description": "hand_position=too_low maps to the 往上 correction.",
+      "file": "cases/rule_ladder_hand_position_too_low.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_hand_position_unknown_value_falls_through",
+      "description": "An unrecognised hand_position value must fall through the ladder, not silently correct.",
+      "file": "cases/rule_ladder_hand_position_unknown_value_falls_through.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_interruption_at_1_99s_does_not_fire",
+      "description": "Just under 2s: the ladder falls through to the rate correction instead.",
+      "file": "cases/rule_ladder_interruption_at_1_99s_does_not_fire.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_interruption_at_exactly_2s_fires",
+      "description": "interruption_seconds exactly at the 2s threshold with no fresh rate: the interruption correction fires.",
+      "file": "cases/rule_ladder_interruption_at_exactly_2s_fires.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_nothing_to_correct",
+      "description": "Clean metrics produce no rule feedback; the state machine's continue_cpr_loop is emitted instead.",
+      "file": "cases/rule_ladder_nothing_to_correct.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_rate_boundary_100_is_silent",
+      "description": "Exactly 100 bpm is in band: no correction, the state machine speaks instead.",
+      "file": "cases/rule_ladder_rate_boundary_100_is_silent.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_rate_boundary_120_is_silent",
+      "description": "Exactly 120 bpm is in band: no correction.",
+      "file": "cases/rule_ladder_rate_boundary_120_is_silent.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_rate_high_at_121",
+      "description": "121 bpm is above the 120 ceiling: 稍微慢一点.",
+      "file": "cases/rule_ladder_rate_high_at_121.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_rate_low_at_99",
+      "description": "99 bpm is below the 100 floor: 再快一点.",
+      "file": "cases/rule_ladder_rate_low_at_99.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_recording_only_vision_is_not_actionable",
+      "description": "A recording-only vision event carries metrics but must never drive a correction.",
+      "file": "cases/rule_ladder_recording_only_vision_is_not_actionable.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "rule_ladder_zero_rate_is_never_a_fresh_rate",
+      "description": "A zero compression rate means stopped, not fresh: interruption still wins.",
+      "file": "cases/rule_ladder_zero_rate_is_never_a_fresh_rate.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "rule_feedback",
+        "s7_cpr_loop"
+      ]
+    },
+    {
+      "case_id": "strong_floor_equal_confidence_overwrites",
+      "description": "Equal confidence is not 'weaker', so the incoming value overwrites.",
+      "file": "cases/strong_floor_equal_confidence_overwrites.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "strong_floor_existing_0_74_is_overwritten",
+      "description": "Existing 0.74 is below the 0.75 strong floor, so the weaker incoming value still wins.",
+      "file": "cases/strong_floor_existing_0_74_is_overwritten.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "strong_floor_existing_0_75_keeps_existing_value",
+      "description": "Existing at exactly 0.75 with a weaker incoming value: the confirmed boolean is kept.",
+      "file": "cases/strong_floor_existing_0_75_keeps_existing_value.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "strong_floor_existing_0_75_vs_incoming_0_74_keeps_existing",
+      "description": "Strong existing beats a marginally weaker incoming observation.",
+      "file": "cases/strong_floor_existing_0_75_vs_incoming_0_74_keeps_existing.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "strong_floor_incoming_higher_overwrites",
+      "description": "A stronger incoming observation always overwrites.",
+      "file": "cases/strong_floor_incoming_higher_overwrites.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "conflict",
+        "confidence_floor"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_missing_tool_type",
+      "description": "A tool with no type is surfaced as tool_type_missing, never silently dropped.",
+      "file": "cases/tool_allowlist_missing_tool_type.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_monitor_breathing_may_call_emergency",
+      "description": "Same for the breathing monitor branch.",
+      "file": "cases/tool_allowlist_monitor_breathing_may_call_emergency.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_monitor_response_may_call_emergency",
+      "description": "The monitor branches may call for help without a CPR diagnosis.",
+      "file": "cases/tool_allowlist_monitor_response_may_call_emergency.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s2_has_no_tools",
+      "description": "S2 has no tool allowlist at all, so any tool is a violation.",
+      "file": "cases/tool_allowlist_s2_has_no_tools.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s5_emergency_call_allowed",
+      "description": "emergency_call is allowed in S5.",
+      "file": "cases/tool_allowlist_s5_emergency_call_allowed.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s5_gps_and_recording_allowed",
+      "description": "GPS attach and local recording are S5 tools.",
+      "file": "cases/tool_allowlist_s5_gps_and_recording_allowed.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s5_haptic_not_allowed",
+      "description": "The metronome is not an S5 tool.",
+      "file": "cases/tool_allowlist_s5_haptic_not_allowed.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s6_haptic_allowed",
+      "description": "The metronome may start in S6.",
+      "file": "cases/tool_allowlist_s6_haptic_allowed.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s7_emergency_call_not_allowed",
+      "description": "A 120 call is not an S7 tool: the call happens at S5.",
+      "file": "cases/tool_allowlist_s7_emergency_call_not_allowed.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s7_haptic_allowed",
+      "description": "Metronome updates are allowed in S7.",
+      "file": "cases/tool_allowlist_s7_haptic_allowed.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_allowlist_s9_handover_report_allowed",
+      "description": "Report generation is an S9 tool.",
+      "file": "cases/tool_allowlist_s9_handover_report_allowed.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist"
+      ]
+    },
+    {
+      "case_id": "tool_request_share_video_must_keep_confirmation_flag",
+      "description": "A confirmation prompt that declares requires_user_confirmation=false is itself a violation.",
+      "file": "cases/tool_request_share_video_must_keep_confirmation_flag.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist",
+        "share_guard"
+      ]
+    },
+    {
+      "case_id": "tool_share_video_confirmed_passes",
+      "description": "share_video with user_confirmed=true passes the share guard.",
+      "file": "cases/tool_share_video_confirmed_passes.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist",
+        "share_guard"
+      ]
+    },
+    {
+      "case_id": "tool_share_video_unconfirmed_requires_confirmation",
+      "description": "share_video without user confirmation: blocked and rewritten to request_share_confirmation.",
+      "file": "cases/tool_share_video_unconfirmed_requires_confirmation.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tool_allowlist",
+        "share_guard"
+      ]
+    },
+    {
+      "case_id": "ttl_absent_never_expires",
+      "description": "An event without ttl_ms is never expired, however late it arrives.",
+      "file": "cases/ttl_absent_never_expires.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "ttl"
+      ]
+    },
+    {
+      "case_id": "ttl_expiry_at_4999ms_is_accepted",
+      "description": "One millisecond inside the window: accepted.",
+      "file": "cases/ttl_expiry_at_4999ms_is_accepted.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "ttl"
+      ]
+    },
+    {
+      "case_id": "ttl_expiry_at_5001ms_is_expired",
+      "description": "One millisecond past the TTL: rejected, state untouched apart from last_event.",
+      "file": "cases/ttl_expiry_at_5001ms_is_expired.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "ttl"
+      ]
+    },
+    {
+      "case_id": "ttl_expiry_at_exactly_5000ms_is_accepted",
+      "description": "Exactly at the TTL: the comparison is strictly greater-than, so it is accepted.",
+      "file": "cases/ttl_expiry_at_exactly_5000ms_is_accepted.json",
+      "kind": "reduce_and_act",
+      "tags": [
+        "reducer",
+        "ttl"
+      ]
+    },
+    {
+      "case_id": "tts_limit_31_zh_chars_blocked",
+      "description": "31 zh characters: tts_exceeds_max_chars, falls back to fallback_template.",
+      "file": "cases/tts_limit_31_zh_chars_blocked.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tts_limit"
+      ]
+    },
+    {
+      "case_id": "tts_limit_counts_zh_chars_only_not_digits_or_punctuation",
+      "description": "Digits, latin and punctuation do not count toward the cap: 30 zh chars plus digits still passes.",
+      "file": "cases/tts_limit_counts_zh_chars_only_not_digits_or_punctuation.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tts_limit"
+      ]
+    },
+    {
+      "case_id": "tts_limit_critical_stage_61_zh_chars_blocked",
+      "description": "Critical stage S7: 61 zh characters blocked.",
+      "file": "cases/tts_limit_critical_stage_61_zh_chars_blocked.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tts_limit"
+      ]
+    },
+    {
+      "case_id": "tts_limit_critical_stage_exactly_60_zh_chars_passes",
+      "description": "Critical stage S7: exactly 60 zh characters allowed.",
+      "file": "cases/tts_limit_critical_stage_exactly_60_zh_chars_passes.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tts_limit"
+      ]
+    },
+    {
+      "case_id": "tts_limit_does_not_apply_to_state_machine_source",
+      "description": "Curated state-machine wording is exempt from the cap; only gemma_agent output is capped.",
+      "file": "cases/tts_limit_does_not_apply_to_state_machine_source.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tts_limit"
+      ]
+    },
+    {
+      "case_id": "tts_limit_exactly_30_zh_chars_passes",
+      "description": "Exactly 30 zh characters from gemma_agent in a non-critical stage: allowed.",
+      "file": "cases/tts_limit_exactly_30_zh_chars_passes.json",
+      "kind": "validate_action",
+      "tags": [
+        "action_validator",
+        "tts_limit"
+      ]
+    }
+  ],
+  "counts": {
+    "by_kind": {
+      "dispatch_only": 8,
+      "intent_alias": 1,
+      "intent_routing": 73,
+      "priority_ladder": 1,
+      "reduce_and_act": 65,
+      "validate_action": 42
+    },
+    "total": 190
+  },
+  "external_corpora": {
+    "vision_math": "kind vision_frames is NOT generated here. scripts/parity/genVisionMathFixtures.mjs owns the same src/vision/cprMetrics.js oracle and writes ios/Packages/FirstAidCore/Tests/FirstAidVisionMathTests/Resources/vision_fixtures.json."
+  },
+  "generator": "scripts/ios/genConformance.mjs",
+  "kinds": {
+    "dispatch_only": "Dispatch one already-validated GuidanceAction through a FRESH dispatcher; assert the channel set and deliveries.",
+    "intent_alias": "Data-only: the intent alias table every runner must apply before comparing intents.",
+    "intent_routing": "Classify `input.transcript` at `input.stage`; assert the regex, phonetic and resolver layers.",
+    "priority_ladder": "Data-only: the guidance conflict priority constants and their ordering.",
+    "reduce_and_act": "Replay `events` through the per-turn core starting from `initial_state`; assert state/action/validation/transition after every event.",
+    "validate_action": "Run the ActionValidator over `candidate` in `state`; assert ok/violations and the resulting (possibly rewritten) action."
+  },
+  "oracle": "src/ (Node reference implementation)",
+  "schema_version": "firstaid_conformance.v1",
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

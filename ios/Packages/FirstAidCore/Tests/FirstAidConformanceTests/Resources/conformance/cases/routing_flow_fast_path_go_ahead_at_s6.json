@@ -1,0 +1,47 @@
+{
+  "case_id": "routing_flow_fast_path_go_ahead_at_s6",
+  "description": "Flow fast path: \"来吧\" at S6_CPR_READY. Only the CPR-control stages may map readiness words to continue_cpr.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "continue_cpr",
+          "intent_raw": "continue_cpr",
+          "rule_index": 17,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "continue_cpr",
+      "intent_raw": "continue_cpr",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "intent_normalized": "continue_cpr",
+      "intent_raw": "continue_cpr",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "rule_flow_fast_path"
+    }
+  },
+  "input": {
+    "stage": "S6_CPR_READY",
+    "transcript": "来吧"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "flow_fast_path"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

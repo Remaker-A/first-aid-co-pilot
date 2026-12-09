@@ -1,0 +1,679 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DBCD39937809EEF9C05B67A /* FirstAidLive in Frameworks */ = {isa = PBXBuildFile; productRef = 30947FC69D70E86E86E0A5E7 /* FirstAidLive */; };
+		43E8ED622DE6E66339FD00BE /* GemmaRunnerLiteRT in Frameworks */ = {isa = PBXBuildFile; productRef = 9501E4CA08F56E996550ECEB /* GemmaRunnerLiteRT */; };
+		55C5D169EBCA9848579D6629 /* LiveUiSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 912C5E00CC213F1B036A1AB2 /* LiveUiSink.swift */; };
+		618F9ADE6EB458CF272470EC /* LiveHapticSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0843E2E3005A67339FC924 /* LiveHapticSink.swift */; };
+		79E2F1097774302D39DA374C /* SelfTestRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 105DD64A244E320A632D6E58 /* SelfTestRunner.swift */; };
+		7B02A09B353CA9D772CF7BB5 /* DispatchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02AA6378D4B8889A1490D866 /* DispatchViewModel.swift */; };
+		8B49F6288EBFC81F989B40CC /* LiveTtsSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBAE633A491C3ABBA73C6903 /* LiveTtsSink.swift */; };
+		8D8D2171847DACADC19A8CCE /* FirstAidCore in Frameworks */ = {isa = PBXBuildFile; productRef = 57E540E15C65D449B61F329D /* FirstAidCore */; };
+		9B5BA949DD11DCCF17AEE319 /* FirstAidCopilotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E4B78E1245166E089F070EB /* FirstAidCopilotApp.swift */; };
+		AD66168B40014BBAFCD5D860 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DE73B0C6892541251124F92 /* ContentView.swift */; };
+		C0D3C002A11C4F00A0000001 /* EmergencyLocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3C002A11C4F00A0000002 /* EmergencyLocationService.swift */; };
+		C0D3C003A11C4F00A0000001 /* EmergencyLocationServicePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3C003A11C4F00A0000004 /* EmergencyLocationServicePolicyTests.swift */; };
+		C0D3C003A11C4F00A0000002 /* EmergencyLocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D3C002A11C4F00A0000002 /* EmergencyLocationService.swift */; };
+		C0D3C003A11C4F00A0000003 /* FirstAidLive in Frameworks */ = {isa = PBXBuildFile; productRef = 30947FC69D70E86E86E0A5E7 /* FirstAidLive */; };
+		A73D99C511F64B1F8C0A1001 /* LiveProactiveCueOutput.swift in Sources */ = {isa = PBXBuildFile; fileRef = A73D99C511F64B1F8C0A1002 /* LiveProactiveCueOutput.swift */; };
+		DF0E50E4E9E8E8BB2FC84007 /* GemmaNluSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB84DFC8E39E5CB94C951DF5 /* GemmaNluSetup.swift */; };
+		E05E6655AFFBF091E7B97C61 /* DemoActionCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4F23ED3005962D40F4FB4AB /* DemoActionCatalog.swift */; };
+		E2C2DDA1EEBBCE04B80D1561 /* FirstAidNluBridge in Frameworks */ = {isa = PBXBuildFile; productRef = 8D7A8E4178388ABCB6BC916B /* FirstAidNluBridge */; };
+		C0D3C001A11C4F00A0000001 /* FirstAidOpenQuestionBridge in Frameworks */ = {isa = PBXBuildFile; productRef = C0D3C001A11C4F00A0000002 /* FirstAidOpenQuestionBridge */; };
+		C0D3C004A11C4F00A0000001 /* FirstAidHandoverBridge in Frameworks */ = {isa = PBXBuildFile; productRef = C0D3C004A11C4F00A0000002 /* FirstAidHandoverBridge */; };
+		FC5283F0F77E648E1836B260 /* LiveToolSink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E5231C582CFB37B783A351 /* LiveToolSink.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		02AA6378D4B8889A1490D866 /* DispatchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DispatchViewModel.swift; sourceTree = "<group>"; };
+		105DD64A244E320A632D6E58 /* SelfTestRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfTestRunner.swift; sourceTree = "<group>"; };
+		2DE73B0C6892541251124F92 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C0D3C002A11C4F00A0000002 /* EmergencyLocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyLocationService.swift; sourceTree = "<group>"; };
+		C0D3C003A11C4F00A0000004 /* EmergencyLocationServicePolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmergencyLocationServicePolicyTests.swift; sourceTree = "<group>"; };
+		C0D3C003A11C4F00A0000005 /* FirstAidCopilotAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FirstAidCopilotAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A73D99C511F64B1F8C0A1002 /* LiveProactiveCueOutput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveProactiveCueOutput.swift; sourceTree = "<group>"; };
+		43E5231C582CFB37B783A351 /* LiveToolSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveToolSink.swift; sourceTree = "<group>"; };
+		4E4B78E1245166E089F070EB /* FirstAidCopilotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstAidCopilotApp.swift; sourceTree = "<group>"; };
+		5A0843E2E3005A67339FC924 /* LiveHapticSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveHapticSink.swift; sourceTree = "<group>"; };
+		627717FE74CCFFF60D5963D8 /* FirstAidLive */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FirstAidLive; path = ../Packages/FirstAidLive; sourceTree = SOURCE_ROOT; };
+		6E2966FE0DAAC2DD5628EE5B /* FirstAidCopilotApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FirstAidCopilotApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8011F4E0735F0A0C4B577881 /* GemmaRunner */ = {isa = PBXFileReference; lastKnownFileType = folder; name = GemmaRunner; path = ../GemmaRunner; sourceTree = SOURCE_ROOT; };
+		8872CE34554736374F675363 /* FirstAidCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FirstAidCore; path = ../Packages/FirstAidCore; sourceTree = SOURCE_ROOT; };
+		912C5E00CC213F1B036A1AB2 /* LiveUiSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveUiSink.swift; sourceTree = "<group>"; };
+		DB84DFC8E39E5CB94C951DF5 /* GemmaNluSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaNluSetup.swift; sourceTree = "<group>"; };
+		DBAE633A491C3ABBA73C6903 /* LiveTtsSink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveTtsSink.swift; sourceTree = "<group>"; };
+		E4F23ED3005962D40F4FB4AB /* DemoActionCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoActionCatalog.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		015BB1E9F4DB9683B24A21D5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D8D2171847DACADC19A8CCE /* FirstAidCore in Frameworks */,
+				0DBCD39937809EEF9C05B67A /* FirstAidLive in Frameworks */,
+				E2C2DDA1EEBBCE04B80D1561 /* FirstAidNluBridge in Frameworks */,
+				C0D3C001A11C4F00A0000001 /* FirstAidOpenQuestionBridge in Frameworks */,
+				C0D3C004A11C4F00A0000001 /* FirstAidHandoverBridge in Frameworks */,
+				43E8ED622DE6E66339FD00BE /* GemmaRunnerLiteRT in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D3C003A11C4F00A0000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0D3C003A11C4F00A0000003 /* FirstAidLive in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		240A63B0A97DD2B2F076A2CA /* FirstAidCopilotApp */ = {
+			isa = PBXGroup;
+			children = (
+				2DE73B0C6892541251124F92 /* ContentView.swift */,
+				C0D3C002A11C4F00A0000002 /* EmergencyLocationService.swift */,
+				A73D99C511F64B1F8C0A1002 /* LiveProactiveCueOutput.swift */,
+				E4F23ED3005962D40F4FB4AB /* DemoActionCatalog.swift */,
+				02AA6378D4B8889A1490D866 /* DispatchViewModel.swift */,
+				4E4B78E1245166E089F070EB /* FirstAidCopilotApp.swift */,
+				DB84DFC8E39E5CB94C951DF5 /* GemmaNluSetup.swift */,
+				105DD64A244E320A632D6E58 /* SelfTestRunner.swift */,
+				8AF0E226CDEA0B3B483A3FDA /* Sinks */,
+			);
+			path = FirstAidCopilotApp;
+			sourceTree = "<group>";
+		};
+		6FC7AFD8A59B134DE1948F11 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8872CE34554736374F675363 /* FirstAidCore */,
+				627717FE74CCFFF60D5963D8 /* FirstAidLive */,
+				8011F4E0735F0A0C4B577881 /* GemmaRunner */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		8AF0E226CDEA0B3B483A3FDA /* Sinks */ = {
+			isa = PBXGroup;
+			children = (
+				5A0843E2E3005A67339FC924 /* LiveHapticSink.swift */,
+				43E5231C582CFB37B783A351 /* LiveToolSink.swift */,
+				DBAE633A491C3ABBA73C6903 /* LiveTtsSink.swift */,
+				912C5E00CC213F1B036A1AB2 /* LiveUiSink.swift */,
+			);
+			path = Sinks;
+			sourceTree = "<group>";
+		};
+		C0D3C003A11C4F00A0000007 /* FirstAidCopilotAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				C0D3C003A11C4F00A0000004 /* EmergencyLocationServicePolicyTests.swift */,
+			);
+			path = FirstAidCopilotAppTests;
+			sourceTree = "<group>";
+		};
+		8FC27AC7BB0ABA0B324E6441 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6E2966FE0DAAC2DD5628EE5B /* FirstAidCopilotApp.app */,
+				C0D3C003A11C4F00A0000005 /* FirstAidCopilotAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FC249C888C411CD8FFE4C297 = {
+			isa = PBXGroup;
+			children = (
+				240A63B0A97DD2B2F076A2CA /* FirstAidCopilotApp */,
+				C0D3C003A11C4F00A0000007 /* FirstAidCopilotAppTests */,
+				6FC7AFD8A59B134DE1948F11 /* Packages */,
+				8FC27AC7BB0ABA0B324E6441 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6913CB265BB45E3830D63091 /* FirstAidCopilotApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E1398AE8BA46684E24A5AB26 /* Build configuration list for PBXNativeTarget "FirstAidCopilotApp" */;
+			buildPhases = (
+				3878F71A1DA9B1FCAA608E4E /* Sources */,
+				015BB1E9F4DB9683B24A21D5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FirstAidCopilotApp;
+			packageProductDependencies = (
+				57E540E15C65D449B61F329D /* FirstAidCore */,
+				30947FC69D70E86E86E0A5E7 /* FirstAidLive */,
+				8D7A8E4178388ABCB6BC916B /* FirstAidNluBridge */,
+				C0D3C001A11C4F00A0000002 /* FirstAidOpenQuestionBridge */,
+				C0D3C004A11C4F00A0000002 /* FirstAidHandoverBridge */,
+				9501E4CA08F56E996550ECEB /* GemmaRunnerLiteRT */,
+			);
+			productName = FirstAidCopilotApp;
+			productReference = 6E2966FE0DAAC2DD5628EE5B /* FirstAidCopilotApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C0D3C003A11C4F00A0000008 /* FirstAidCopilotAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0D3C003A11C4F00A000000D /* Build configuration list for PBXNativeTarget "FirstAidCopilotAppTests" */;
+			buildPhases = (
+				C0D3C003A11C4F00A0000009 /* Sources */,
+				C0D3C003A11C4F00A0000006 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FirstAidCopilotAppTests;
+			packageProductDependencies = (
+				30947FC69D70E86E86E0A5E7 /* FirstAidLive */,
+			);
+			productName = FirstAidCopilotAppTests;
+			productReference = C0D3C003A11C4F00A0000005 /* FirstAidCopilotAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		355C71D13B1900DEA868EEF6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					C0D3C003A11C4F00A0000008 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 6913CB265BB45E3830D63091;
+					};
+					6913CB265BB45E3830D63091 = {
+
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 154C9A5846A4F3DE1CF31FE0 /* Build configuration list for PBXProject "FirstAidCopilotApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FC249C888C411CD8FFE4C297;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0864E8FF3933465B78297408 /* XCLocalSwiftPackageReference "../Packages/FirstAidCore" */,
+				7C65F72F03D0126D4A90379D /* XCLocalSwiftPackageReference "../Packages/FirstAidLive" */,
+				A5BF655252C4F0E9608D0334 /* XCLocalSwiftPackageReference "../GemmaRunner" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8FC27AC7BB0ABA0B324E6441 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6913CB265BB45E3830D63091 /* FirstAidCopilotApp */,
+				C0D3C003A11C4F00A0000008 /* FirstAidCopilotAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3878F71A1DA9B1FCAA608E4E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD66168B40014BBAFCD5D860 /* ContentView.swift in Sources */,
+				C0D3C002A11C4F00A0000001 /* EmergencyLocationService.swift in Sources */,
+				A73D99C511F64B1F8C0A1001 /* LiveProactiveCueOutput.swift in Sources */,
+				E05E6655AFFBF091E7B97C61 /* DemoActionCatalog.swift in Sources */,
+				7B02A09B353CA9D772CF7BB5 /* DispatchViewModel.swift in Sources */,
+				9B5BA949DD11DCCF17AEE319 /* FirstAidCopilotApp.swift in Sources */,
+				DF0E50E4E9E8E8BB2FC84007 /* GemmaNluSetup.swift in Sources */,
+				618F9ADE6EB458CF272470EC /* LiveHapticSink.swift in Sources */,
+				FC5283F0F77E648E1836B260 /* LiveToolSink.swift in Sources */,
+				8B49F6288EBFC81F989B40CC /* LiveTtsSink.swift in Sources */,
+				55C5D169EBCA9848579D6629 /* LiveUiSink.swift in Sources */,
+				79E2F1097774302D39DA374C /* SelfTestRunner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0D3C003A11C4F00A0000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0D3C003A11C4F00A0000001 /* EmergencyLocationServicePolicyTests.swift in Sources */,
+				C0D3C003A11C4F00A0000002 /* EmergencyLocationService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0C30ADC926334321786F7704 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		251A8920F4D73F8525DA654C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GEMMA_DEMO_ENABLED = NO;
+				GEMMA_DISPLAY_NAME = "First Aid Copilot";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FirstAidCopilotApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "First Aid Copilot";
+				INFOPLIST_KEY_GemmaDemoEnabled = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于观察胸外按压的手位和节奏，实时给出纠错提示。画面只在本机分析。";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "用于在模拟拨打120时自动填充现场位置到急救播报稿。位置信息仅在本机用于本次急救。";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "用于听取你的口头汇报（例如：他没有反应），据此推进急救流程。语音只在本机处理。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "用于把你的语音转成文字并识别急救意图。识别优先在本机离线完成。";
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firstaidcopilot.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A048A588CF8543FF3D571B6C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E7E08E35D8B59E442086D534 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GEMMA_DEMO_ENABLED = NO;
+				GEMMA_DISPLAY_NAME = "First Aid Copilot";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FirstAidCopilotApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "First Aid Copilot";
+				INFOPLIST_KEY_GemmaDemoEnabled = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于观察胸外按压的手位和节奏，实时给出纠错提示。画面只在本机分析。";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "用于在模拟拨打120时自动填充现场位置到急救播报稿。位置信息仅在本机用于本次急救。";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "用于听取你的口头汇报（例如：他没有反应），据此推进急救流程。语音只在本机处理。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "用于把你的语音转成文字并识别急救意图。识别优先在本机离线完成。";
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firstaidcopilot.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C0D3C003A11C4F00A000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firstaidcopilot.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "";
+			};
+			name = Debug;
+		};
+		C0D3C003A11C4F00A000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firstaidcopilot.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "";
+			};
+			name = Release;
+		};
+		C0D3C005A11C4F00A0000001 /* GemmaDemo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG GEMMA_DEMO";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = GemmaDemo;
+		};
+		C0D3C005A11C4F00A0000002 /* GemmaDemo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GEMMA_DEMO_ENABLED = YES;
+				GEMMA_DISPLAY_NAME = "First Aid Copilot · Gemma";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FirstAidCopilotApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "First Aid Copilot · Gemma";
+				INFOPLIST_KEY_GemmaDemoEnabled = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于观察胸外按压的手位和节奏，实时给出纠错提示。画面只在本机分析。";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "用于在模拟拨打120时自动填充现场位置到急救播报稿。位置信息仅在本机用于本次急救。";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "用于听取你的口头汇报（例如：他没有反应），据此推进急救流程。语音只在本机处理。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "用于把你的语音转成文字并识别急救意图。识别优先在本机离线完成。";
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firstaidcopilot.app.gemmademo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) GEMMA_DEMO";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = GemmaDemo;
+		};
+		C0D3C005A11C4F00A0000003 /* GemmaDemo */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.firstaidcopilot.app.gemmademo.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "";
+			};
+			name = GemmaDemo;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		154C9A5846A4F3DE1CF31FE0 /* Build configuration list for PBXProject "FirstAidCopilotApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0C30ADC926334321786F7704 /* Debug */,
+				C0D3C005A11C4F00A0000001 /* GemmaDemo */,
+				A048A588CF8543FF3D571B6C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E1398AE8BA46684E24A5AB26 /* Build configuration list for PBXNativeTarget "FirstAidCopilotApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7E08E35D8B59E442086D534 /* Debug */,
+				C0D3C005A11C4F00A0000002 /* GemmaDemo */,
+				251A8920F4D73F8525DA654C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C0D3C003A11C4F00A000000D /* Build configuration list for PBXNativeTarget "FirstAidCopilotAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0D3C003A11C4F00A000000A /* Debug */,
+				C0D3C005A11C4F00A0000003 /* GemmaDemo */,
+				C0D3C003A11C4F00A000000B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0864E8FF3933465B78297408 /* XCLocalSwiftPackageReference "../Packages/FirstAidCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/FirstAidCore;
+		};
+		7C65F72F03D0126D4A90379D /* XCLocalSwiftPackageReference "../Packages/FirstAidLive" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/FirstAidLive;
+		};
+		A5BF655252C4F0E9608D0334 /* XCLocalSwiftPackageReference "../GemmaRunner" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../GemmaRunner;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		30947FC69D70E86E86E0A5E7 /* FirstAidLive */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FirstAidLive;
+		};
+		57E540E15C65D449B61F329D /* FirstAidCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FirstAidCore;
+		};
+		8D7A8E4178388ABCB6BC916B /* FirstAidNluBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FirstAidNluBridge;
+		};
+		C0D3C001A11C4F00A0000002 /* FirstAidOpenQuestionBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FirstAidOpenQuestionBridge;
+		};
+		C0D3C004A11C4F00A0000002 /* FirstAidHandoverBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FirstAidHandoverBridge;
+		};
+		9501E4CA08F56E996550ECEB /* GemmaRunnerLiteRT */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GemmaRunnerLiteRT;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 355C71D13B1900DEA868EEF6 /* Project object */;
+}

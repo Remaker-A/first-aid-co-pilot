@@ -1,0 +1,47 @@
+{
+  "case_id": "routing_rosc_patient_recovered_04",
+  "description": "ROSC wording \"活过来了\" must resolve to patient_recovered.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "patient_recovered",
+          "intent_raw": "patient_recovered",
+          "rule_index": 7,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "patient_recovered",
+      "intent_raw": "patient_recovered",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "patient_recovered",
+      "intent_raw": "patient_recovered",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "活过来了"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "rosc"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

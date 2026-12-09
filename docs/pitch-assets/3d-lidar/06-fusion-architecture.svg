@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="40" x2="1780" y2="1040" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10141C"/><stop offset="1" stop-color="#05070B"/>
+    </linearGradient>
+    <linearGradient id="fusion" x1="944" y1="255" x2="1368" y2="770" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#AF52DE"/><stop offset="0.52" stop-color="#64D2FF"/><stop offset="1" stop-color="#FFD60A"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="24" flood-color="#000" flood-opacity="0.30"/></filter>
+  </defs>
+  <rect width="1920" height="1080" rx="36" fill="url(#bg)"/>
+  <circle cx="1055" cy="430" r="330" fill="#0A84FF" fill-opacity="0.035"/>
+
+  <text x="104" y="112" fill="white" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="47" font-weight="700">2D 身份主线 + 3D / LiDAR 空间旁路</text>
+  <text x="104" y="160" fill="white" fill-opacity="0.52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="22">身份只由 2D 多人姿态决定；真实深度只在匹配同一施救者后进入空间指标</text>
+
+  <!-- capture -->
+  <g filter="url(#shadow)">
+    <rect x="104" y="252" width="360" height="530" rx="34" fill="#111925" stroke="#0A84FF" stroke-opacity="0.62" stroke-width="2"/>
+    <rect x="134" y="286" width="118" height="31" rx="15.5" fill="#0A84FF" fill-opacity="0.16"/>
+    <text x="152" y="307" fill="#64D2FF" font-family="-apple-system, sans-serif" font-size="13" font-weight="750" letter-spacing="1.5">CAPTURE</text>
+    <text x="134" y="369" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="29" font-weight="680">后置 LiDAR 相机</text>
+    <text x="134" y="410" fill="white" fill-opacity="0.52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18">同一时刻、同一视角</text>
+    <rect x="134" y="468" width="300" height="102" rx="22" fill="#0A84FF" fill-opacity="0.08" stroke="#0A84FF" stroke-opacity="0.26"/>
+    <circle cx="180" cy="519" r="22" fill="#0A84FF" fill-opacity="0.20"/><rect x="167" y="508" width="26" height="19" rx="5" stroke="#64D2FF" stroke-width="3"/><path d="M193 513L204 508V528L193 523" stroke="#64D2FF" stroke-width="3" stroke-linejoin="round"/>
+    <text x="224" y="511" fill="white" font-family="-apple-system, sans-serif" font-size="19" font-weight="650">RGB · 720p / 30 fps</text>
+    <text x="224" y="539" fill="white" fill-opacity="0.46" font-family="-apple-system, sans-serif" font-size="15">CMSampleBuffer</text>
+    <rect x="134" y="590" width="300" height="102" rx="22" fill="#AF52DE" fill-opacity="0.08" stroke="#AF52DE" stroke-opacity="0.30"/>
+    <circle cx="180" cy="641" r="22" fill="#AF52DE" fill-opacity="0.20"/><circle cx="180" cy="641" r="11" stroke="#BF5AF2" stroke-width="3"/><circle cx="180" cy="641" r="3" fill="#BF5AF2"/>
+    <text x="224" y="633" fill="white" font-family="-apple-system, sans-serif" font-size="19" font-weight="650">Depth · 15 fps</text>
+    <text x="224" y="661" fill="white" fill-opacity="0.46" font-family="-apple-system, sans-serif" font-size="15">AVDepthData · absolute</text>
+    <text x="134" y="744" fill="white" fill-opacity="0.38" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">同步器对齐时间戳并记录丢帧证据</text>
+  </g>
+
+  <!-- center workers -->
+  <path d="M488 510H560" stroke="#50647F" stroke-width="3"/><path d="M548 499L561 510L548 521" stroke="#50647F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#shadow)">
+    <rect x="584" y="252" width="494" height="238" rx="32" fill="#101A18" stroke="#30D158" stroke-opacity="0.52" stroke-width="2"/>
+    <rect x="614" y="284" width="180" height="31" rx="15.5" fill="#30D158" fill-opacity="0.13"/>
+    <text x="632" y="305" fill="#32D77B" font-family="-apple-system, sans-serif" font-size="13" font-weight="750" letter-spacing="1.3">IDENTITY · EVERY FRAME</text>
+    <text x="614" y="364" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="28" font-weight="680">Vision 2D 多人姿态</text>
+    <text x="614" y="405" fill="white" fill-opacity="0.52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18">锁定施救者 · 隔离患者与旁观者</text>
+    <rect x="887" y="300" width="150" height="150" rx="28" fill="#30D158" fill-opacity="0.055" stroke="#30D158" stroke-opacity="0.14"/>
+    <path d="M930 333L994 340M930 333L914 378L950 420M994 340L1010 380L971 420M950 420H971" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#30D158"><circle cx="930" cy="333" r="5"/><circle cx="994" cy="340" r="5"/><circle cx="914" cy="378" r="5"/><circle cx="1010" cy="380" r="5"/><circle cx="950" cy="420" r="5"/><circle cx="971" cy="420" r="5"/></g>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="584" y="520" width="494" height="262" rx="32" fill="#181326" stroke="#AF52DE" stroke-opacity="0.54" stroke-width="2"/>
+    <rect x="614" y="552" width="142" height="31" rx="15.5" fill="#AF52DE" fill-opacity="0.15"/>
+    <text x="632" y="573" fill="#BF5AF2" font-family="-apple-system, sans-serif" font-size="13" font-weight="750" letter-spacing="1.3">SPATIAL · ~10 HZ</text>
+    <text x="614" y="632" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="28" font-weight="680">Vision 3D + 真实深度</text>
+    <text x="614" y="672" fill="white" fill-opacity="0.52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18">米制关节 · measured height · 深度证据</text>
+    <rect x="614" y="709" width="411" height="43" rx="21.5" fill="#AF52DE" fill-opacity="0.09"/>
+    <circle cx="638" cy="731" r="5" fill="#BF5AF2"/>
+    <text x="654" y="737" fill="white" fill-opacity="0.76" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">3D 投影回 2D，与锁定施救者匹配</text>
+  </g>
+
+  <!-- gate -->
+  <path d="M1102 510H1170" stroke="#50647F" stroke-width="3"/><path d="M1158 499L1171 510L1158 521" stroke="#50647F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#shadow)">
+    <rect x="1194" y="332" width="188" height="356" rx="94" fill="#11151D" stroke="url(#fusion)" stroke-width="3"/>
+    <circle cx="1288" cy="428" r="44" fill="#30D158" fill-opacity="0.12" stroke="#30D158" stroke-opacity="0.42"/>
+    <path d="M1267 429L1282 444L1310 411" stroke="#30D158" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1288" y="508" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="23" font-weight="680" text-anchor="middle">同一施救者</text>
+    <text x="1288" y="543" fill="white" fill-opacity="0.50" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" text-anchor="middle">3D ↔ 2D</text>
+    <text x="1288" y="571" fill="white" fill-opacity="0.50" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" text-anchor="middle">匹配门控</text>
+    <rect x="1230" y="611" width="116" height="34" rx="17" fill="#30D158" fill-opacity="0.12"/>
+    <text x="1288" y="634" fill="#32D77B" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700" text-anchor="middle">匹配才融合</text>
+  </g>
+
+  <!-- outputs -->
+  <path d="M1406 510H1470" stroke="#50647F" stroke-width="3"/><path d="M1458 499L1471 510L1458 521" stroke="#50647F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#shadow)">
+    <rect x="1494" y="252" width="322" height="238" rx="32" fill="#101A18" stroke="#30D158" stroke-opacity="0.42" stroke-width="2"/>
+    <text x="1524" y="304" fill="#32D77B" font-family="-apple-system, sans-serif" font-size="13" font-weight="750" letter-spacing="1.2">EXISTING PATH</text>
+    <text x="1524" y="362" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="27" font-weight="680">原有 CPR 指导</text>
+    <text x="1524" y="406" fill="white" fill-opacity="0.52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="17">频率 · 手位 · 质量 · 语音</text>
+    <text x="1524" y="448" fill="#32D77B" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="650">始终独立，不被实验值改写</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="1494" y="520" width="322" height="262" rx="32" fill="#211C0C" stroke="#FFD60A" stroke-opacity="0.48" stroke-width="2"/>
+    <text x="1524" y="572" fill="#FFD60A" font-family="-apple-system, sans-serif" font-size="13" font-weight="750" letter-spacing="1.2">SPATIAL UI</text>
+    <text x="1524" y="630" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="27" font-weight="680">空间实验指标</text>
+    <text x="1524" y="674" fill="white" fill-opacity="0.52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="17">3D 肘角 · 相机距离</text>
+    <text x="1524" y="708" fill="white" fill-opacity="0.52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="17">双腕轨迹 · 实验性位移</text>
+    <rect x="1524" y="728" width="124" height="32" rx="16" fill="#FF9F0A" fill-opacity="0.16"/>
+    <text x="1586" y="750" fill="#FFB340" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="750" text-anchor="middle">DEMO 估算</text>
+  </g>
+
+  <!-- fail-safe footer -->
+  <rect x="104" y="876" width="1712" height="122" rx="30" fill="white" fill-opacity="0.035" stroke="white" stroke-opacity="0.09"/>
+  <circle cx="156" cy="937" r="7" fill="#FF9F0A"/><text x="178" y="927" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="650">深度丢失</text><text x="178" y="957" fill="white" fill-opacity="0.47" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">立即隐藏厘米值，2D 继续</text>
+  <circle cx="680" cy="937" r="7" fill="#FF9F0A"/><text x="702" y="927" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="650">人物不匹配</text><text x="702" y="957" fill="white" fill-opacity="0.47" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">清空空间结果，不切换身份</text>
+  <circle cx="1224" cy="937" r="7" fill="#8E8E93"/><text x="1246" y="927" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="650">手持模式</text><text x="1246" y="957" fill="white" fill-opacity="0.47" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">关闭 3D / LiDAR 旁路</text>
+</svg>

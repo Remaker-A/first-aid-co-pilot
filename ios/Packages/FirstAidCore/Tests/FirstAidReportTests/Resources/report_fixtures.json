@@ -1,0 +1,4279 @@
+{
+  "generator": "scripts/parity/genReportFixtures.mjs",
+  "note": "Generated from src/report/*.js. Do not hand-edit; regenerate instead.",
+  "generated_at": "2026-06-05T10:05:00.000Z",
+  "call_brief_cases": [
+    {
+      "name": "empty_state_default_destination",
+      "state": {},
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": null,
+        "patient": {
+          "adult_likely": null,
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": false,
+          "unresponsive": false,
+          "no_normal_breathing": false,
+          "suspected_cardiac_arrest_handling": false,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location",
+          "missing_callback_number"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+      }
+    },
+    {
+      "name": "missing_location_only",
+      "state": {
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": null,
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location",
+          "missing_callback_number"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码未提供。请派救护车。"
+      }
+    },
+    {
+      "name": "present_location_full",
+      "state": {
+        "location": {
+          "address_line": "北京市朝阳区建国路88号",
+          "landmark": "SOHO现代城B座",
+          "latitude": 39.9087,
+          "longitude": 116.4574,
+          "accuracy_m": 15,
+          "floor": "18层",
+          "manual_note": "电梯左侧",
+          "provider": "gps",
+          "captured_at": "2026-06-05T10:00:00.000Z"
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "北京市朝阳区建国路88号",
+          "landmark": "SOHO现代城B座",
+          "latitude": 39.9087,
+          "longitude": 116.4574,
+          "accuracy_m": 15,
+          "floor": "18层",
+          "manual_note": "电梯左侧",
+          "provider": "gps",
+          "captured_at": "2026-06-05T10:00:00.000Z",
+          "low_accuracy": false
+        },
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [],
+        "script": "这里是北京市朝阳区建国路88号，地标SOHO现代城B座，楼层18层，现场备注电梯左侧，坐标39.908700,116.457400，定位精度约15米。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "low_accuracy_by_threshold",
+      "state": {
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 250
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 250,
+          "low_accuracy": true
+        },
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "low_accuracy_location"
+        ],
+        "script": "这里是某地，坐标39.900000,116.400000，定位精度约250米。定位可能不精确。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "low_accuracy_by_explicit_flag",
+      "state": {
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10,
+          "low_accuracy": true
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10,
+          "low_accuracy": true
+        },
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "low_accuracy_location"
+        ],
+        "script": "这里是某地，坐标39.900000,116.400000，定位精度约10米。定位可能不精确。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "low_accuracy_custom_threshold",
+      "state": {
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 50
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234",
+        "lowAccuracyThresholdM": 40
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 50,
+          "low_accuracy": true
+        },
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "low_accuracy_location"
+        ],
+        "script": "这里是某地，坐标39.900000,116.400000，定位精度约50米。定位可能不精确。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "missing_callback_number_only",
+      "state": {
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10,
+          "low_accuracy": false
+        },
+        "callback_number": null,
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_callback_number"
+        ],
+        "script": "这里是某地，坐标39.900000,116.400000，定位精度约10米。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码未提供。请派救护车。"
+      }
+    },
+    {
+      "name": "callback_from_state",
+      "state": {
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10
+        },
+        "callback_number": "13900005678",
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10,
+          "low_accuracy": false
+        },
+        "callback_number": "13900005678",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [],
+        "script": "这里是某地，坐标39.900000,116.400000，定位精度约10米。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13900005678。请派救护车。"
+      }
+    },
+    {
+      "name": "callback_from_tool_state_phone",
+      "state": {
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10
+        },
+        "tool_state": {
+          "phone_number": "13700009999"
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 10,
+          "low_accuracy": false
+        },
+        "callback_number": "13700009999",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [],
+        "script": "这里是某地，坐标39.900000,116.400000，定位精度约10米。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13700009999。请派救护车。"
+      }
+    },
+    {
+      "name": "adult_likely_true",
+      "state": {
+        "scope": {
+          "adult_likely": true
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": true,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "adult_likely_false_uses_site_person",
+      "state": {
+        "scope": {
+          "adult_likely": false
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": false,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": false,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场人员无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "adult_likely_null_defaults_site_adult",
+      "state": {
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "responsive_true",
+      "state": {
+        "confirmed_facts": {
+          "responsive": true,
+          "normal_breathing": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": true,
+          "normal_breathing": true,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": false,
+          "unresponsive": false,
+          "no_normal_breathing": false,
+          "suspected_cardiac_arrest_handling": false,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人有反应、有正常呼吸，暂未进行胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "responsive_null_unknown",
+      "state": {
+        "confirmed_facts": {
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": null,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": false,
+          "unresponsive": false,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": false,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、无正常呼吸，暂未进行胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "normal_breathing_true",
+      "state": {
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": true,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": false,
+          "unresponsive": true,
+          "no_normal_breathing": false,
+          "suspected_cardiac_arrest_handling": false,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、有正常呼吸，暂未进行胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "agonal_with_absent_breathing",
+      "state": {
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": true
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "agonal_with_null_breathing",
+      "state": {
+        "confirmed_facts": {
+          "responsive": false,
+          "agonal_breathing": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": null,
+          "agonal_breathing": true
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、可能喘息样呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "cpr_started_flag",
+      "state": {
+        "cpr_state": {
+          "started": true
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": true
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "cpr_started_at_string",
+      "state": {
+        "cpr_state": {
+          "started_at": "2026-06-05T10:00:00.000Z"
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": true
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "cpr_total_compressions_positive",
+      "state": {
+        "cpr_state": {
+          "total_compressions": 240
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": true
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "cpr_current_rate_positive",
+      "state": {
+        "cpr_state": {
+          "current_rate": 110
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": true
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "suspected_cardiac_arrest_explicit",
+      "state": {
+        "confirmed_facts": {
+          "suspected_cardiac_arrest": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": false,
+          "no_normal_breathing": false,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "adult_suspected_arrest_suppressed_by_non_adult",
+      "state": {
+        "scope": {
+          "adult_likely": false
+        },
+        "confirmed_facts": {
+          "suspected_cardiac_arrest": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": null,
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": false,
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": false,
+          "unresponsive": false,
+          "no_normal_breathing": false,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场人员反应未确认、呼吸未确认，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "destination_override_and_options_location",
+      "state": {
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "destination": "119",
+        "location": {
+          "address_line": "消防站",
+          "latitude": 39.91,
+          "longitude": 116.46,
+          "accuracy_m": 8
+        },
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "119",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "消防站",
+          "latitude": 39.91,
+          "longitude": 116.46,
+          "accuracy_m": 8,
+          "low_accuracy": false
+        },
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [],
+        "script": "这里是消防站，坐标39.910000,116.460000，定位精度约8米。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "non_integer_accuracy",
+      "state": {
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 12.5
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 12.5,
+          "low_accuracy": false
+        },
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [],
+        "script": "这里是某地，坐标39.900000,116.400000，定位精度约12.5米。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    },
+    {
+      "name": "location_object_empty",
+      "state": {
+        "location": {},
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "callback_number": "13800001234"
+      },
+      "expected": {
+        "schema": "firstaid_call_brief_v1",
+        "destination": "120",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "location": {
+          "low_accuracy": false
+        },
+        "callback_number": "13800001234",
+        "patient": {
+          "adult_likely": null,
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null
+        },
+        "assessment": {
+          "adult_suspected_cardiac_arrest": true,
+          "unresponsive": true,
+          "no_normal_breathing": true,
+          "suspected_cardiac_arrest_handling": true,
+          "cpr_in_progress": false
+        },
+        "flags": [
+          "missing_location"
+        ],
+        "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码13800001234。请派救护车。"
+      }
+    }
+  ],
+  "handover_report_cases": [
+    {
+      "name": "canonical_handover_narrative_scenario",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "interruption_seconds": 8
+                }
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "interruption_seconds": 5
+                }
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_test_handover",
+        "current_stage": "S9_HANDOVER",
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": true,
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "started_at": "2026-06-05T10:00:00.000Z",
+          "total_compressions": 240,
+          "average_rate": 112,
+          "quality_score": 88
+        },
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": true,
+          "recording_status": "recording",
+          "aed_status": "现场有 AED 事件",
+          "video_shared": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_test_handover",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": "2026-06-05T10:00:00.000Z",
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": false,
+            "normal_breathing": false,
+            "agonal_breathing": true
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": true,
+            "unresponsive": true,
+            "no_normal_breathing": true,
+            "suspected_cardiac_arrest_handling": true,
+            "cpr_in_progress": true
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": true,
+          "suspected_cardiac_arrest": true,
+          "summary": "无反应，无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理"
+        },
+        "cpr": {
+          "total_compressions": 240,
+          "current_rate": null,
+          "average_rate": 112,
+          "quality_score": 88,
+          "interruptions": [
+            {
+              "time": "2026-06-05T10:01:00.000Z",
+              "seconds": 8,
+              "detail": "cpr_interruption"
+            },
+            {
+              "time": "2026-06-05T10:02:00.000Z",
+              "seconds": 5,
+              "detail": "cpr_interruption"
+            }
+          ],
+          "corrections": []
+        },
+        "aed": {
+          "status": "现场有 AED 事件"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": "started",
+          "gps_attached": true,
+          "recording_status": "recording",
+          "video_record": "已获用户确认并分享"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          },
+          {
+            "time": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_test_handover\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码未提供。请派救护车。\n症状：无反应，无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理\nCPR 开始：10:00:00\n累计按压：240 次\n平均频率：112/min\n质量评分：88/100\n中断事件：10:01:00 8 秒；10:02:00 5 秒\n纠错事件：未记录\nAED：现场有 AED 事件\n施救者状态：未记录\n视频记录：已获用户确认并分享"
+    },
+    {
+      "name": "empty_entries",
+      "log_input": {
+        "entries": []
+      },
+      "state": {
+        "session_id": "sess_empty",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_empty",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": []
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_empty\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "log_input_as_array",
+      "log_input": [
+        {
+          "timestamp": "2026-06-05T10:01:00.000Z",
+          "category": "event",
+          "stage": "S7_CPR_LOOP",
+          "payload": {
+            "raw_event": {
+              "cpr_quality": {
+                "interruption_seconds": 3
+              }
+            }
+          }
+        }
+      ],
+      "state": {
+        "session_id": "sess_array",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_array",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [
+            {
+              "time": "2026-06-05T10:01:00.000Z",
+              "seconds": 3,
+              "detail": "cpr_interruption"
+            }
+          ],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_array\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：10:01:00 3 秒\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "cpr_quality_averaging",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "compression_rate": 100,
+                  "quality_score": 80
+                }
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "compression_rate": 120,
+                  "quality_score": 90
+                }
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_quality",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_quality",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": 110,
+          "quality_score": 85,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          },
+          {
+            "time": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_quality\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：110/min\n质量评分：85/100\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "cpr_quality_bpm_alias",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "compression_rate_bpm": 105,
+                  "quality_score": 70
+                }
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_bpm",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_bpm",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": 105,
+          "quality_score": 70,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_bpm\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：105/min\n质量评分：70/100\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "total_compressions_estimated_from_entries",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "total_compressions": 100
+                }
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "total_compressions": 130
+                }
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_est",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_est",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": 130,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          },
+          {
+            "time": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_est\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：130 次\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "corrections_interruption_intents",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "action",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "action": {
+                "intent": "correct_hand_position",
+                "log_event": {
+                  "detail": "手位置偏移"
+                }
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_log_event": {
+                "type": "correction.interruption",
+                "detail": "interruption"
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:03:00.000Z",
+            "category": "action",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "action": {
+                "intent": "correct_compression_rate"
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_corr",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_corr",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [
+            {
+              "time": "2026-06-05T10:02:00.000Z",
+              "seconds": null,
+              "detail": "interruption"
+            }
+          ],
+          "corrections": [
+            {
+              "time": "2026-06-05T10:01:00.000Z",
+              "type": "correct_hand_position",
+              "detail": "手位置偏移"
+            },
+            {
+              "time": "2026-06-05T10:02:00.000Z",
+              "type": "correction.interruption",
+              "detail": "interruption"
+            },
+            {
+              "time": "2026-06-05T10:03:00.000Z",
+              "type": "correct_compression_rate",
+              "detail": "correct_compression_rate"
+            }
+          ]
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "action",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": "手位置偏移"
+          },
+          {
+            "time": "2026-06-05T10:02:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "type": "correction.interruption",
+            "detail": "interruption"
+          },
+          {
+            "time": "2026-06-05T10:03:00.000Z",
+            "category": "action",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_corr\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：10:02:00\n纠错事件：10:01:00 手位置偏移；10:02:00 interruption；10:03:00 correct_compression_rate\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "aed_status_detected_from_entry",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S8_ASSISTANCE",
+            "payload": {
+              "raw_event": {
+                "user_input": {
+                  "intent": "aed_available"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_aed",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_aed",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "现场有 AED 事件"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S8_ASSISTANCE",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_aed\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：现场有 AED 事件\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "aed_status_from_event_type",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S8_ASSISTANCE",
+            "payload": {
+              "raw_event": {
+                "event_type": "AED_ARRIVED"
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_aed2",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_aed2",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "现场有 AED 事件"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S8_ASSISTANCE",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_aed2\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：现场有 AED 事件\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "rescuer_state_last_wins",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "rescuer_state": {
+                  "fatigue_level": "tired",
+                  "emotion": "calm"
+                }
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:03:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "rescuer_state": {
+                  "fatigue_level": "exhausted",
+                  "emotion": "anxious"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_rescuer",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_rescuer",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": "exhausted",
+          "emotion": "anxious"
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          },
+          {
+            "time": "2026-06-05T10:03:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_rescuer\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：anxious，exhausted\n视频记录：未知"
+    },
+    {
+      "name": "emergency_call_status_from_tool_action",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "action",
+            "stage": "S5_CALL_EMERGENCY",
+            "payload": {
+              "action": {
+                "tool_actions": {
+                  "type": "emergency_call"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_call",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_call",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": "started",
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "action",
+            "stage": "S5_CALL_EMERGENCY",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_call\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "emergency_call_status_mock_array",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "action",
+            "stage": "S5_CALL_EMERGENCY",
+            "payload": {
+              "action": {
+                "tool_action": [
+                  {
+                    "type": "mock_emergency_call"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_mock",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_mock",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": "started",
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "action",
+            "stage": "S5_CALL_EMERGENCY",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_mock\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "video_shared_true",
+      "log_input": {
+        "entries": []
+      },
+      "state": {
+        "session_id": "sess_v1",
+        "current_stage": "S9_HANDOVER",
+        "tool_state": {
+          "video_shared": true
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_v1",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "已获用户确认并分享"
+        },
+        "timeline": []
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_v1\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：已获用户确认并分享"
+    },
+    {
+      "name": "video_recording_status_saved",
+      "log_input": {
+        "entries": []
+      },
+      "state": {
+        "session_id": "sess_v2",
+        "current_stage": "S9_HANDOVER",
+        "tool_state": {
+          "recording_status": "saved"
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_v2",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": "saved",
+          "video_record": "已本地保存，等待用户确认分享"
+        },
+        "timeline": []
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_v2\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：已本地保存，等待用户确认分享"
+    },
+    {
+      "name": "video_unknown",
+      "log_input": {
+        "entries": []
+      },
+      "state": {
+        "session_id": "sess_v3",
+        "current_stage": "S9_HANDOVER",
+        "tool_state": {}
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_v3",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": []
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_v3\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "initial_assessment_time_inferred",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S2_CHECK_RESPONSE",
+            "payload": {
+              "raw_event": {
+                "event_type": "patient_unresponsive"
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S3_CHECK_BREATHING",
+            "payload": {
+              "raw_event": {
+                "event_type": "normal_breathing_absent"
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_iat",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_iat",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": "2026-06-05T10:01:00.000Z",
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S2_CHECK_RESPONSE",
+            "type": null,
+            "detail": null
+          },
+          {
+            "time": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S3_CHECK_BREATHING",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_iat\n初判时间：10:01:00\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "cpr_started_at_inferred_from_log_event",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_log_event": {
+                "type": "start_cpr_loop",
+                "detail": "loop"
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_cpr",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_cpr",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": "2026-06-05T10:02:00.000Z",
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:02:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "type": "start_cpr_loop",
+            "detail": "loop"
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_cpr\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：10:02:00\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "session_id_inferred",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "session_id": "sess_from_entry",
+            "payload": {
+              "raw_event": {
+                "event_type": "noop"
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_from_entry",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_from_entry\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "patient_id_override",
+      "log_input": {
+        "entries": []
+      },
+      "state": {
+        "session_id": "sess_p",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z",
+        "patientId": "pat_42"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_p",
+        "patient_id": "pat_42",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": []
+      },
+      "expected_text": "交接报告\n患者ID：pat_42\n会话ID：sess_p\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "handover_low_accuracy_location",
+      "log_input": {
+        "entries": []
+      },
+      "state": {
+        "session_id": "sess_loc",
+        "current_stage": "S9_HANDOVER",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 300
+        },
+        "confirmed_facts": {
+          "responsive": false,
+          "normal_breathing": false
+        }
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_loc",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": {
+          "address_line": "某地",
+          "latitude": 39.9,
+          "longitude": 116.4,
+          "accuracy_m": 300,
+          "low_accuracy": true
+        },
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": {
+            "address_line": "某地",
+            "latitude": 39.9,
+            "longitude": 116.4,
+            "accuracy_m": 300,
+            "low_accuracy": true
+          },
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": false,
+            "normal_breathing": false,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": true,
+            "unresponsive": true,
+            "no_normal_breathing": true,
+            "suspected_cardiac_arrest_handling": true,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "low_accuracy_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是某地，坐标39.900000,116.400000，定位精度约300米。定位可能不精确。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": false,
+          "normal_breathing": false,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "无反应，无正常呼吸"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [],
+          "corrections": []
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": []
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_loc\n初判时间：未记录\n位置：某地，坐标39.900000,116.400000，定位精度约300米，定位可能不精确\n120 播报摘要：这里是某地，坐标39.900000,116.400000，定位精度约300米。定位可能不精确。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码未提供。请派救护车。\n症状：无反应，无正常呼吸\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：未记录\n纠错事件：未记录\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    },
+    {
+      "name": "interruption_both_branches",
+      "log_input": {
+        "entries": [
+          {
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_event": {
+                "cpr_quality": {
+                  "interruption_seconds": 7
+                }
+              }
+            }
+          },
+          {
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "raw_log_event": {
+                "type": "correction.interruption",
+                "detail": "interruption"
+              }
+            }
+          }
+        ]
+      },
+      "state": {
+        "session_id": "sess_int",
+        "current_stage": "S9_HANDOVER"
+      },
+      "options": {
+        "generatedAt": "2026-06-05T10:05:00.000Z"
+      },
+      "expected_json": {
+        "schema": "firstaid_handover_report_v1",
+        "session_id": "sess_int",
+        "patient_id": "anonymous",
+        "generated_at": "2026-06-05T10:05:00.000Z",
+        "initial_assessment_time": null,
+        "cpr_started_at": null,
+        "current_stage": "S9_HANDOVER",
+        "location": null,
+        "call_brief": {
+          "schema": "firstaid_call_brief_v1",
+          "destination": "120",
+          "generated_at": "2026-06-05T10:05:00.000Z",
+          "location": null,
+          "callback_number": null,
+          "patient": {
+            "adult_likely": null,
+            "responsive": null,
+            "normal_breathing": null,
+            "agonal_breathing": null
+          },
+          "assessment": {
+            "adult_suspected_cardiac_arrest": false,
+            "unresponsive": false,
+            "no_normal_breathing": false,
+            "suspected_cardiac_arrest_handling": false,
+            "cpr_in_progress": false
+          },
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "symptoms": {
+          "responsive": null,
+          "normal_breathing": null,
+          "agonal_breathing": null,
+          "suspected_cardiac_arrest": null,
+          "summary": "呼吸不确定"
+        },
+        "cpr": {
+          "total_compressions": null,
+          "current_rate": null,
+          "average_rate": null,
+          "quality_score": null,
+          "interruptions": [
+            {
+              "time": "2026-06-05T10:01:00.000Z",
+              "seconds": 7,
+              "detail": "cpr_interruption"
+            },
+            {
+              "time": "2026-06-05T10:02:00.000Z",
+              "seconds": null,
+              "detail": "interruption"
+            }
+          ],
+          "corrections": [
+            {
+              "time": "2026-06-05T10:02:00.000Z",
+              "type": "correction.interruption",
+              "detail": "interruption"
+            }
+          ]
+        },
+        "aed": {
+          "status": "未知"
+        },
+        "rescuer": {
+          "fatigue_level": null,
+          "emotion": null
+        },
+        "tools": {
+          "emergency_call_status": null,
+          "gps_attached": null,
+          "recording_status": null,
+          "video_record": "未知"
+        },
+        "timeline": [
+          {
+            "time": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "type": null,
+            "detail": null
+          },
+          {
+            "time": "2026-06-05T10:02:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "type": "correction.interruption",
+            "detail": "interruption"
+          }
+        ]
+      },
+      "expected_text": "交接报告\n患者ID：匿名\n会话ID：sess_int\n初判时间：未记录\n位置：位置未获取\n120 播报摘要：这里是位置未获取，坐标未获取，定位精度未知。现场成人反应未确认、呼吸未确认，暂未进行胸外按压。回拨号码未提供。请派救护车。\n症状：呼吸不确定\nCPR 开始：未记录\n累计按压：未记录\n平均频率：未记录\n质量评分：未记录\n中断事件：10:01:00 7 秒；10:02:00\n纠错事件：10:02:00 interruption\nAED：未知\n施救者状态：未记录\n视频记录：未知"
+    }
+  ],
+  "session_log_cases": [
+    {
+      "name": "empty_log",
+      "options": {
+        "sessionId": "sess_empty",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [],
+      "expected_json": {
+        "session_id": "sess_empty",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:00:00.000Z",
+        "entries": [],
+        "summary": {
+          "event_count": 0,
+          "action_count": 0,
+          "log_event_count": 0,
+          "state_count": 0,
+          "first_event_at": null,
+          "last_event_at": null,
+          "last_stage": null
+        }
+      }
+    },
+    {
+      "name": "single_event",
+      "options": {
+        "sessionId": "sess_one",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "patient_unresponsive",
+              "timestamp": "2026-06-05T10:01:00.000Z"
+            },
+            {
+              "current_stage": "S2_CHECK_RESPONSE"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_one",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:01:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_one",
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S2_CHECK_RESPONSE",
+            "payload": {
+              "event_id": null,
+              "event_type": "patient_unresponsive",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "patient_unresponsive",
+                "timestamp": "2026-06-05T10:01:00.000Z"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 1,
+          "action_count": 0,
+          "log_event_count": 0,
+          "state_count": 0,
+          "first_event_at": "2026-06-05T10:01:00.000Z",
+          "last_event_at": "2026-06-05T10:01:00.000Z",
+          "last_stage": "S2_CHECK_RESPONSE"
+        }
+      }
+    },
+    {
+      "name": "action_with_log_event_auto_appended",
+      "options": {
+        "sessionId": "sess_auto",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordAction",
+          "args": [
+            {
+              "action_id": "a1",
+              "intent": "start_cpr_guidance",
+              "log_event": {
+                "type": "cpr_started",
+                "detail": "loop"
+              }
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_auto",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:00:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_auto",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "action",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "action_id": "a1",
+              "intent": "start_cpr_guidance",
+              "priority": null,
+              "source": null,
+              "validation": {
+                "ok": true,
+                "violations": []
+              },
+              "action": {
+                "action_id": "a1",
+                "intent": "start_cpr_guidance",
+                "log_event": {
+                  "type": "cpr_started",
+                  "detail": "loop"
+                }
+              }
+            }
+          },
+          {
+            "log_id": "log_0002",
+            "sequence_id": 2,
+            "session_id": "sess_auto",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "type": "cpr_started",
+              "detail": "loop",
+              "related_action_id": "a1",
+              "raw_log_event": {
+                "type": "cpr_started",
+                "detail": "loop"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 0,
+          "action_count": 1,
+          "log_event_count": 1,
+          "state_count": 0,
+          "first_event_at": null,
+          "last_event_at": null,
+          "last_stage": "S7_CPR_LOOP"
+        }
+      }
+    },
+    {
+      "name": "action_without_log_event",
+      "options": {
+        "sessionId": "sess_act",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordAction",
+          "args": [
+            {
+              "action_id": "a2",
+              "intent": "continue_cpr"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_act",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:00:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_act",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "action",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "action_id": "a2",
+              "intent": "continue_cpr",
+              "priority": null,
+              "source": null,
+              "validation": {
+                "ok": true,
+                "violations": []
+              },
+              "action": {
+                "action_id": "a2",
+                "intent": "continue_cpr"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 0,
+          "action_count": 1,
+          "log_event_count": 0,
+          "state_count": 0,
+          "first_event_at": null,
+          "last_event_at": null,
+          "last_stage": "S7_CPR_LOOP"
+        }
+      }
+    },
+    {
+      "name": "record_state_snapshot",
+      "options": {
+        "sessionId": "sess_state",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordState",
+          "args": [
+            {
+              "current_stage": "S7_CPR_LOOP",
+              "confirmed_facts": {
+                "responsive": false
+              },
+              "cpr_state": {
+                "started": true
+              }
+            },
+            {
+              "event_id": "e1"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_state",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:00:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_state",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "state",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": "e1",
+              "current_stage": "S7_CPR_LOOP",
+              "previous_stage": null,
+              "confirmed_facts": {
+                "responsive": false
+              },
+              "tool_state": {},
+              "cpr_state": {
+                "started": true
+              },
+              "dialogue_state": {}
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 0,
+          "action_count": 0,
+          "log_event_count": 0,
+          "state_count": 1,
+          "first_event_at": null,
+          "last_event_at": null,
+          "last_stage": "S7_CPR_LOOP"
+        }
+      }
+    },
+    {
+      "name": "explicit_log_event",
+      "options": {
+        "sessionId": "sess_le",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordLogEvent",
+          "args": [
+            {
+              "type": "correction.interruption",
+              "detail": "interruption"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_le",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:00:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_le",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "type": "correction.interruption",
+              "detail": "interruption",
+              "related_action_id": null,
+              "raw_log_event": {
+                "type": "correction.interruption",
+                "detail": "interruption"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 0,
+          "action_count": 0,
+          "log_event_count": 1,
+          "state_count": 0,
+          "first_event_at": null,
+          "last_event_at": null,
+          "last_stage": "S7_CPR_LOOP"
+        }
+      }
+    },
+    {
+      "name": "mixed_sequence_summary",
+      "options": {
+        "sessionId": "sess_mix",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "patient_unresponsive",
+              "timestamp": "2026-06-05T10:01:00.000Z"
+            },
+            {
+              "current_stage": "S2_CHECK_RESPONSE"
+            }
+          ]
+        },
+        {
+          "method": "recordState",
+          "args": [
+            {
+              "current_stage": "S3_CHECK_BREATHING",
+              "confirmed_facts": {
+                "responsive": false
+              }
+            },
+            {}
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "normal_breathing_absent",
+              "timestamp": "2026-06-05T10:02:00.000Z"
+            },
+            {
+              "current_stage": "S3_CHECK_BREATHING"
+            }
+          ]
+        },
+        {
+          "method": "recordAction",
+          "args": [
+            {
+              "action_id": "a1",
+              "intent": "start_cpr_guidance"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordLogEvent",
+          "args": [
+            {
+              "type": "cpr_quality_sample",
+              "detail": "rate_110"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_mix",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:00:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_mix",
+            "timestamp": "2026-06-05T10:01:00.000Z",
+            "category": "event",
+            "stage": "S2_CHECK_RESPONSE",
+            "payload": {
+              "event_id": null,
+              "event_type": "patient_unresponsive",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "patient_unresponsive",
+                "timestamp": "2026-06-05T10:01:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0002",
+            "sequence_id": 2,
+            "session_id": "sess_mix",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "state",
+            "stage": "S3_CHECK_BREATHING",
+            "payload": {
+              "event_id": null,
+              "current_stage": "S3_CHECK_BREATHING",
+              "previous_stage": null,
+              "confirmed_facts": {
+                "responsive": false
+              },
+              "tool_state": {},
+              "cpr_state": {},
+              "dialogue_state": {}
+            }
+          },
+          {
+            "log_id": "log_0003",
+            "sequence_id": 3,
+            "session_id": "sess_mix",
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S3_CHECK_BREATHING",
+            "payload": {
+              "event_id": null,
+              "event_type": "normal_breathing_absent",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "normal_breathing_absent",
+                "timestamp": "2026-06-05T10:02:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0004",
+            "sequence_id": 4,
+            "session_id": "sess_mix",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "action",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "action_id": "a1",
+              "intent": "start_cpr_guidance",
+              "priority": null,
+              "source": null,
+              "validation": {
+                "ok": true,
+                "violations": []
+              },
+              "action": {
+                "action_id": "a1",
+                "intent": "start_cpr_guidance"
+              }
+            }
+          },
+          {
+            "log_id": "log_0005",
+            "sequence_id": 5,
+            "session_id": "sess_mix",
+            "timestamp": "2026-06-05T10:00:00.000Z",
+            "category": "log_event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "type": "cpr_quality_sample",
+              "detail": "rate_110",
+              "related_action_id": null,
+              "raw_log_event": {
+                "type": "cpr_quality_sample",
+                "detail": "rate_110"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 2,
+          "action_count": 1,
+          "log_event_count": 1,
+          "state_count": 1,
+          "first_event_at": "2026-06-05T10:01:00.000Z",
+          "last_event_at": "2026-06-05T10:02:00.000Z",
+          "last_stage": "S7_CPR_LOOP"
+        }
+      }
+    },
+    {
+      "name": "zero_padding_tenth_entry",
+      "options": {
+        "sessionId": "sess_pad",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:000:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:01m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:02m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:03m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:04m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:05m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:06m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:07m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:08m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        },
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "tick",
+              "timestamp": "2026-06-05T10:09m:00.000Z"
+            },
+            {
+              "current_stage": "S7_CPR_LOOP"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_pad",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:09m:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:000:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:000:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0002",
+            "sequence_id": 2,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:01m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:01m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0003",
+            "sequence_id": 3,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:02m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:02m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0004",
+            "sequence_id": 4,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:03m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:03m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0005",
+            "sequence_id": 5,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:04m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:04m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0006",
+            "sequence_id": 6,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:05m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:05m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0007",
+            "sequence_id": 7,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:06m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:06m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0008",
+            "sequence_id": 8,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:07m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:07m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0009",
+            "sequence_id": 9,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:08m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:08m:00.000Z"
+              }
+            }
+          },
+          {
+            "log_id": "log_0010",
+            "sequence_id": 10,
+            "session_id": "sess_pad",
+            "timestamp": "2026-06-05T10:09m:00.000Z",
+            "category": "event",
+            "stage": "S7_CPR_LOOP",
+            "payload": {
+              "event_id": null,
+              "event_type": "tick",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "tick",
+                "timestamp": "2026-06-05T10:09m:00.000Z"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 10,
+          "action_count": 0,
+          "log_event_count": 0,
+          "state_count": 0,
+          "first_event_at": "2026-06-05T10:000:00.000Z",
+          "last_event_at": "2026-06-05T10:09m:00.000Z",
+          "last_stage": "S7_CPR_LOOP"
+        }
+      }
+    },
+    {
+      "name": "default_timestamp_from_now",
+      "options": {
+        "sessionId": "sess_now",
+        "startedAt": "2026-06-05T10:00:00.000Z",
+        "now": "2026-06-05T10:03:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "no_ts"
+            },
+            {
+              "current_stage": "S2_CHECK_RESPONSE"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_now",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:03:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_now",
+            "timestamp": "2026-06-05T10:03:00.000Z",
+            "category": "event",
+            "stage": "S2_CHECK_RESPONSE",
+            "payload": {
+              "event_id": null,
+              "event_type": "no_ts",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "no_ts"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 1,
+          "action_count": 0,
+          "log_event_count": 0,
+          "state_count": 0,
+          "first_event_at": "2026-06-05T10:03:00.000Z",
+          "last_event_at": "2026-06-05T10:03:00.000Z",
+          "last_stage": "S2_CHECK_RESPONSE"
+        }
+      }
+    },
+    {
+      "name": "started_at_defaults_to_now",
+      "options": {
+        "sessionId": "sess_sd",
+        "now": "2026-06-05T10:00:00.000Z"
+      },
+      "steps": [
+        {
+          "method": "recordEvent",
+          "args": [
+            {
+              "event_type": "first",
+              "timestamp": "2026-06-05T10:02:00.000Z"
+            },
+            {
+              "current_stage": "S2_CHECK_RESPONSE"
+            }
+          ]
+        }
+      ],
+      "expected_json": {
+        "session_id": "sess_sd",
+        "started_at": "2026-06-05T10:00:00.000Z",
+        "updated_at": "2026-06-05T10:02:00.000Z",
+        "entries": [
+          {
+            "log_id": "log_0001",
+            "sequence_id": 1,
+            "session_id": "sess_sd",
+            "timestamp": "2026-06-05T10:02:00.000Z",
+            "category": "event",
+            "stage": "S2_CHECK_RESPONSE",
+            "payload": {
+              "event_id": null,
+              "event_type": "first",
+              "source": null,
+              "mode": null,
+              "stage_hint": null,
+              "raw_event": {
+                "event_type": "first",
+                "timestamp": "2026-06-05T10:02:00.000Z"
+              }
+            }
+          }
+        ],
+        "summary": {
+          "event_count": 1,
+          "action_count": 0,
+          "log_event_count": 0,
+          "state_count": 0,
+          "first_event_at": "2026-06-05T10:02:00.000Z",
+          "last_event_at": "2026-06-05T10:02:00.000Z",
+          "last_stage": "S2_CHECK_RESPONSE"
+        }
+      }
+    }
+  ]
+}

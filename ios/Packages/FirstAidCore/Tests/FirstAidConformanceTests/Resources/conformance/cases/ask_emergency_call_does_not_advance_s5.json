@@ -1,0 +1,369 @@
+{
+  "case_id": "ask_emergency_call_does_not_advance_s5",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "Asking whether to call 120 is a question, not a completed call: S5 must stay S5. Recording it as emergency_called was the second live drift.",
+  "events": [
+    {
+      "event_id": "evt_conf_0001",
+      "event_type": "user_response",
+      "session_id": "sess_conformance",
+      "source": "stt",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "ttl_ms": 5000,
+      "user_input": {
+        "confidence": 0.9,
+        "intent": "ask_emergency_call"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "action": {
+        "call_brief": {
+          "assessment": {
+            "adult_suspected_cardiac_arrest": true,
+            "cpr_in_progress": true,
+            "no_normal_breathing": true,
+            "suspected_cardiac_arrest_handling": true,
+            "unresponsive": true
+          },
+          "callback_number": null,
+          "destination": "120",
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "generated_at": "2026-01-01T00:00:00.000Z",
+          "location": null,
+          "patient": {
+            "adult_likely": true,
+            "agonal_breathing": null,
+            "normal_breathing": false,
+            "responsive": false
+          },
+          "schema": "firstaid_call_brief_v1",
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "start_emergency_call_and_cpr",
+        "log_event": {
+          "detail": "call_120_gps_recording",
+          "type": "emergency_call_started"
+        },
+        "min_interval_ms": 0,
+        "priority": "critical",
+        "reason_codes": [
+          "adult_scope",
+          "unresponsive",
+          "no_normal_breathing"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S5_CALL_EMERGENCY",
+        "throttle_key": "stage.call_emergency",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_action": [
+          {
+            "audit": {
+              "demo_hack": true,
+              "real_emergency_test_requires_manual_approval": true
+            },
+            "briefing": {
+              "mode": "speaker_tts_best_effort",
+              "repeat_interval_seconds": 12,
+              "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码未提供。请派救护车。",
+              "visible_script_required": true
+            },
+            "cancel_window_seconds": 3,
+            "demo_modes": [
+              "test_auto_call",
+              "accessibility_click_120",
+              "dial_only_fallback"
+            ],
+            "mode": "demo_configured",
+            "requires_user_confirmation": false,
+            "speakerphone": true,
+            "target": "120",
+            "type": "emergency_call",
+            "visible_script_required": true
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "start_local_recording"
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "attach_gps_location"
+          }
+        ],
+        "tool_actions": [
+          {
+            "audit": {
+              "demo_hack": true,
+              "real_emergency_test_requires_manual_approval": true
+            },
+            "briefing": {
+              "mode": "speaker_tts_best_effort",
+              "repeat_interval_seconds": 12,
+              "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，按疑似心脏骤停处理，正在胸外按压。回拨号码未提供。请派救护车。",
+              "visible_script_required": true
+            },
+            "cancel_window_seconds": 3,
+            "demo_modes": [
+              "test_auto_call",
+              "accessibility_click_120",
+              "dial_only_fallback"
+            ],
+            "mode": "demo_configured",
+            "requires_user_confirmation": false,
+            "speakerphone": true,
+            "target": "120",
+            "type": "emergency_call",
+            "visible_script_required": true
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "start_local_recording"
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "attach_gps_location"
+          }
+        ],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "我将为你拨打 120，请保持手机免提。现在准备胸外按压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "正在呼叫 120",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "保持免提，准备胸外按压",
+          "status_tags": [
+            "呼叫120",
+            "GPS",
+            "录制"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "prepare_cpr_position"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": null,
+          "agonal_breathing_source": null,
+          "breathing_confidence": null,
+          "breathing_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [],
+          "normal_breathing": false,
+          "normal_breathing_confidence": null,
+          "normal_breathing_source": null,
+          "recheck_required": false,
+          "responsive": false,
+          "responsive_confidence": null,
+          "responsive_source": null,
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": null,
+          "current_rate": 110,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 80,
+          "quality_source": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 30
+        },
+        "current_stage": "S5_CALL_EMERGENCY",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "ask_emergency_call",
+            "event_id": "evt_conf_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "user_response"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_conf_0001",
+          "event_type": "user_response",
+          "sequence_id": null,
+          "source": "stt",
+          "stage_hint": null,
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "location": null,
+        "mode": "demo_assisted",
+        "previous_stage": "S5_CALL_EMERGENCY",
+        "rescuer_state": {
+          "confidence": null,
+          "emotion": null,
+          "fatigue_level": null,
+          "hesitation_seconds": 0,
+          "source": null
+        },
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": null,
+          "adult_likely_source": null,
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": null,
+          "scene_safe_source": null
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": null,
+          "handover_generated": false,
+          "network": null,
+          "recording_status": "not_started"
+        },
+        "updated_at": "2026-01-01T00:00:00.000Z"
+      },
+      "transition": {
+        "current_stage": "S5_CALL_EMERGENCY",
+        "decision": "START_CPR",
+        "next_stage": "S5_CALL_EMERGENCY"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "initial_state": {
+    "action_control": {
+      "active_priority": "normal",
+      "cooldowns": {}
+    },
+    "confirmed_facts": {
+      "agonal_breathing": null,
+      "agonal_breathing_confidence": null,
+      "agonal_breathing_source": null,
+      "breathing_confidence": null,
+      "breathing_source": "vision_patient",
+      "conflicts": [],
+      "evidence": [],
+      "normal_breathing": false,
+      "normal_breathing_confidence": null,
+      "normal_breathing_source": null,
+      "recheck_required": false,
+      "responsive": false,
+      "responsive_confidence": null,
+      "responsive_source": null,
+      "suspected_cardiac_arrest": true
+    },
+    "cpr_state": {
+      "arm_straight": true,
+      "average_rate": null,
+      "current_rate": 110,
+      "hand_position": "center",
+      "last_correction": null,
+      "last_interruption_seconds": 0,
+      "quality_confidence": null,
+      "quality_score": 80,
+      "quality_source": null,
+      "started": false,
+      "started_at": null,
+      "total_compressions": 30
+    },
+    "current_stage": "S5_CALL_EMERGENCY",
+    "demo_state": {
+      "current_step": null,
+      "elapsed_ms": 0,
+      "script_id": null
+    },
+    "dialogue_state": {
+      "last_tts_at": null,
+      "last_tts_intent": null,
+      "pending_question": null,
+      "repeat_count": 0,
+      "spoken_intents": []
+    },
+    "handover_timeline": [],
+    "last_event": null,
+    "location": null,
+    "mode": "demo_assisted",
+    "previous_stage": null,
+    "rescuer_state": {
+      "confidence": null,
+      "emotion": null,
+      "fatigue_level": null,
+      "hesitation_seconds": 0,
+      "source": null
+    },
+    "scope": {
+      "adult_likely": true,
+      "adult_likely_confidence": null,
+      "adult_likely_source": null,
+      "scenario": "adult_suspected_cardiac_arrest_cpr",
+      "scene_safe": true,
+      "scene_safe_confidence": null,
+      "scene_safe_source": null
+    },
+    "session_id": "sess_conformance",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "timestamp": "2026-01-01T00:00:00.000Z",
+    "tool_state": {
+      "emergency_call_status": "not_started",
+      "gps_attached": false,
+      "gps_available": null,
+      "handover_generated": false,
+      "network": null,
+      "recording_status": "not_started"
+    },
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "kind": "reduce_and_act",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "state_machine",
+    "s5_call_emergency"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

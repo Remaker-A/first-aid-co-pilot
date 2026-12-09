@@ -1,0 +1,52 @@
+{
+  "case_id": "routing_closed_set_defibrillator_arrived",
+  "description": "Closed-set CPR-live question: \"除颤仪到了\" -> aed_available.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "aed_available",
+          "intent_raw": "aed_available",
+          "rule_index": 11,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "aed_available",
+      "intent_raw": "aed_available",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": {
+      "intent_normalized": "aed_available",
+      "intent_raw": "aed_available",
+      "keyword_cost": 0,
+      "score": 1
+    },
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "aed_available",
+      "intent_raw": "aed_available",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "除颤仪到了"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "closed_set"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

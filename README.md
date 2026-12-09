@@ -4,7 +4,7 @@
 >
 > 一个**完全端侧、离线运行**的 AI 急救陪跑 Agent。在成人疑似心脏骤停现场，它用语音 + 视觉 + 节拍音，一步步带普通人完成心肺复苏（CPR），并在急救员到达时生成结构化交接报告（Handover Report）。
 
-![platform](https://img.shields.io/badge/platform-Android%20%2B%20Node.js-blue)
+![platform](https://img.shields.io/badge/platform-Android%20%2B%20iOS%20%2B%20Node.js-blue)
 ![model](https://img.shields.io/badge/LLM-Gemma%204%20E2B%20%28LiteRT--LM%29-orange)
 ![speech](https://img.shields.io/badge/speech-sherpa--onnx%20%28offline%29-green)
 ![offline](https://img.shields.io/badge/runtime-fully%20offline-success)
@@ -13,9 +13,9 @@
 **交付与公开状态**
 
 - **Android**：已公开 [应用代码](android/) 和 [离线安装包](https://github.com/Remaker-A/first-aid-co-pilot/releases/tag/v0.1.0-offline-apk)，安装说明见下文。
-- **iOS**：已完成本地真机端侧离线全流程，当前版本尚未同步至本公开仓库。
+- **iOS**：应用源码和 GemmaDemo 配置已纳入本仓库。LiteRT-LM 的 `CLiteRTLM.xcframework` 与 Gemma 模型属于本地大文件依赖，未随源码分发；配置和真机运行说明见 [iOS GemmaDemo Runbook](docs/iOS_Gemma_Demo_Runbook.md) 与 [Vendor 依赖说明](ios/GemmaRunner/Vendor/README.md)。
 
-以下仓库结构、安装与运行说明以已公开的 Android / Node.js 版本为准。
+仓库包含 Node.js、Android 和 iOS 源码，各端构建、安装与运行条件以对应说明为准。
 
 > [!IMPORTANT]
 > **能力边界**：FirstAid Copilot 是公民急救**辅助**工具，**不是**医疗诊断系统，**不是**医生替代品，**不**承担最终医疗责任。当前 MVP 范围仅覆盖**成人疑似心脏骤停 CPR**。紧急情况请第一时间拨打 120。Demo 版本**绝不自动拨打真实 120**（使用「模拟拨打」演示）。

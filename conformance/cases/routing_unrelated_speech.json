@@ -1,0 +1,40 @@
+{
+  "case_id": "routing_unrelated_speech",
+  "description": "Unrelated worry: no closed-set intent is synthesised (it belongs to open question handling).",
+  "expected": {
+    "classify": {
+      "candidates": [],
+      "intent_normalized": null,
+      "intent_raw": null,
+      "score": 0
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": null,
+      "intent_raw": null,
+      "needs_clarification": true,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "我有点紧张怎么办"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "edge"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

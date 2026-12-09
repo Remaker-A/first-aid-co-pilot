@@ -30,7 +30,10 @@
     "render:tts-cache": "node scripts/speech/prerenderTtsCache.mjs --audio --sync-android",
     "voice:serve": "node src/voice/server.js",
     "test": "node --test",
-    "test:watch": "node --test --watch"
+    "test:watch": "node --test --watch",
+    "parity:kotlin-router": "node scripts/parity/verifyKotlinFastIntentRouter.mjs",
+    "parity:kotlin-stages": "node scripts/parity/verifyKotlinStageMachine.mjs",
+    "parity:kotlin-conformance": "node scripts/parity/runKotlinConformance.mjs"
   },
   "engines": {
     "node": ">=20"

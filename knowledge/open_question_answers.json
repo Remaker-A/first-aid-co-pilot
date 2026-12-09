@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "locale": "zh-CN",
+  "scope": "adult_suspected_cardiac_arrest_cpr",
+  "policy": {
+    "visible_ttl_ms": 15000,
+    "speech_ttl_ms": 5000,
+    "question_markers": [
+      "？",
+      "?",
+      "为什么",
+      "为何",
+      "为啥",
+      "怎么",
+      "什么",
+      "吗",
+      "呢",
+      "是否",
+      "要不要",
+      "能不能",
+      "可不可以",
+      "该不该"
+    ],
+    "diagnostic_terms": [
+      "诊断",
+      "心肌梗死",
+      "心梗",
+      "脑卒中",
+      "脑梗",
+      "脑出血",
+      "癫痫",
+      "低血糖",
+      "中毒",
+      "死亡"
+    ],
+    "out_of_scope_terms": [
+      "婴儿",
+      "宝宝",
+      "儿童",
+      "小孩",
+      "溺水",
+      "噎住",
+      "窒息",
+      "异物",
+      "大出血",
+      "流血",
+      "烧伤",
+      "骨折"
+    ],
+    "global_forbidden_terms": [
+      "停止按压",
+      "暂停按压",
+      "先别按",
+      "不要按",
+      "等一等",
+      "休息一下",
+      "肯定",
+      "保证",
+      "一定会",
+      "会醒",
+      "不会有事",
+      "没救",
+      "会死",
+      "死亡",
+      "诊断",
+      "心脏骤停",
+      "用药",
+      "服药",
+      "打针"
+    ]
+  },
+  "safe_fallback": {
+    "rule_answer": "{current_step}，不能判断时保持120通话。",
+    "cpr_rule_answer": "继续按压，不能判断的问题交给120急救人员。"
+  },
+  "stage_steps": {
+    "S1_SCENE_SAFE": "先确认现场安全",
+    "S2_CHECK_RESPONSE": "先拍肩呼叫并检查反应",
+    "S3_CHECK_BREATHING": "先检查呼吸是否正常",
+    "S4_SUSPECTED_ARREST": "立即准备心肺复苏",
+    "S5_CALL_EMERGENCY": "先拨打120并打开免提",
+    "S6_CPR_READY": "先暴露胸部并准备按压",
+    "S7_CPR_LOOP": "继续按压",
+    "S8_ASSISTANCE": "继续按压"
+  },
+  "categories": {
+    "cause": {
+      "priority": 100,
+      "stages": [
+        "S1_SCENE_SAFE",
+        "S2_CHECK_RESPONSE",
+        "S3_CHECK_BREATHING",
+        "S4_SUSPECTED_ARREST",
+        "S5_CALL_EMERGENCY",
+        "S6_CPR_READY",
+        "S7_CPR_LOOP",
+        "S8_ASSISTANCE"
+      ],
+      "triggers": ["为什么", "为何", "为啥", "什么原因", "怎么会", "突然倒下"],
+      "question_required": true,
+      "rule_answer": "{current_step}，原因交给急救人员判断。",
+      "cpr_rule_answer": "继续按压，原因交给急救人员判断。",
+      "supplement_focus": "只说明急救人员会继续评估原因，不猜测具体疾病。",
+      "allowed_anchors": ["急救人员", "评估", "判断"],
+      "forbidden_terms": ["病因是", "因为他", "心脏病"]
+    },
+    "bystander_roles": {
+      "priority": 20,
+      "stages": [
+        "S1_SCENE_SAFE",
+        "S2_CHECK_RESPONSE",
+        "S3_CHECK_BREATHING",
+        "S4_SUSPECTED_ARREST",
+        "S5_CALL_EMERGENCY",
+        "S6_CPR_READY",
+        "S7_CPR_LOOP",
+        "S8_ASSISTANCE"
+      ],
+      "triggers": ["旁边的人", "旁人", "路人", "别人", "同伴", "分工", "搭把手"],
+      "question_required": true,
+      "rule_answer": "{current_step}，让旁人拨打120并取AED。",
+      "cpr_rule_answer": "继续按压，让旁人拨打120并取AED。",
+      "supplement_focus": "只补充旁人可承担的一项明确分工。",
+      "allowed_anchors": ["旁人", "120", "aed", "轮换"],
+      "forbidden_terms": ["围观", "散开就行"]
+    },
+    "aed_assistance": {
+      "priority": 30,
+      "stages": [
+        "S1_SCENE_SAFE",
+        "S2_CHECK_RESPONSE",
+        "S3_CHECK_BREATHING",
+        "S4_SUSPECTED_ARREST",
+        "S5_CALL_EMERGENCY",
+        "S6_CPR_READY",
+        "S7_CPR_LOOP",
+        "S8_ASSISTANCE"
+      ],
+      "triggers": ["aed", "除颤仪", "除颤器", "电击器"],
+      "question_required": true,
+      "rule_answer": "{current_step}，让旁人取AED并按语音提示操作。",
+      "cpr_rule_answer": "继续按压，让旁人按AED语音提示操作。",
+      "supplement_focus": "只补充AED协助分工或遵循机器语音提示。",
+      "allowed_anchors": ["aed", "语音", "旁人", "电极片"],
+      "forbidden_terms": ["直接电击", "手动调节"]
+    },
+    "waiting_for_ems": {
+      "priority": 40,
+      "stages": [
+        "S4_SUSPECTED_ARREST",
+        "S5_CALL_EMERGENCY",
+        "S6_CPR_READY",
+        "S7_CPR_LOOP",
+        "S8_ASSISTANCE"
+      ],
+      "triggers": ["救护车", "急救人员", "急救员", "到之前", "还没到", "等多久", "等待救援"],
+      "question_required": true,
+      "rule_answer": "{current_step}，保持120通话并照指令做。",
+      "cpr_rule_answer": "继续按压，直到急救人员接替。",
+      "supplement_focus": "只说明等待期间保持急救并由急救人员接替。",
+      "allowed_anchors": ["急救人员", "接替", "120", "保持"],
+      "forbidden_terms": ["预计到达", "几分钟到"]
+    },
+    "notify_family": {
+      "priority": 50,
+      "stages": [
+        "S1_SCENE_SAFE",
+        "S2_CHECK_RESPONSE",
+        "S3_CHECK_BREATHING",
+        "S4_SUSPECTED_ARREST",
+        "S5_CALL_EMERGENCY",
+        "S6_CPR_READY",
+        "S7_CPR_LOOP",
+        "S8_ASSISTANCE"
+      ],
+      "triggers": ["通知家属", "联系家属", "告诉家属", "通知亲人", "联系亲人"],
+      "question_required": true,
+      "rule_answer": "{current_step}，让旁人联系家属，不要耽误急救。",
+      "cpr_rule_answer": "继续按压，让旁人联系家属，不要耽误急救。",
+      "supplement_focus": "只补充让旁人联系家属且不打断急救。",
+      "allowed_anchors": ["旁人", "家属", "联系", "急救"],
+      "forbidden_terms": ["你先联系", "停下来联系"]
+    },
+    "rescuer_distress": {
+      "priority": 60,
+      "stages": [
+        "S1_SCENE_SAFE",
+        "S2_CHECK_RESPONSE",
+        "S3_CHECK_BREATHING",
+        "S4_SUSPECTED_ARREST",
+        "S5_CALL_EMERGENCY",
+        "S6_CPR_READY",
+        "S7_CPR_LOOP",
+        "S8_ASSISTANCE"
+      ],
+      "triggers": ["紧张", "害怕", "慌", "撑不住", "没力气", "太累", "累死", "手酸"],
+      "question_required": false,
+      "rule_answer": "{current_step}，慢慢呼气，让旁人协助。",
+      "cpr_rule_answer": "继续按压，累了让旁人立即轮换。",
+      "supplement_focus": "只补充稳定情绪或安全轮换的一项短提示。",
+      "allowed_anchors": ["呼吸", "旁人", "轮换", "你可以"],
+      "forbidden_terms": ["别紧张", "休息一下", "放弃"]
+    }
+  }
+}

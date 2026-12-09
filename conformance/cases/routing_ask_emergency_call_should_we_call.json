@@ -1,0 +1,53 @@
+{
+  "case_id": "routing_ask_emergency_call_should_we_call",
+  "description": "\"要不要打120\" is a question: ask_emergency_call, never emergency_called.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "ask_emergency_call",
+          "intent_raw": "ask_emergency_call",
+          "rule_index": 15,
+          "score": 0.9
+        },
+        {
+          "intent_normalized": "emergency_called",
+          "intent_raw": "emergency_called",
+          "rule_index": 16,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "ask_emergency_call",
+      "intent_raw": "ask_emergency_call",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "ask_emergency_call",
+      "intent_raw": "ask_emergency_call",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S5_CALL_EMERGENCY",
+    "transcript": "要不要打120"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "emergency_call"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

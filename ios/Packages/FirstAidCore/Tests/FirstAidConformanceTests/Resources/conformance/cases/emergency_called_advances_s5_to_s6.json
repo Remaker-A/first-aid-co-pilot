@@ -1,0 +1,277 @@
+{
+  "case_id": "emergency_called_advances_s5_to_s6",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "A real emergency_called report advances S5 -> S6 (the contrast case for ask_emergency_call).",
+  "events": [
+    {
+      "event_id": "evt_conf_0001",
+      "event_type": "user_response",
+      "session_id": "sess_conformance",
+      "source": "stt",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "ttl_ms": 5000,
+      "user_input": {
+        "confidence": 0.9,
+        "intent": "emergency_called"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "guide_cpr_position",
+        "log_event": {
+          "detail": "hands_chest_center_arms_straight_confirm_to_start",
+          "type": "cpr_ready_guidance"
+        },
+        "min_interval_ms": 0,
+        "priority": "critical",
+        "reason_codes": [
+          "emergency_call_started",
+          "prepare_cpr"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S6_CPR_READY",
+        "throttle_key": "guide_cpr_position",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "双手叠在他胸口中央，胳膊伸直。准备好就说“开始”，或点开始按压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "双手叠在胸口中央",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "胳膊伸直，准备好就说“开始”",
+          "status_tags": [
+            "胸口中央",
+            "胳膊伸直",
+            "开始按压"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "prepare_cpr_position"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": null,
+          "agonal_breathing_source": null,
+          "breathing_confidence": null,
+          "breathing_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [],
+          "normal_breathing": false,
+          "normal_breathing_confidence": null,
+          "normal_breathing_source": null,
+          "recheck_required": false,
+          "responsive": false,
+          "responsive_confidence": null,
+          "responsive_source": null,
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": null,
+          "current_rate": 110,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 80,
+          "quality_source": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 30
+        },
+        "current_stage": "S6_CPR_READY",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "emergency_called",
+            "event_id": "evt_conf_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "user_response"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_conf_0001",
+          "event_type": "user_response",
+          "sequence_id": null,
+          "source": "stt",
+          "stage_hint": null,
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "location": null,
+        "mode": "demo_assisted",
+        "previous_stage": "S5_CALL_EMERGENCY",
+        "rescuer_state": {
+          "confidence": null,
+          "emotion": null,
+          "fatigue_level": null,
+          "hesitation_seconds": 0,
+          "source": null
+        },
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": null,
+          "adult_likely_source": null,
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": null,
+          "scene_safe_source": null
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": null,
+          "handover_generated": false,
+          "network": null,
+          "recording_status": "not_started"
+        },
+        "updated_at": "2026-01-01T00:00:00.000Z"
+      },
+      "transition": {
+        "current_stage": "S5_CALL_EMERGENCY",
+        "decision": "START_CPR",
+        "next_stage": "S6_CPR_READY"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "initial_state": {
+    "action_control": {
+      "active_priority": "normal",
+      "cooldowns": {}
+    },
+    "confirmed_facts": {
+      "agonal_breathing": null,
+      "agonal_breathing_confidence": null,
+      "agonal_breathing_source": null,
+      "breathing_confidence": null,
+      "breathing_source": "vision_patient",
+      "conflicts": [],
+      "evidence": [],
+      "normal_breathing": false,
+      "normal_breathing_confidence": null,
+      "normal_breathing_source": null,
+      "recheck_required": false,
+      "responsive": false,
+      "responsive_confidence": null,
+      "responsive_source": null,
+      "suspected_cardiac_arrest": true
+    },
+    "cpr_state": {
+      "arm_straight": true,
+      "average_rate": null,
+      "current_rate": 110,
+      "hand_position": "center",
+      "last_correction": null,
+      "last_interruption_seconds": 0,
+      "quality_confidence": null,
+      "quality_score": 80,
+      "quality_source": null,
+      "started": false,
+      "started_at": null,
+      "total_compressions": 30
+    },
+    "current_stage": "S5_CALL_EMERGENCY",
+    "demo_state": {
+      "current_step": null,
+      "elapsed_ms": 0,
+      "script_id": null
+    },
+    "dialogue_state": {
+      "last_tts_at": null,
+      "last_tts_intent": null,
+      "pending_question": null,
+      "repeat_count": 0,
+      "spoken_intents": []
+    },
+    "handover_timeline": [],
+    "last_event": null,
+    "location": null,
+    "mode": "demo_assisted",
+    "previous_stage": null,
+    "rescuer_state": {
+      "confidence": null,
+      "emotion": null,
+      "fatigue_level": null,
+      "hesitation_seconds": 0,
+      "source": null
+    },
+    "scope": {
+      "adult_likely": true,
+      "adult_likely_confidence": null,
+      "adult_likely_source": null,
+      "scenario": "adult_suspected_cardiac_arrest_cpr",
+      "scene_safe": true,
+      "scene_safe_confidence": null,
+      "scene_safe_source": null
+    },
+    "session_id": "sess_conformance",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "timestamp": "2026-01-01T00:00:00.000Z",
+    "tool_state": {
+      "emergency_call_status": "not_started",
+      "gps_attached": false,
+      "gps_available": null,
+      "handover_generated": false,
+      "network": null,
+      "recording_status": "not_started"
+    },
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "kind": "reduce_and_act",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "state_machine",
+    "s5_call_emergency"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

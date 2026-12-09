@@ -1,0 +1,148 @@
+{
+  "action": {
+    "action_id": "act_fixture_share_video_confirmed",
+    "haptic": {
+      "enabled": false
+    },
+    "intent": "share_recorded_video",
+    "log_event": {
+      "detail": "user_confirmed_before_execution",
+      "intent": "share_recorded_video",
+      "log_event_id": "log_fixture_share_video_confirmed",
+      "metadata": {
+        "expected_outcome": "executed_after_confirmation",
+        "fixture": true
+      },
+      "reason_codes": [
+        "handover_report_ready",
+        "user_confirmed_share_video"
+      ],
+      "schema_version": "log_event.v0.1",
+      "session_id": "sess_android_fixture",
+      "source": "state_machine",
+      "stage": "S9_HANDOVER",
+      "timestamp": "2026-06-03T20:31:10+08:00",
+      "type": "share_video_confirmed"
+    },
+    "min_interval_ms": 0,
+    "priority": "normal",
+    "reason_codes": [
+      "handover_report_ready",
+      "user_confirmed_share_video"
+    ],
+    "schema_version": "guidance_action.v0.1",
+    "session_id": "sess_android_fixture",
+    "source": "state_machine",
+    "stage": "S9_HANDOVER",
+    "throttle_key": "handover.share_video",
+    "timestamp": "2026-06-03T20:31:10+08:00",
+    "tool_actions": [
+      {
+        "confirmation": {
+          "confirmed": true,
+          "source": "android_fixture"
+        },
+        "requires_user_confirmation": true,
+        "type": "share_video",
+        "user_confirmed": true
+      }
+    ],
+    "ttl_ms": 5000,
+    "tts": {
+      "interrupt_policy": "queue",
+      "speed": "normal",
+      "text": "好的，正在把现场视频分享给急救团队。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "正在分享视频",
+      "primary_button": null,
+      "quality_score": null,
+      "secondary_text": "已获你确认",
+      "status_tags": [
+        "分享",
+        "已确认"
+      ]
+    },
+    "visual_overlay": null
+  },
+  "case_id": "dispatch_07_share_video_confirmed",
+  "description": "Dispatch fixture 07_share_video_confirmed.json: covers share_video, confirmed, execute.",
+  "expected": {
+    "channels": [
+      "ui",
+      "tts",
+      "tool"
+    ],
+    "deliveries": [
+      {
+        "channel": "ui",
+        "payload": {
+          "banner": "info",
+          "fallback": false,
+          "fallback_reason": null,
+          "main_text": "正在分享视频",
+          "primary_button": null,
+          "quality_score": null,
+          "secondary_text": "已获你确认",
+          "status_tags": [
+            "分享",
+            "已确认"
+          ],
+          "visual_overlay": null
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tts",
+        "payload": {
+          "interrupt_policy": "queue",
+          "mode": "queue",
+          "priority": "normal",
+          "speed": "normal",
+          "text": "好的，正在把现场视频分享给急救团队。",
+          "tone": "calm_firm"
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tool",
+        "payload": {
+          "tools": [
+            {
+              "confirmed": true,
+              "outcome": "executed",
+              "type": "share_video",
+              "warnings": []
+            }
+          ]
+        },
+        "status": "delivered"
+      }
+    ],
+    "expected_android_channels": [
+      "ui",
+      "tts",
+      "tool",
+      "log"
+    ],
+    "fallback": false,
+    "unknown_intent": false,
+    "warnings": []
+  },
+  "kind": "dispatch_only",
+  "schema_version": "firstaid_conformance.v1",
+  "source_fixture": "android/app/src/main/assets/fixtures/07_share_video_confirmed.json",
+  "tags": [
+    "dispatch",
+    "share_video",
+    "confirmed",
+    "execute"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "candidate": {
+    "intent": "correction.rate_low",
+    "priority": "normal",
+    "source": "gemma_agent",
+    "stage": "S7_CPR_LOOP",
+    "tts": {
+      "text": "再快一点。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "保持冷静",
+      "secondary_text": ""
+    }
+  },
+  "case_id": "correction_intents_are_allowed_in_s7_regardless_of_source",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "correction.* intents are always legal inside the CPR loop.",
+  "expected": {
+    "action": {
+      "haptic": null,
+      "intent": "correction.rate_low",
+      "log_event": {
+        "detail": "correction.rate_low",
+        "type": "correction.rate_low"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [],
+      "session_id": "sess_unknown",
+      "source": "gemma_agent",
+      "stage": "S7_CPR_LOOP",
+      "throttle_key": "correction.rate_low",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": null,
+      "tool_actions": [],
+      "ttl_ms": 5000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "再快一点。",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "保持冷静",
+        "primary_action": null,
+        "quality_score": null,
+        "secondary_text": "",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "ok": true,
+    "rejected_action": null,
+    "violations": []
+  },
+  "kind": "validate_action",
+  "schema_version": "firstaid_conformance.v1",
+  "state": {
+    "current_stage": "S7_CPR_LOOP"
+  },
+  "tags": [
+    "action_validator",
+    "intent_allowlist"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

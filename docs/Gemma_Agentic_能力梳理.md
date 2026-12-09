@@ -9,7 +9,7 @@
 ```text
 Medical flow is rule-driven    医疗流程由可审核的规则状态机决策
 Interaction  is Gemma-driven   自然语言理解与话术由端侧 Gemma 负责
-Execution    is Android-driven  UI / 语音 / 节拍 / 工具调用由 Android 执行
+Execution    is app-driven      UI / 语音 / 节拍 / 工具调用由 iOS/Android 执行
 ```
 
 ---
@@ -57,8 +57,8 @@ Execution    is Android-driven  UI / 语音 / 节拍 / 工具调用由 Android �
 | 层 | 用什么 | 体量 | 干什么 |
 | --- | --- | --- | --- |
 | L0 | 正则 / 拼音 | 0 模型 | 闭集关键词、误听兜底（最快） |
-| **L1** | **超小 embedding 模型** | **~MB 级** | **呼吸观察 NLU（最致命的判断）** |
-| L2 | Gemma 4 E2B | ~2.4GB | 开放问答 / 话术润色 / 交接叙述（异步、可回退） |
+| **L1** | **确定性阶段词表 / 小分类器** | **0～MB 级** | **高频明确表达与呼吸观察** |
+| L2 | Gemma 4 E2B | ~2.4GB | 七阶段闭集理解 / 开放问答 / 话术润色 / 交接叙述 |
 
 **L1 怎么工作**（呼吸 NLU）
 
@@ -77,7 +77,9 @@ Execution    is Android-driven  UI / 语音 / 节拍 / 工具调用由 Android �
 
 - **决策权信封**：Gemma 只能在当前阶段 `allowed_intents` 白名单内换意图，否则只能「同意图润色」——**能说人话，但不能行医**。
 - **端侧安全守卫**：每句 Gemma 输出先过 `GemmaSuiteAsserts` 评分器（禁诊断词、禁 CPR 中「停止按压」、长度、越权字段、JSON 可解析）才能出口。
-- **单驱动 + 优先级队列**：端侧独占一个 `OnDeviceGemmaDriver`，按 `NLU > 开放问答 > 主动润色` 调度，低价值后台任务**不会饿死**交互请求。
+- **单驱动 + 优先级队列**：iOS 四类能力共用一个 2.4GB runner，按 `NLU > 开放问答 > 交接叙述 > 主动润色` 调度，不重复加载模型。
+- **易开难停 + 定向确认**：朝继续评估、呼叫、按压、AED 支援的候选可以 direct；会跳过安全检查、呼叫或退出紧急路径的候选必须由用户确认。
+- **可证明**：顶部 badge、确认/问答/陪伴/交接卡片和最近 50 条统一 telemetry 同时说明“Gemma 在哪里运行、结果是否被守卫接受”。
 - **默认 OFF、离线可用**：增强层全部 flag-gated，翻开才生效；Node 服务不可达也能纯端侧增强，且永不接管医疗流程。
 
 ---

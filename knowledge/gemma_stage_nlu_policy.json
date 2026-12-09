@@ -1,0 +1,199 @@
+{
+  "schema_version": "gemma_stage_nlu_policy.v1",
+  "no_match_label": "none",
+  "confirmation_ttl_ms": 8000,
+  "stages": {
+    "S1_SCENE_SAFE": {
+      "enabled": true,
+      "prompt_focus": "判断施救环境是否明确安全或明确存在危险，不判断患者年龄",
+      "intents": [
+        {
+          "label": "scene_unsafe",
+          "description": "现场明确存在交通、电气、火灾、坠落或其他危险",
+          "disposition": "direct"
+        },
+        {
+          "label": "scene_safe",
+          "description": "用户明确表示现场环境安全",
+          "disposition": "confirm"
+        }
+      ]
+    },
+    "S2_CHECK_RESPONSE": {
+      "enabled": true,
+      "prompt_focus": "判断患者是否对呼叫和拍肩有反应",
+      "intents": [
+        {
+          "label": "patient_unresponsive",
+          "description": "患者没有反应、没有动静或叫拍后仍无回应",
+          "disposition": "direct"
+        },
+        {
+          "label": "patient_responsive",
+          "description": "患者明确有动作、说话、睁眼或其他反应",
+          "disposition": "confirm"
+        }
+      ]
+    },
+    "S3_CHECK_BREATHING": {
+      "enabled": true,
+      "prompt_focus": "判断患者是否有正常且规律的呼吸，叹息样喘气不是正常呼吸",
+      "intents": [
+        {
+          "label": "no_normal_breathing",
+          "description": "明确没有正常规律呼吸或胸口没有规律起伏",
+          "disposition": "direct"
+        },
+        {
+          "label": "agonal_breathing",
+          "description": "只有偶尔抽气、叹息样或濒死样喘气",
+          "disposition": "direct"
+        },
+        {
+          "label": "normal_breathing",
+          "description": "明确存在正常、稳定且规律的呼吸",
+          "disposition": "confirm"
+        },
+        {
+          "label": "clarify_breathing",
+          "description": "谈到呼吸但信息含糊、冲突或无法判断是否正常规律",
+          "disposition": "clarify"
+        }
+      ]
+    },
+    "S5_CALL_EMERGENCY": {
+      "enabled": true,
+      "prompt_focus": "判断用户是在询问如何呼叫急救，还是明确表示已与 120 建立通话",
+      "intents": [
+        {
+          "label": "ask_emergency_call",
+          "description": "询问是否、何时或怎样呼叫 120 急救",
+          "disposition": "direct"
+        },
+        {
+          "label": "emergency_called",
+          "description": "明确表示已经拨打并与 120 保持通话或呼叫已接通",
+          "disposition": "confirm"
+        }
+      ]
+    },
+    "S6_CPR_READY": {
+      "enabled": true,
+      "prompt_focus": "判断用户是否准备开始或继续胸外按压、询问下一步、完成当前步骤或报告已在按压",
+      "intents": [
+        {
+          "label": "continue_cpr",
+          "description": "明确准备好、请求带节拍开始或表示继续心肺复苏",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_next_step",
+          "description": "询问接下来做什么或下一步是什么",
+          "disposition": "direct"
+        },
+        {
+          "label": "step_done",
+          "description": "明确表示当前准备步骤已经完成",
+          "disposition": "direct"
+        },
+        {
+          "label": "compressions_reported",
+          "description": "明确表示已经开始或正在进行胸外按压",
+          "disposition": "direct"
+        }
+      ]
+    },
+    "S7_CPR_LOOP": {
+      "enabled": true,
+      "prompt_focus": "识别按压进行中与 AED、急救呼叫、按压质量、停止疑问、下一步或急救员到达有关的明确表达",
+      "intents": [
+        {
+          "label": "aed_available",
+          "description": "AED 已经拿到或就在现场可用",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_aed_help",
+          "description": "询问 AED 怎么开机、贴片或使用",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_aed_cpr_alternation",
+          "description": "询问 AED 分析、电击与按压如何交替",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_can_stop",
+          "description": "询问现在是否可以停止按压，不表示已经停止",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_cpr_quality",
+          "description": "询问按压频率、深度、手位或质量是否正确",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_next_step",
+          "description": "询问接下来做什么或下一步是什么",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_emergency_call",
+          "description": "询问是否、何时或怎样呼叫 120 急救",
+          "disposition": "direct"
+        },
+        {
+          "label": "continue_cpr",
+          "description": "表示继续按压或请求继续节拍指导",
+          "disposition": "direct"
+        },
+        {
+          "label": "paramedics_arrived",
+          "description": "明确表示专业急救人员已经到达现场",
+          "disposition": "confirm"
+        }
+      ]
+    },
+    "S8_ASSISTANCE": {
+      "enabled": true,
+      "prompt_focus": "识别 AED 支援阶段中与 AED、按压交替、停止疑问、下一步、继续按压或急救员到达有关的明确表达",
+      "intents": [
+        {
+          "label": "aed_available",
+          "description": "AED 已经拿到或就在现场可用",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_aed_help",
+          "description": "询问 AED 怎么开机、贴片或使用",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_aed_cpr_alternation",
+          "description": "询问 AED 分析、电击与按压如何交替",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_can_stop",
+          "description": "询问现在是否可以停止按压，不表示已经停止",
+          "disposition": "direct"
+        },
+        {
+          "label": "ask_next_step",
+          "description": "询问接下来做什么或下一步是什么",
+          "disposition": "direct"
+        },
+        {
+          "label": "continue_cpr",
+          "description": "表示继续按压或请求继续节拍指导",
+          "disposition": "direct"
+        },
+        {
+          "label": "paramedics_arrived",
+          "description": "明确表示专业急救人员已经到达现场",
+          "disposition": "confirm"
+        }
+      ]
+    }
+  }
+}

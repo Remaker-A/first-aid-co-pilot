@@ -145,18 +145,18 @@ fun LiveCprCoachScreen(
     val disableSherpaTts = remember {
         (context as? Activity)?.intent?.getBooleanExtra("disableSherpaTts", false) == true
     }
-    // Offline APK builds ship Gemma locally, so edge Gemma is enabled by default.
-    // Activity intent extras can still override individual switches for tests.
+    // Gemma edge features are default OFF (no-op) per spec §6.3, flag-gated so
+    // tests can opt in via intent extras.
     val edgeGemmaFlags = remember {
         val intent = (context as? Activity)?.intent
         fun flag(name: String, defaultValue: Boolean): Boolean =
             if (intent?.hasExtra(name) == true) intent.getBooleanExtra(name, defaultValue) else defaultValue
 
         EdgeGemmaFeatureFlags(
-            enabled = flag("edgeGemmaEnabled", true),
-            nluEnabled = flag("edgeGemmaNlu", true),
-            openQuestionEnabled = flag("edgeGemmaOpenQuestion", true),
-            proactiveEnabled = flag("edgeGemmaProactive", true),
+            enabled = flag("edgeGemmaEnabled", false),
+            nluEnabled = flag("edgeGemmaNlu", false),
+            openQuestionEnabled = flag("edgeGemmaOpenQuestion", false),
+            proactiveEnabled = flag("edgeGemmaProactive", false),
         )
     }
     val coroutineScope = rememberCoroutineScope()

@@ -1,0 +1,432 @@
+{
+  "schema_version": "stage_answers.v1",
+  "knowledge_version": "adult_cpr_mvp_2026_05_30",
+  "language": "zh-CN",
+  "description": "L1 层：按 stage 组织的答案空间词表。每个 stage 上教练刚问完一个具体问题，合法答案只有 3-6 种；答案空间这么小的时候，用字级 n-gram 覆盖打分是安全的。只在正则表 / 流程快路径 / 拼音网 / 呼吸 NLU **全部落空**之后才运行，永远不覆盖已确信的确定性答案。阈值与是否受护栏约束来自 intent_risk_classes.json，不在本文件重复。",
+  "scoring": {
+    "formula": "score = bigram_weight * bigramCoverage(phrase, text) + unigram_weight * unigramCoverage(phrase, text)",
+    "bigram_weight": 0.7,
+    "unigram_weight": 0.3,
+    "coverage_definition": "覆盖率的分母是**短语**的 n-gram 集合，不是文本的：衡量的是『这条已知说法有多少出现在用户话里』，所以长句里夹一条短答仍然满分。",
+    "single_char_phrase": "长度 1 的短语退化为 unigram 覆盖（bigram 集为空时 bigramCoverage 记 1.0，由 unigram 决定）。",
+    "aggregate": "一个意图取它 phrases 里的最高分。多个意图同时过阈值时取最高分者；同分时按本文件 answers 数组顺序取先者。",
+    "anti_veto_threshold": 0.8,
+    "anti_veto_definition": "若该意图任一 anti_phrase 的得分 >= anti_veto_threshold，则该意图**直接否决**，不参与比较。这是防极性翻转的硬闸，不是减分项。",
+    "min_text_chars": 2,
+    "max_text_chars": 60,
+    "why_these_weights": "bigram 抓语序，unigram 给重排留余地（『一点反应都没有』对短语『没有反应』：bigram 2/3、unigram 4/4 → 0.767，刚好过 fact_funnel 的 0.70 而过不了 fact_critical 的 0.78）。权重与阈值由 scripts/parity/paraphraseL1Probe.mjs 在语料上实测选定，不许手改。"
+  },
+  "truth_source_exceptions": [
+    "S7_CPR_LOOP 的 signs_of_life / patient_recovered：两者在 src/voice/stt.js 的 INTENT_RULES 里存在（ROSC 再入，状态机据此转 MONITOR_BREATHING），但不在 knowledge/nlu_slots.json 的 S7_CPR_LOOP.allowed_intents 里。这里如实收录并显式记录该不一致；正确的修法是补 nlu_slots.json，但那会同时改变 Node/Android 的 NLU 升级面，超出本次 iOS-only 范围。",
+    "MONITOR_RESPONSE / MONITOR_BREATHING：nlu_slots.json 完全没有这两个 stage 的条目，所以 EdgeNluPolicy 与 BreathingNluClassifier 在那里都 fail closed。但监护中恶化再入（『他又不动了』→ 立刻重启按压）是 docs/live_speech_test_flow.md §4.3 明确要求的链路，静音等于放弃一个已经复苏过一次的病人。故本文件为这两个 stage 单独建条目。",
+    "**上游极性缺陷（本轮修不了，如实记录）**：src/voice/stt.js 的 signs_of_life 模式以一串未锚定的候选结尾，其中包含『动了』，而『他又不动了』字面含『动了』。于是恶化再入这一句会被判成 ROSC——极性完全反了。本文件 MONITOR_RESPONSE.continue_cpr 收了这句话，但轮不到它：正则表在 L1 之前就已经提交了 signs_of_life，而 L0 的改写规则不许翻转否定极性。正确的修法是给 stt.js 那串候选加 (?<!不) 前瞻，但那要三端一起改，超出本轮『仅 iOS』范围。回归锚点：ParaphraseRecoveryTests.knownGapDeteriorationReadsAsSignsOfLife。"
+  ],
+  "validation": [
+    "对 nlu_slots.json 里存在的 stage：本文件每个 intent 必须出现在该 stage 的 allowed_intents 中（例外见 truth_source_exceptions）。",
+    "每个 polarity=negative 的答案必须给出对应的 positive 说法作为 anti_phrases。",
+    "S3_CHECK_BREATHING 的 no_normal_breathing 的 anti_phrases 必须包含『有没有呼吸』——极性问句子串陷阱。"
+  ],
+  "stages": {
+    "S1_SCENE_SAFE": {
+      "asked": "开始录制，先确认周围安全；安全后靠近患者。",
+      "answers": [
+        {
+          "intent": "scene_unsafe",
+          "polarity": "negative",
+          "phrases": [
+            "有电线", "电线搭着", "车还在开", "不敢过去", "不能待", "火还没灭", "还在着火",
+            "掉东西", "有东西掉", "煤气味", "有味儿", "漏气", "太危险", "很危险", "路中间",
+            "车来车往", "没断电", "还带电", "上面在施工", "有玻璃", "别过来", "别动他", "先别动"
+          ],
+          "anti_phrases": ["没有危险", "不危险", "没危险", "安全了", "没事"],
+          "note": "先于 scene_safe 评分：同一句同时提到危险源和『能过去』时，保守方向应赢。"
+        },
+        {
+          "intent": "scene_safe",
+          "polarity": "positive",
+          "phrases": [
+            "没有危险", "没有危险了", "没危险", "没车了", "车都停了", "到他跟前", "蹲他旁边",
+            "在他身边", "过来了", "能过去", "可以过去", "靠过去", "这里没事", "周围安全",
+            "现场安全", "确认安全", "安全", "安全了", "四周清了", "没水没电线", "没人围着",
+            "靠近了", "我上了"
+          ],
+          "anti_phrases": ["有危险", "不安全", "不能过去", "不敢过去", "安全吗", "安全了没有"],
+          "note": "fact_critical + requires_not_hedged：『好像挺安全的吧』不许推进（intent_risk_classes.json）。"
+        }
+      ]
+    },
+    "S2_CHECK_RESPONSE": {
+      "asked": "请大声叫他，并轻拍双肩。",
+      "answers": [
+        {
+          "intent": "patient_responsive",
+          "polarity": "positive",
+          "phrases": [
+            "嗯了一声", "哼唧了一声", "哼了一声", "手动了一下", "抬手了", "睁眼看我", "睁了下眼",
+            "能应我", "会应", "皱眉头", "会躲", "一碰他就缩", "有反应了", "醒了", "在哼哼", "说不出话但有反应"
+          ],
+          "anti_phrases": ["没有反应", "没反应", "不理我", "叫不醒", "一点动静都没有", "有反应吗", "有没有反应"],
+          "note": "fact_critical：判成有反应就等于撤掉 CPR，所以先于 unresponsive 评分并且阈值最严。"
+        },
+        {
+          "intent": "patient_unresponsive",
+          "polarity": "negative",
+          "phrases": [
+            "没有反应", "没反应", "没什么反应", "一点动静都没有", "没动静", "不理我", "没搭理",
+            "不吭声", "不出声", "叫不醒", "叫不应", "喊不醒", "拍不醒", "怎么喊都没用", "拍他肩膀没用",
+            "推他也不动", "一动不动", "眼睛都不睁", "昏过去了", "没意识", "醒不了", "掐他也没感觉",
+            "整个人软的", "一点劲儿没有", "咋叫都不吭声"
+          ],
+          "anti_phrases": [
+            "有反应", "有点反应", "醒了", "能应我", "有反应吗", "有没有反应", "不是没反应"
+          ],
+          "note": "fact_funnel：下一步只是『看他的胸口』，所以刻意允许犹豫措辞（『他好像没什么反应』必须推进）。anti 里的『有点反应』是实测补的：『看着好像有点反应又好像没有』这种自相矛盾的犹豫，对短语『没有反应』能打到 0.767，刚好过 fact_funnel 的 0.70——而这一档故意不受犹豫标记约束，所以只能靠 anti 挡。挡掉之后正确结果是空意图，由 L3 出声再问一次。"
+        }
+      ]
+    },
+    "S3_CHECK_BREATHING": {
+      "asked": "看他的胸口。只是偶尔大口喘，或者完全不动，都算没有呼吸。",
+      "answers": [
+        {
+          "intent": "normal_breathing",
+          "polarity": "positive",
+          "phrases": [
+            "一起一伏", "起伏挺规律", "呼吸挺稳", "呼吸正常", "喘得挺匀", "喘得均匀",
+            "能感觉到气", "有气", "在喘气", "一直在喘", "胸口在动", "打呼噜", "呼吸有点急"
+          ],
+          "anti_phrases": [
+            "没有呼吸", "没呼吸", "没气", "不喘", "看不到起伏", "有没有呼吸", "不是没有呼吸",
+            "怎么算没有正常呼吸", "没有呼吸是什么样"
+          ],
+          "note": "fact_critical，且**必须先于**两个 absent 意图评分：判成有呼吸就等于不做 CPR，是最致命的方向。『呼吸有点急』也在这里——急促仍是有呼吸。最后两条 anti 是实测补的：『怎么算没有正常呼吸』对短语『呼吸正常』的覆盖率是 0.767（bigram 2/3 + unigram 4/4），离 0.78 只差 0.013，只靠疑问护栏挡是把一条致命误判压在一个开关上。"
+        },
+        {
+          "intent": "agonal_breathing",
+          "polarity": "negative",
+          "phrases": [
+            "偶尔喘一下", "偶尔倒吸", "倒吸一口", "像打嗝", "打嗝那样", "一抽一抽",
+            "张着嘴吸不进去", "跟叹气似的", "像叹气", "隔好久才吸一下", "半天才动一下",
+            "咕噜咕噜响", "喉咙里有声", "偶尔点头", "点头样呼吸", "一阵一阵"
+          ],
+          "anti_phrases": ["呼吸正常", "喘得挺匀", "一起一伏", "起伏挺规律"],
+          "note": "先于 no_normal_breathing：濒死呼吸是**具体发现**，被压扁成泛化的『无正常呼吸』会让交接报告和纠错话术都失真（BreathingNluClassifier 的同一条排序理由）。"
+        },
+        {
+          "intent": "no_normal_breathing",
+          "polarity": "negative",
+          "phrases": [
+            "没有呼吸", "没呼吸", "没气了", "没有气", "没喘气", "不喘气", "不喘了", "呼吸停了",
+            "胸口不动", "胸口没起伏", "看不到起伏", "一点起伏都看不见", "起伏都看不见",
+            "鼻子底下没风", "听不见喘", "都不带动", "一点气都没有", "嘴唇都紫了", "完全没动静也没喘"
+          ],
+          "anti_phrases": [
+            "有没有呼吸", "有呼吸", "呼吸正常", "喘得挺匀", "在喘气", "不是没有呼吸",
+            "没有呼吸是什么样", "怎么算没有正常呼吸", "有气"
+          ],
+          "note": "fact_critical。anti 里的『有没有呼吸』是必须项：极性问句『他有没有呼吸？』字面含『没有呼吸』，这是全项目最著名的子串陷阱。"
+        },
+        {
+          "intent": "clarify_breathing",
+          "polarity": "unknown",
+          "phrases": [
+            "看不太清", "看不清", "看不出来", "不太确定", "说不好", "拿不准", "不知道",
+            "有点动又好像没有", "可能有可能没有", "光线太暗", "穿得厚", "看不出胸口动没动",
+            "不太确定他喘没喘", "我不会看"
+          ],
+          "anti_phrases": [],
+          "note": "现在这一族返回空意图 → 状态机重发同一句 → isRepeatTts 抹成空串 → **静音**。这是用户报告的『反应不过来』最直接的成因。给出 clarify_breathing 才能让教练把 S3 的判读标准再说一遍。"
+        }
+      ]
+    },
+    "S4_SUSPECTED_ARREST": {
+      "asked": "请按疑似心脏骤停处理。现在准备胸外按压。",
+      "answers": [
+        {
+          "intent": "emergency_called",
+          "polarity": "positive",
+          "phrases": ["打通了", "打了120", "叫了救护车", "报过了", "拨出去了", "接通了", "那边接了"],
+          "anti_phrases": ["还没打", "忘了打", "打不通", "要不要打", "还没打通"]
+        },
+        {
+          "intent": "continue_cpr",
+          "polarity": "positive",
+          "phrases": ["我按了", "开始按", "我压了", "上手了", "准备好了", "可以开始"],
+          "anti_phrases": ["还没准备好", "准备好了吗", "别开始", "什么时候开始"]
+        },
+        {
+          "intent": "clarify_breathing",
+          "polarity": "unknown",
+          "phrases": ["看不太清", "不太确定", "说不好", "我不会看"],
+          "anti_phrases": []
+        }
+      ]
+    },
+    "S5_CALL_EMERGENCY": {
+      "asked": "我将为你拨打 120，请保持手机免提。",
+      "answers": [
+        {
+          "intent": "ask_emergency_call",
+          "polarity": "unknown",
+          "phrases": [
+            "用不用叫车", "用不用打", "要打急救吗", "要报120吗", "要不要打", "现在打还是先按",
+            "谁来打电话", "谁打电话", "跟他们说啥", "说什么", "没法一边打一边按", "手机没电",
+            "打不了", "需不需要打"
+          ],
+          "anti_phrases": ["打通了", "已经打了", "接通了"],
+          "note": "question 类：先于 emergency_called 评分。把一句提问记成『电话已拨』会让状态机在无人拨号时推进 S5→S6，这是 stt.js 里 ask_emergency_call 必须排在 emergency_called 之前的同一条理由。"
+        },
+        {
+          "intent": "emergency_called",
+          "polarity": "positive",
+          "phrases": [
+            "电话打通了", "打通了", "打了", "刚拨过了", "拨出去了", "那边接了", "叫过救护车了",
+            "救护车叫上了", "报过了", "呼过120了", "已经打了120", "打了120", "急救那边说",
+            "在线上了", "免提开了", "让旁边人打了", "媳妇打的电话", "小伙子打的", "地址报了",
+            "地址是", "接通了接通了"
+          ],
+          "anti_phrases": [
+            "还没打通", "打不通", "我这就打", "忘了打", "要不要打", "需不需要打", "打120要钱吗",
+            "没打成", "救护车到了"
+          ],
+          "note": "fact_critical。anti 覆盖三类假阳性：未来时（我这就打）、失败（打不通）、提问（要不要打）。"
+        },
+        {
+          "intent": "continue_cpr",
+          "polarity": "positive",
+          "phrases": ["那我按了", "我按了", "这就开始压", "我压了", "开始按", "行", "可以了"],
+          "anti_phrases": ["准备好了吗", "还没准备好", "什么时候开始"]
+        }
+      ]
+    },
+    "S6_CPR_READY": {
+      "asked": "双手叠在他胸口中央，胳膊伸直。准备好就说“开始”，或点开始按压。",
+      "overridable_intents": [
+        "no_normal_breathing",
+        "breathing_absent",
+        "normal_breathing_absent",
+        "agonal_breathing",
+        "compressions_reported",
+        "step_done"
+      ],
+      "overridable_intents_why": "这一档意图在 S6 **不是最终答案**，可以被阶段答案打分器改判。不是新发明：src/voice/service.js 的 READINESS_FAST_PATH_OVERRIDABLE_INTENTS 就是这张表（外加 continue_cpr 本身，那条只为打 fastPath 标签、不改意图，所以这里不收），Node 侧注释写得很清楚——『在 S6 确认闸，这些意图 advance-compatible，一律折进 continue_cpr 的启动信号』。而 iOS 和 Android 都**没有 port 这一层**（它在 service.js 而不是 intentResolver.js 里，conformance 语料也照不到），这就是实测中 S6 组唯一一批漏判的成因：『那我按了啊』判成 compressions_reported、『手叠好了』『跪好了』判成 step_done，两者都不写 cpr_state.started，于是 stateMachine.js:75 的 S6→S7 永远不成立——教练卡在 S6 重发同一句，再被 isRepeatTts 抹成空串。**卡住的表现就是静音**，正是本方案要修的那个症状。",
+      "overridable_intents_divergence": "触发条件比 Node 宽：Node 要求整句命中锚定的 isCprReadinessUtterance，这里只要求 L1 在 S6 词表上过自己那一档阈值（continue_cpr 是 fact_gated=0.60）。放宽的依据是 S6 的语境——骤停判定在上游已经做完，这一步唯一的失败模式就是卡住；收紧的手段是 continue_cpr 的 anti_phrases（『准备好了吗』『还没准备好』『没有呼吸』…）。",
+      "answers": [
+        {
+          "intent": "ask_next_step",
+          "polarity": "unknown",
+          "phrases": [
+            "然后呢", "接下来干嘛", "接下来怎么", "压哪儿", "压哪里", "多深合适", "多深",
+            "手心还是手掌根", "要不要先解衣服", "两只手都要用吗", "怎么按", "按多快"
+          ],
+          "anti_phrases": [],
+          "note": "question 类先于 continue_cpr：『什么时候开始』『准备好了吗』这类含就绪字面的提问必须落到问答而不是确认闸。"
+        },
+        {
+          "intent": "continue_cpr",
+          "polarity": "positive",
+          "phrases": [
+            "那我按了", "我按了", "我这就上手", "上手了", "位置找着了", "来我压了", "我压了",
+            "手叠好了", "手放胸口中间了", "胳膊伸直了", "行动了", "跪好了", "衣服解开了可以按",
+            "我开始数了", "准备好了", "我好了", "可以了", "开始", "开始吧", "上了", "齐活了", "现在压"
+          ],
+          "anti_phrases": [
+            "准备好了吗", "还没准备好", "别开始", "什么时候开始", "我不会按", "等一下",
+            "我怕", "刚准备好又", "没有呼吸"
+          ],
+          "note": "fact_gated（0.60）：确认闸设计上一个词就该过。现有实现是全锚定短语集（^...$），所以『那我按了啊』这类带语气词的说法全落空。anti 里的『没有呼吸』是实测补的：『我好了，但是他没有呼吸』同时含就绪和观察，折进 continue_cpr 会把呼吸观察丢掉，所以这一句必须留在 no_normal_breathing 上。"
+        },
+        {
+          "intent": "step_done",
+          "polarity": "positive",
+          "phrases": ["放好了", "摆好了", "做好了", "弄好了", "明白了", "懂了", "知道了", "完成了"],
+          "anti_phrases": ["准备好了"],
+          "note": "anti 里的『准备好了』对应 stt.js 里 step_done 的负向前瞻 (?<!准备)好了：就绪属于确认闸，不是逐步教学。"
+        },
+        {
+          "intent": "compressions_reported",
+          "polarity": "positive",
+          "phrases": ["在按了", "按了30下", "按了30", "按完了", "压完了", "已经在按", "按上了"],
+          "anti_phrases": ["按多少下算一组", "要按多少下"]
+        }
+      ]
+    },
+    "S7_CPR_LOOP": {
+      "asked": "现在开始按压，跟着节拍，用力快压。（按压中随时插话）",
+      "answers": [
+        {
+          "intent": "ask_can_stop",
+          "polarity": "unknown",
+          "phrases": [
+            "能不能停", "可以停", "能停", "要不要停", "可以歇一下", "歇一下", "能歇会", "歇会儿",
+            "能松手吗", "松手", "还得按多长时间", "还要按多久", "按到什么时候", "按到啥时候",
+            "啥时候是个头", "要一直这么压吗", "一直按吗", "还得按吗", "快没劲了", "换个人来",
+            "换人", "我撑不住了"
+          ],
+          "anti_phrases": ["我不停", "别停", "不能停", "能不能救回来", "知道要按到"],
+          "note": "question 类，阈值最松（0.55）。anti 里的『能不能救回来』是拼音网注释里记过的音近陷阱：用按压指导去回答一句关于生死的追问是最糟的答复。"
+        },
+        {
+          "intent": "ask_cpr_quality",
+          "polarity": "unknown",
+          "phrases": [
+            "按得对吗", "按对不对", "这样按对吗", "劲儿够不够", "劲够吗", "位置是这儿吗",
+            "位置对吗", "压得深不深", "压得够深吗", "节奏对吗", "是不是压太快了", "压太快",
+            "手是不是滑了", "胸口咔一声", "是不是压坏了", "垫子太软", "质量怎么样"
+          ],
+          "anti_phrases": ["按得挺对的", "位置我调过了"]
+        },
+        {
+          "intent": "ask_aed_cpr_alternation",
+          "polarity": "unknown",
+          "phrases": [
+            "怎么换着来", "怎么交替", "怎么配合", "轮换", "先停下用机器", "先用机器还是先按",
+            "除颤仪和按压怎么配合"
+          ],
+          "anti_phrases": [],
+          "note": "先于 ask_aed_help：两条都是安全答句，但交替问法更具体。"
+        },
+        {
+          "intent": "ask_aed_help",
+          "polarity": "unknown",
+          "phrases": [
+            "电击的东西怎么弄", "那个东西怎么弄", "机器怎么用", "机器拿来了怎么用", "aed怎么用",
+            "除颤仪怎么用", "贴哪儿", "贴哪里", "电极贴哪", "盒子里的东西怎么开", "怎么打开"
+          ],
+          "anti_phrases": ["机器没电", "aed拿来了"],
+          "note": "两处实测修正。(1) anti 里原来有裸『拿来了』，它把『机器拿来了怎么用』整条否决掉了——这句话里『拿来了』只是背景，问句才是重点。(2) phrases 里原来有裸『怎么办』，S7 的『他吐了怎么办』因此被它抢走（同分时按数组顺序，ask_aed_help 在 ask_next_step 之前）。S8 保留『怎么办』：那一步的上下文本来就是 AED。"
+        },
+        {
+          "intent": "ask_next_step",
+          "polarity": "unknown",
+          "phrases": [
+            "下一步", "下一步干啥", "还要我做别的吗", "要不要给他吹气", "吹气", "人工呼吸",
+            "他吐了怎么办", "吐了", "要不要把他翻过来", "翻过来", "现在怎么办"
+          ],
+          "anti_phrases": []
+        },
+        {
+          "intent": "patient_recovered",
+          "polarity": "positive",
+          "phrases": ["缓过来了", "苏醒了", "清醒了", "醒过来了", "有意识了", "能说话了", "活过来了"],
+          "anti_phrases": ["还是一点反应没有", "又没了", "我以为", "其实没有"],
+          "note": "fact_critical：判错就会停止按压。truth_source_exceptions 记录了它不在 nlu_slots 的 S7 allowed_intents 里。"
+        },
+        {
+          "intent": "signs_of_life",
+          "polarity": "positive",
+          "phrases": [
+            "手指头动了", "动了一下", "他动了", "有动静", "睁眼了", "睁开眼", "哼了一声",
+            "有气了", "有呼吸了", "开始呼吸了", "在喘气", "喘气了", "胸口自己起来了",
+            "咳嗽了", "他咳了", "脸色回来了", "摸着跳了", "有脉搏", "脉搏回来了"
+          ],
+          "anti_phrases": [
+            "还是一点反应没有", "一点反应没有", "我以为他动了", "其实没有", "不是他动",
+            "他动是因为我在按", "刚才醒了一下现在又没了"
+          ],
+          "note": "fact_critical：ROSC 判错会撤掉按压。『易开难停』——起按门槛低，停按门槛高（docs/live_speech_test_flow.md §4.3）。"
+        },
+        {
+          "intent": "paramedics_arrived",
+          "polarity": "positive",
+          "phrases": [
+            "救护车到了", "救护车到楼下了", "医生上来了", "医生来了", "他们进门了", "进来了",
+            "穿制服的来了", "担架推进来了", "急救的人接手了", "接手了", "让我让开", "他们来了"
+          ],
+          "anti_phrases": [
+            "还没到", "在路上", "到之前", "医生说过", "还没来", "急救人员到之前"
+          ],
+          "note": "fact_critical：误判会跳 S9 交接并停止按压引导。anti 覆盖三类：否定到达、在途、假设性到达。"
+        },
+        {
+          "intent": "aed_available",
+          "polarity": "positive",
+          "phrases": [
+            "除颤仪拿过来了", "除颤仪来了", "除颤器扛来了", "机器搬来了", "机器来了", "机器搁这里了",
+            "电击器有了", "aed到了", "aed来了", "盒子取来了", "墙上那个取来了", "除颤的东西来了"
+          ],
+          "anti_phrases": ["还没拿到", "有aed吗", "还没回来", "机器没电", "怎么用", "去拿"],
+          "note": "fact_conservative：去 S8 但继续按压，误判代价低。"
+        },
+        {
+          "intent": "continue_cpr",
+          "polarity": "positive",
+          "phrases": ["我接着按", "继续按", "重新开始按", "我不停", "还在按"],
+          "anti_phrases": ["能不能停", "可以停吗"]
+        }
+      ]
+    },
+    "S8_ASSISTANCE": {
+      "asked": "AED 到了，打开它，跟着它的语音做；先继续按压。",
+      "answers": [
+        {
+          "intent": "ask_aed_help",
+          "polarity": "unknown",
+          "phrases": ["怎么用", "贴哪儿", "贴哪里", "怎么开", "怎么办", "机器不响", "没反应怎么弄"],
+          "anti_phrases": []
+        },
+        {
+          "intent": "aed_available",
+          "polarity": "positive",
+          "phrases": ["电极片贴好了", "贴好了", "aed说要电击", "机器说要电击", "开机了", "打开了"],
+          "anti_phrases": ["还没贴", "贴不上", "机器没电"]
+        },
+        {
+          "intent": "continue_cpr",
+          "polarity": "positive",
+          "phrases": ["机器让我继续按", "继续按了", "我接着按", "电完了继续按", "又按上了"],
+          "anti_phrases": ["能不能停"]
+        },
+        {
+          "intent": "paramedics_arrived",
+          "polarity": "positive",
+          "phrases": ["救护车到了", "医生来了", "他们接手了", "让我让开"],
+          "anti_phrases": ["还没到", "在路上", "到之前"]
+        }
+      ]
+    },
+    "MONITOR_RESPONSE": {
+      "asked": "把他翻成侧躺的复原姿势，盯着他的呼吸。他再没反应就立刻重新开始按压。",
+      "note": "nlu_slots.json 没有这个 stage 的条目，见 truth_source_exceptions。",
+      "answers": [
+        {
+          "intent": "continue_cpr",
+          "polarity": "positive",
+          "phrases": [
+            "又没反应了", "他又不动了", "又不喘了", "重新开始按", "我接着按", "又没气了",
+            "他又昏过去了", "再没反应了", "又不行了"
+          ],
+          "anti_phrases": ["还有反应", "还在喘", "情况还好"],
+          "note": "恶化再入门槛必须低（『易开难停』的另一半）：监护中一旦恶化要立刻重启按压。"
+        },
+        {
+          "intent": "paramedics_arrived",
+          "polarity": "positive",
+          "phrases": ["救护车到了", "医生来了", "他们接手了", "让我让开"],
+          "anti_phrases": ["还没到", "在路上", "到之前"]
+        }
+      ]
+    },
+    "MONITOR_BREATHING": {
+      "asked": "把他翻成侧躺的复原姿势，盯着他的呼吸。他再没反应就立刻重新开始按压。",
+      "note": "nlu_slots.json 没有这个 stage 的条目，见 truth_source_exceptions。",
+      "answers": [
+        {
+          "intent": "continue_cpr",
+          "polarity": "positive",
+          "phrases": [
+            "又没反应了", "他又不动了", "又不喘了", "又没气了", "重新开始按", "我接着按",
+            "呼吸又停了", "再没反应了", "又不行了"
+          ],
+          "anti_phrases": ["还有呼吸", "还在喘", "呼吸挺稳"],
+          "note": "同 MONITOR_RESPONSE：门槛低，宁可多按。"
+        },
+        {
+          "intent": "paramedics_arrived",
+          "polarity": "positive",
+          "phrases": ["救护车到了", "医生来了", "他们接手了", "让我让开"],
+          "anti_phrases": ["还没到", "在路上", "到之前"]
+        }
+      ]
+    }
+  }
+}

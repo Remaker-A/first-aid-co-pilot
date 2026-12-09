@@ -1,0 +1,40 @@
+{
+  "case_id": "routing_flow_fast_path_continue_at_s2",
+  "description": "Flow fast path: \"继续\" at S2_CHECK_RESPONSE. Only the CPR-control stages may map readiness words to continue_cpr.",
+  "expected": {
+    "classify": {
+      "candidates": [],
+      "intent_normalized": null,
+      "intent_raw": null,
+      "score": 0
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": null,
+      "intent_raw": null,
+      "needs_clarification": true,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S2_CHECK_RESPONSE",
+    "transcript": "继续"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "flow_fast_path"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

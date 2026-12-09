@@ -1,0 +1,47 @@
+{
+  "case_id": "routing_emergency_called_dialled_120",
+  "description": "\"拨打120\" is a completed call: emergency_called.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "emergency_called",
+          "intent_raw": "emergency_called",
+          "rule_index": 16,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "emergency_called",
+      "intent_raw": "emergency_called",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "emergency_called",
+      "intent_raw": "emergency_called",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S5_CALL_EMERGENCY",
+    "transcript": "拨打120"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "emergency_call"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

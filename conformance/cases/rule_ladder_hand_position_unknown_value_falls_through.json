@@ -1,0 +1,279 @@
+{
+  "case_id": "rule_ladder_hand_position_unknown_value_falls_through",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "An unrecognised hand_position value must fall through the ladder, not silently correct.",
+  "events": [
+    {
+      "cpr_quality": {
+        "compression_rate": 88,
+        "compressions_started": true,
+        "confidence": 0.9,
+        "hand_position": "somewhere"
+      },
+      "event_id": "evt_conf_0001",
+      "event_type": "cpr_quality_update",
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "ttl_ms": 5000
+    }
+  ],
+  "expected": [
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "correct_compression_rate",
+        "log_event": {
+          "detail": "compression_rate_low",
+          "type": "correction"
+        },
+        "min_interval_ms": 8000,
+        "priority": "high",
+        "reason_codes": [
+          "compression_rate_low",
+          "rate_88_per_min"
+        ],
+        "session_id": "sess_conformance",
+        "source": "rule_feedback",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "correction.rate_low",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 3000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "再快一点，跟着节拍按。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "按压偏慢",
+          "primary_action": null,
+          "quality_score": 80,
+          "secondary_text": "目标 100-120 次/分钟",
+          "status_tags": [
+            "偏慢",
+            "跟着节拍"
+          ]
+        },
+        "visual_overlay": {
+          "mode": "rate_feedback"
+        }
+      },
+      "source": "rule_feedback",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": null,
+          "agonal_breathing_source": null,
+          "breathing_confidence": null,
+          "breathing_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [],
+          "normal_breathing": false,
+          "normal_breathing_confidence": null,
+          "normal_breathing_source": null,
+          "recheck_required": false,
+          "responsive": false,
+          "responsive_confidence": null,
+          "responsive_source": null,
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": null,
+          "current_rate": 88,
+          "hand_position": "somewhere",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": 0.9,
+          "quality_score": 80,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:00.000Z",
+          "total_compressions": 30
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_conf_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_conf_0001",
+          "event_type": "cpr_quality_update",
+          "sequence_id": null,
+          "source": "vision_cpr",
+          "stage_hint": null,
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "location": null,
+        "mode": "demo_assisted",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {
+          "confidence": null,
+          "emotion": null,
+          "fatigue_level": null,
+          "hesitation_seconds": 0,
+          "source": null
+        },
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": null,
+          "adult_likely_source": null,
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": null,
+          "scene_safe_source": null
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": null,
+          "handover_generated": false,
+          "network": null,
+          "recording_status": "not_started"
+        },
+        "updated_at": "2026-01-01T00:00:00.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "initial_state": {
+    "action_control": {
+      "active_priority": "normal",
+      "cooldowns": {}
+    },
+    "confirmed_facts": {
+      "agonal_breathing": null,
+      "agonal_breathing_confidence": null,
+      "agonal_breathing_source": null,
+      "breathing_confidence": null,
+      "breathing_source": "vision_patient",
+      "conflicts": [],
+      "evidence": [],
+      "normal_breathing": false,
+      "normal_breathing_confidence": null,
+      "normal_breathing_source": null,
+      "recheck_required": false,
+      "responsive": false,
+      "responsive_confidence": null,
+      "responsive_source": null,
+      "suspected_cardiac_arrest": true
+    },
+    "cpr_state": {
+      "arm_straight": true,
+      "average_rate": null,
+      "current_rate": 110,
+      "hand_position": "center",
+      "last_correction": null,
+      "last_interruption_seconds": 0,
+      "quality_confidence": null,
+      "quality_score": 80,
+      "quality_source": null,
+      "started": true,
+      "started_at": "2026-01-01T00:00:00.000Z",
+      "total_compressions": 30
+    },
+    "current_stage": "S7_CPR_LOOP",
+    "demo_state": {
+      "current_step": null,
+      "elapsed_ms": 0,
+      "script_id": null
+    },
+    "dialogue_state": {
+      "last_tts_at": null,
+      "last_tts_intent": null,
+      "pending_question": null,
+      "repeat_count": 0,
+      "spoken_intents": []
+    },
+    "handover_timeline": [],
+    "last_event": null,
+    "location": null,
+    "mode": "demo_assisted",
+    "previous_stage": null,
+    "rescuer_state": {
+      "confidence": null,
+      "emotion": null,
+      "fatigue_level": null,
+      "hesitation_seconds": 0,
+      "source": null
+    },
+    "scope": {
+      "adult_likely": true,
+      "adult_likely_confidence": null,
+      "adult_likely_source": null,
+      "scenario": "adult_suspected_cardiac_arrest_cpr",
+      "scene_safe": true,
+      "scene_safe_confidence": null,
+      "scene_safe_source": null
+    },
+    "session_id": "sess_conformance",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "timestamp": "2026-01-01T00:00:00.000Z",
+    "tool_state": {
+      "emergency_call_status": "started",
+      "gps_attached": false,
+      "gps_available": null,
+      "handover_generated": false,
+      "network": null,
+      "recording_status": "not_started"
+    },
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "kind": "reduce_and_act",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "rule_feedback",
+    "s7_cpr_loop"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

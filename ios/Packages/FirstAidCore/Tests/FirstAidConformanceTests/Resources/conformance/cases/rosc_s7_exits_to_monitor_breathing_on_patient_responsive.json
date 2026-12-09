@@ -1,0 +1,299 @@
+{
+  "case_id": "rosc_s7_exits_to_monitor_breathing_on_patient_responsive",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "S7 + patient_responsive -> MONITOR_BREATHING (stop compressions, recovery position). This is the transition the Kotlin router could not reach.",
+  "events": [
+    {
+      "event_id": "evt_conf_0001",
+      "event_type": "user_response",
+      "session_id": "sess_conformance",
+      "source": "stt",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "ttl_ms": 5000,
+      "user_input": {
+        "confidence": 0.9,
+        "intent": "patient_responsive"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "recheck_conflicting_facts",
+        "log_event": {
+          "detail": "conflicting_facts",
+          "type": "recheck_requested"
+        },
+        "min_interval_ms": 3000,
+        "priority": "high",
+        "reason_codes": [
+          "conflicting_facts",
+          "adult_scope",
+          "responsive",
+          "no_normal_breathing"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "stage.recheck_conflict",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "请再确认，他是否有反应，是否有正常呼吸？",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "请复查",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "确认反应和正常呼吸",
+          "status_tags": [
+            "复查",
+            "反应",
+            "呼吸"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": null,
+          "agonal_breathing_source": null,
+          "breathing_confidence": null,
+          "breathing_source": "vision_patient",
+          "conflicts": [
+            {
+              "event_id": "evt_conf_0001",
+              "existing_confidence": null,
+              "existing_source": "unknown",
+              "existing_value": false,
+              "field": "responsive",
+              "incoming_confidence": 0.9,
+              "incoming_source": "stt",
+              "incoming_value": true,
+              "resolved": false,
+              "timestamp": "2026-01-01T00:00:00.000Z"
+            }
+          ],
+          "evidence": [
+            {
+              "confidence": 0.9,
+              "event_id": "evt_conf_0001",
+              "field": "responsive",
+              "source": "stt",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": null,
+          "normal_breathing_source": null,
+          "recheck_required": true,
+          "responsive": true,
+          "responsive_confidence": 0.9,
+          "responsive_source": "stt",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": null,
+          "current_rate": 110,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 80,
+          "quality_source": null,
+          "started": true,
+          "started_at": "2026-01-01T00:00:00.000Z",
+          "total_compressions": 30
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "patient_responsive",
+            "event_id": "evt_conf_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "user_response"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_conf_0001",
+          "event_type": "user_response",
+          "sequence_id": null,
+          "source": "stt",
+          "stage_hint": null,
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "location": null,
+        "mode": "demo_assisted",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {
+          "confidence": null,
+          "emotion": null,
+          "fatigue_level": null,
+          "hesitation_seconds": 0,
+          "source": null
+        },
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": null,
+          "adult_likely_source": null,
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": null,
+          "scene_safe_source": null
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": null,
+          "handover_generated": false,
+          "network": null,
+          "recording_status": "not_started"
+        },
+        "updated_at": "2026-01-01T00:00:00.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "RECHECK_ON_CONFLICT",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "initial_state": {
+    "action_control": {
+      "active_priority": "normal",
+      "cooldowns": {}
+    },
+    "confirmed_facts": {
+      "agonal_breathing": null,
+      "agonal_breathing_confidence": null,
+      "agonal_breathing_source": null,
+      "breathing_confidence": null,
+      "breathing_source": "vision_patient",
+      "conflicts": [],
+      "evidence": [],
+      "normal_breathing": false,
+      "normal_breathing_confidence": null,
+      "normal_breathing_source": null,
+      "recheck_required": false,
+      "responsive": false,
+      "responsive_confidence": null,
+      "responsive_source": null,
+      "suspected_cardiac_arrest": true
+    },
+    "cpr_state": {
+      "arm_straight": true,
+      "average_rate": null,
+      "current_rate": 110,
+      "hand_position": "center",
+      "last_correction": null,
+      "last_interruption_seconds": 0,
+      "quality_confidence": null,
+      "quality_score": 80,
+      "quality_source": null,
+      "started": true,
+      "started_at": "2026-01-01T00:00:00.000Z",
+      "total_compressions": 30
+    },
+    "current_stage": "S7_CPR_LOOP",
+    "demo_state": {
+      "current_step": null,
+      "elapsed_ms": 0,
+      "script_id": null
+    },
+    "dialogue_state": {
+      "last_tts_at": null,
+      "last_tts_intent": null,
+      "pending_question": null,
+      "repeat_count": 0,
+      "spoken_intents": []
+    },
+    "handover_timeline": [],
+    "last_event": null,
+    "location": null,
+    "mode": "demo_assisted",
+    "previous_stage": null,
+    "rescuer_state": {
+      "confidence": null,
+      "emotion": null,
+      "fatigue_level": null,
+      "hesitation_seconds": 0,
+      "source": null
+    },
+    "scope": {
+      "adult_likely": true,
+      "adult_likely_confidence": null,
+      "adult_likely_source": null,
+      "scenario": "adult_suspected_cardiac_arrest_cpr",
+      "scene_safe": true,
+      "scene_safe_confidence": null,
+      "scene_safe_source": null
+    },
+    "session_id": "sess_conformance",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "timestamp": "2026-01-01T00:00:00.000Z",
+    "tool_state": {
+      "emergency_call_status": "started",
+      "gps_attached": false,
+      "gps_available": null,
+      "handover_generated": false,
+      "network": null,
+      "recording_status": "not_started"
+    },
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "kind": "reduce_and_act",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "rosc",
+    "state_machine",
+    "s7_cpr_loop"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

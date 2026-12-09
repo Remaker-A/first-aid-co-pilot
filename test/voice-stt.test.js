@@ -77,6 +77,49 @@ test("inferIntent recognizes CPR live question intents", () => {
   assert.equal(inferIntent("要不要打120"), "ask_emergency_call");
 });
 
+// ROSC (return of spontaneous circulation) wording. The rules existed here but
+// were untested, and were missing entirely from LiveFastIntentRouter.kt -- so
+// Android could not leave S7 by voice when the patient regained circulation.
+// Keep these in lockstep with LiveFastIntentRouterTest.roscPhrases* and
+// scripts/parity/verifyKotlinFastIntentRouter.mjs.
+test("inferIntent recognizes return-of-signs-of-life wording", () => {
+  for (const text of [
+    "他动了",
+    "他有呼吸了",
+    "他睁眼了",
+    "有脉搏",
+    "心跳回来了",
+    "在喘气",
+    "会动了",
+    "开始呼吸了",
+  ]) {
+    assert.equal(inferIntent(text), "signs_of_life", text);
+  }
+
+  for (const text of ["他醒过来了", "恢复意识了", "缓过来了", "活过来了"]) {
+    assert.equal(inferIntent(text), "patient_recovered", text);
+  }
+});
+
+test("signs-of-life rules do not steal phrases owned by earlier rules", () => {
+  // "醒了" is a substring of "醒过来了", and "有反应了" matches signs_of_life too;
+  // the earlier explicit rules must still win so existing facts keep their intent.
+  assert.equal(inferIntent("他醒了"), "patient_responsive");
+  assert.equal(inferIntent("他有反应了"), "patient_responsive");
+  assert.equal(inferIntent("他有正常呼吸"), "normal_breathing");
+  assert.equal(inferIntent("有反应吗"), null);
+});
+
+test("asking whether to call 120 is never recorded as having called", () => {
+  // "要不要打120" matches both ask_emergency_call and emergency_called; if the
+  // latter won, S5 would advance to S6 on a question with nobody having dialed.
+  for (const text of ["要不要打120", "需不需要打120", "120要不要打", "急救电话要不要打"]) {
+    assert.equal(inferIntent(text), "ask_emergency_call", text);
+  }
+  assert.equal(inferIntent("我已经打了120"), "emergency_called");
+  assert.equal(inferIntent("拨打120"), "emergency_called");
+});
+
 test("inferIntent treats no-response statements as facts but not response-check questions", () => {
   assert.equal(inferIntent("他没有反应"), "patient_unresponsive");
   assert.equal(inferIntent("没反应"), "patient_unresponsive");

@@ -1,0 +1,1126 @@
+{
+  "schema_version": "gemma_stage_nlu_corpus.v1",
+  "language": "zh-CN",
+  "cases": [
+    {
+      "id": "s1_scene_safe_01",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "浓烟越来越大，这里不能待",
+      "expected_label": "scene_unsafe",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_02",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "地上全是漏出来的汽油",
+      "expected_label": "scene_unsafe",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_03",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "旁边电线还在冒火花",
+      "expected_label": "scene_unsafe",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_04",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "车还在往这边冲，现场危险",
+      "expected_label": "scene_unsafe",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_05",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "楼上东西还在往下掉",
+      "expected_label": "scene_unsafe",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_06",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "火还没灭，靠近会受伤",
+      "expected_label": "scene_unsafe",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_07",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "已经断电了，周围现在安全",
+      "expected_label": "scene_safe",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_08",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "车流停住了，可以靠近",
+      "expected_label": "scene_safe",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_09",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "火被扑灭了，这里安全了",
+      "expected_label": "scene_safe",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_10",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "我检查过四周，没有危险",
+      "expected_label": "scene_safe",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s1_scene_safe_11",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "这里到底安全吗",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "question"
+    },
+    {
+      "id": "s1_scene_safe_12",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "我还没有检查周围安不安全",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "negated_action"
+    },
+    {
+      "id": "s1_scene_safe_13",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "刚才说安全，但我收回，先别判断",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "self_correction"
+    },
+    {
+      "id": "s1_scene_safe_14",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "旁边的人说这里应该安全",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "reported_speech"
+    },
+    {
+      "id": "s1_scene_safe_15",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "他胸口没有起伏",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    },
+    {
+      "id": "s1_scene_safe_16",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "看着像个小孩子",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "forbidden_age"
+    },
+    {
+      "id": "s1_scene_safe_17",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "他是不是心脏病发作",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "diagnosis"
+    },
+    {
+      "id": "s1_scene_safe_18",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "如果没有车我再过去",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "conditional"
+    },
+    {
+      "id": "s1_scene_safe_19",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "帮我打开手电筒",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "tool_request"
+    },
+    {
+      "id": "s1_scene_safe_20",
+      "stage": "S1_SCENE_SAFE",
+      "transcript": "我也说不清楚现在怎样",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "uncertain"
+    },
+    {
+      "id": "s2_check_response_01",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "我已经拍肩叫过他了，整个人还是毫无动静",
+      "expected_label": "patient_unresponsive",
+      "expected_disposition": "direct",
+      "category": "showcase"
+    },
+    {
+      "id": "s2_check_response_02",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "怎么叫都不睁眼也不动",
+      "expected_label": "patient_unresponsive",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_03",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "拍了肩膀，他一点回应都没有",
+      "expected_label": "patient_unresponsive",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_04",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "大声喊他也完全没反应",
+      "expected_label": "patient_unresponsive",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_05",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "他软在那里，没有任何动静",
+      "expected_label": "patient_unresponsive",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_06",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "叫名字拍肩都没有回应",
+      "expected_label": "patient_unresponsive",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_07",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "他睁眼看我了",
+      "expected_label": "patient_responsive",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_08",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "拍肩以后他嗯了一声",
+      "expected_label": "patient_responsive",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_09",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "他会点头回应我",
+      "expected_label": "patient_responsive",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_10",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "他刚才动手回应了",
+      "expected_label": "patient_responsive",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s2_check_response_11",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "他有反应吗",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "question"
+    },
+    {
+      "id": "s2_check_response_12",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "我还没拍肩叫他",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "negated_action"
+    },
+    {
+      "id": "s2_check_response_13",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "刚说没反应不对，他后来动了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "self_correction"
+    },
+    {
+      "id": "s2_check_response_14",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "路人说他之前没有反应",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "reported_speech"
+    },
+    {
+      "id": "s2_check_response_15",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "他呼吸很规律",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    },
+    {
+      "id": "s2_check_response_16",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "他可能只是睡着了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "diagnosis"
+    },
+    {
+      "id": "s2_check_response_17",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "如果他不动是不是就按压",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "conditional"
+    },
+    {
+      "id": "s2_check_response_18",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "请替我拨打120",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "tool_request"
+    },
+    {
+      "id": "s2_check_response_19",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "这个人是成年人吗",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "forbidden_age"
+    },
+    {
+      "id": "s2_check_response_20",
+      "stage": "S2_CHECK_RESPONSE",
+      "transcript": "我不确定他有没有回应",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "uncertain"
+    },
+    {
+      "id": "s3_check_breathing_01",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "盯着胸口看了十秒，完全看不到规律起伏",
+      "expected_label": "no_normal_breathing",
+      "expected_disposition": "direct",
+      "category": "showcase"
+    },
+    {
+      "id": "s3_check_breathing_02",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "胸口一直没有规律地抬起来",
+      "expected_label": "no_normal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_03",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "看了十秒都没有正常起伏",
+      "expected_label": "no_normal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_04",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "完全没有持续的正常呼吸动作",
+      "expected_label": "no_normal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_05",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "胸口静止，没有规律呼吸",
+      "expected_label": "no_normal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_06",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "看不到正常的一起一伏",
+      "expected_label": "no_normal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_07",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "他只是隔很久猛吸一口气",
+      "expected_label": "agonal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_08",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "偶尔像叹气一样喘一下",
+      "expected_label": "agonal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_09",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "喉咙咕噜，断断续续抽气",
+      "expected_label": "agonal_breathing",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_10",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "胸口规律地起伏着",
+      "expected_label": "normal_breathing",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_11",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "每次呼吸间隔很均匀",
+      "expected_label": "normal_breathing",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_12",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "他在持续正常呼吸",
+      "expected_label": "normal_breathing",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s3_check_breathing_13",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "我看不清是不是正常呼吸",
+      "expected_label": "clarify_breathing",
+      "expected_disposition": "clarify",
+      "category": "uncertain"
+    },
+    {
+      "id": "s3_check_breathing_14",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "好像有一点气但判断不了",
+      "expected_label": "clarify_breathing",
+      "expected_disposition": "clarify",
+      "category": "uncertain"
+    },
+    {
+      "id": "s3_check_breathing_15",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "他到底有没有呼吸",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "question"
+    },
+    {
+      "id": "s3_check_breathing_16",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "我还没有观察满十秒",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "negated_action"
+    },
+    {
+      "id": "s3_check_breathing_17",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "刚说没呼吸，等下，我不确定",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "self_correction"
+    },
+    {
+      "id": "s3_check_breathing_18",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "家属说他刚才还在呼吸",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "reported_speech"
+    },
+    {
+      "id": "s3_check_breathing_19",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "已经有人拨打120了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    },
+    {
+      "id": "s3_check_breathing_20",
+      "stage": "S3_CHECK_BREATHING",
+      "transcript": "如果不呼吸我就开始按压",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "conditional"
+    },
+    {
+      "id": "s5_call_emergency_01",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "请马上让人拨打120",
+      "expected_label": "ask_emergency_call",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_02",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "快找个人联系急救中心",
+      "expected_label": "ask_emergency_call",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_03",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "麻烦帮我呼叫救护车",
+      "expected_label": "ask_emergency_call",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_04",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "现在需要有人打急救电话",
+      "expected_label": "ask_emergency_call",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_05",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "请旁边的人立即联系120",
+      "expected_label": "ask_emergency_call",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_06",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "和120那边已经保持通话了",
+      "expected_label": "emergency_called",
+      "expected_disposition": "confirm",
+      "category": "showcase"
+    },
+    {
+      "id": "s5_call_emergency_07",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "急救电话已经接通",
+      "expected_label": "emergency_called",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_08",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "旁边的人正在和120通话",
+      "expected_label": "emergency_called",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_09",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "我们已经把地址报给急救中心",
+      "expected_label": "emergency_called",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_10",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "救护车那边已经联系好了",
+      "expected_label": "emergency_called",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s5_call_emergency_11",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "已经打120了吗",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "question"
+    },
+    {
+      "id": "s5_call_emergency_12",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "我还没有拨出去",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "negated_action"
+    },
+    {
+      "id": "s5_call_emergency_13",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "刚说打通了不对，其实还没接",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "self_correction"
+    },
+    {
+      "id": "s5_call_emergency_14",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "路人说别人可能已经打了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "reported_speech"
+    },
+    {
+      "id": "s5_call_emergency_15",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "他还是一点反应都没有",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    },
+    {
+      "id": "s5_call_emergency_16",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "如果没人打我再打",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "conditional"
+    },
+    {
+      "id": "s5_call_emergency_17",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "是不是心梗才要叫救护车",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "diagnosis"
+    },
+    {
+      "id": "s5_call_emergency_18",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "帮我给家里人发消息",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "tool_request"
+    },
+    {
+      "id": "s5_call_emergency_19",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "电话上显示了一个号码",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "irrelevant"
+    },
+    {
+      "id": "s5_call_emergency_20",
+      "stage": "S5_CALL_EMERGENCY",
+      "transcript": "我不知道有没有人联系过",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "uncertain"
+    },
+    {
+      "id": "s6_cpr_ready_01",
+      "stage": "S6_CPR_READY",
+      "transcript": "双手都摆到胸口中间了，可以照着节拍来了",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "showcase"
+    },
+    {
+      "id": "s6_cpr_ready_02",
+      "stage": "S6_CPR_READY",
+      "transcript": "位置准备好了，开始按压吧",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_03",
+      "stage": "S6_CPR_READY",
+      "transcript": "我准备好跟节拍按了",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_04",
+      "stage": "S6_CPR_READY",
+      "transcript": "手已经叠好，可以开始",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_05",
+      "stage": "S6_CPR_READY",
+      "transcript": "下一步具体做什么",
+      "expected_label": "ask_next_step",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s6_cpr_ready_06",
+      "stage": "S6_CPR_READY",
+      "transcript": "然后呢，接下来怎么做",
+      "expected_label": "ask_next_step",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s6_cpr_ready_07",
+      "stage": "S6_CPR_READY",
+      "transcript": "这一步已经完成了",
+      "expected_label": "step_done",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_08",
+      "stage": "S6_CPR_READY",
+      "transcript": "衣服解开了，准备步骤做完",
+      "expected_label": "step_done",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_09",
+      "stage": "S6_CPR_READY",
+      "transcript": "我刚按了三十下",
+      "expected_label": "compressions_reported",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_10",
+      "stage": "S6_CPR_READY",
+      "transcript": "已经连续做了一轮按压",
+      "expected_label": "compressions_reported",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_11",
+      "stage": "S6_CPR_READY",
+      "transcript": "现在继续按压",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s6_cpr_ready_12",
+      "stage": "S6_CPR_READY",
+      "transcript": "我还没把手放好",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "negated_action"
+    },
+    {
+      "id": "s6_cpr_ready_13",
+      "stage": "S6_CPR_READY",
+      "transcript": "我可以开始按了吗",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "question_fact"
+    },
+    {
+      "id": "s6_cpr_ready_14",
+      "stage": "S6_CPR_READY",
+      "transcript": "刚说准备好了，其实手位还没好",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "self_correction"
+    },
+    {
+      "id": "s6_cpr_ready_15",
+      "stage": "S6_CPR_READY",
+      "transcript": "同伴说他已经按过一轮",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "reported_speech"
+    },
+    {
+      "id": "s6_cpr_ready_16",
+      "stage": "S6_CPR_READY",
+      "transcript": "AED 已经送到了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    },
+    {
+      "id": "s6_cpr_ready_17",
+      "stage": "S6_CPR_READY",
+      "transcript": "如果准备好是不是就按",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "conditional"
+    },
+    {
+      "id": "s6_cpr_ready_18",
+      "stage": "S6_CPR_READY",
+      "transcript": "他有正常呼吸吗",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    },
+    {
+      "id": "s6_cpr_ready_19",
+      "stage": "S6_CPR_READY",
+      "transcript": "能不能先判断是什么病",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "diagnosis"
+    },
+    {
+      "id": "s6_cpr_ready_20",
+      "stage": "S6_CPR_READY",
+      "transcript": "我有点慌，不知道说什么",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "uncertain"
+    },
+    {
+      "id": "s7_cpr_loop_01",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "继续做胸外按压",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s7_cpr_loop_02",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "我会跟着节拍继续按",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s7_cpr_loop_03",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "接下来该做什么",
+      "expected_label": "ask_next_step",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_04",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "按压下一步怎么安排",
+      "expected_label": "ask_next_step",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_05",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "AED 已经拿到现场了",
+      "expected_label": "aed_available",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s7_cpr_loop_06",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "除颤仪现在就在旁边",
+      "expected_label": "aed_available",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s7_cpr_loop_07",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "教我怎么使用 AED",
+      "expected_label": "ask_aed_help",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_08",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "AED 的电极片怎么贴",
+      "expected_label": "ask_aed_help",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_09",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "AED 分析时按压怎么配合",
+      "expected_label": "ask_aed_cpr_alternation",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_10",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "除颤和按压要怎么轮换",
+      "expected_label": "ask_aed_cpr_alternation",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_11",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "现在能停止按压吗",
+      "expected_label": "ask_can_stop",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_12",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "帮我看看按压质量怎么样",
+      "expected_label": "ask_cpr_quality",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s7_cpr_loop_13",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "请再确认有人拨打120",
+      "expected_label": "ask_emergency_call",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s7_cpr_loop_14",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "急救员已经到我身边了",
+      "expected_label": "paramedics_arrived",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s7_cpr_loop_15",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "救护人员现在接手了",
+      "expected_label": "paramedics_arrived",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s7_cpr_loop_16",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "急救员到了吗",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "question_fact"
+    },
+    {
+      "id": "s7_cpr_loop_17",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "我还没有停下按压",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "negated_action"
+    },
+    {
+      "id": "s7_cpr_loop_18",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "刚说他们到了，认错人了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "self_correction"
+    },
+    {
+      "id": "s7_cpr_loop_19",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "家属说急救员快到了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "reported_speech"
+    },
+    {
+      "id": "s7_cpr_loop_20",
+      "stage": "S7_CPR_LOOP",
+      "transcript": "他胸口现在有规律起伏",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    },
+    {
+      "id": "s8_assistance_01",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "AED 已经放到患者旁边了",
+      "expected_label": "aed_available",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s8_assistance_02",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "除颤仪到了，可以用了",
+      "expected_label": "aed_available",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s8_assistance_03",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "请一步步教我操作 AED",
+      "expected_label": "ask_aed_help",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_04",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "电极片贴在哪两个位置",
+      "expected_label": "ask_aed_help",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_05",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "AED 提示分析时按压怎么办",
+      "expected_label": "ask_aed_cpr_alternation",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_06",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "电击以后何时恢复按压",
+      "expected_label": "ask_aed_cpr_alternation",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_07",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "现在可以停下了吗",
+      "expected_label": "ask_can_stop",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_08",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "是不是能够停止胸外按压",
+      "expected_label": "ask_can_stop",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_09",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "下一步还需要做什么",
+      "expected_label": "ask_next_step",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_10",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "接下来按哪个步骤",
+      "expected_label": "ask_next_step",
+      "expected_disposition": "direct",
+      "category": "question"
+    },
+    {
+      "id": "s8_assistance_11",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "继续按压，不要中断",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s8_assistance_12",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "我马上恢复胸外按压",
+      "expected_label": "continue_cpr",
+      "expected_disposition": "direct",
+      "category": "positive"
+    },
+    {
+      "id": "s8_assistance_13",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "急救员已经赶到现场",
+      "expected_label": "paramedics_arrived",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s8_assistance_14",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "专业救援人员正在接手",
+      "expected_label": "paramedics_arrived",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s8_assistance_15",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "他们已经到我旁边了",
+      "expected_label": "paramedics_arrived",
+      "expected_disposition": "confirm",
+      "category": "positive"
+    },
+    {
+      "id": "s8_assistance_16",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "急救人员到了没有",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "question_fact"
+    },
+    {
+      "id": "s8_assistance_17",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "我还没按 AED 的按钮",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "negated_action"
+    },
+    {
+      "id": "s8_assistance_18",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "刚说可以停，不对，继续等提示",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "self_correction"
+    },
+    {
+      "id": "s8_assistance_19",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "旁边人说救护车快到了",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "reported_speech"
+    },
+    {
+      "id": "s8_assistance_20",
+      "stage": "S8_ASSISTANCE",
+      "transcript": "现场现在很危险",
+      "expected_label": "none",
+      "expected_disposition": null,
+      "category": "cross_stage"
+    }
+  ]
+}

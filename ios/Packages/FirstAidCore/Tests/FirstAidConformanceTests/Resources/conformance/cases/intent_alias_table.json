@@ -1,0 +1,118 @@
+{
+  "case_id": "intent_alias_table",
+  "description": "INTENT_ALIASES (src/voice/intentResolver.js:24) folds 6 granular intents into 3 canonical ones. Runners MUST normalise before comparing intents across languages.",
+  "expected": {
+    "aliases": {
+      "breathing_absent": "no_normal_breathing",
+      "normal_breathing_absent": "no_normal_breathing",
+      "normal_breathing_present": "normal_breathing",
+      "responsive": "patient_responsive",
+      "unresponsive": "patient_unresponsive"
+    },
+    "cases": [
+      {
+        "intent_normalized": "normal_breathing",
+        "intent_raw": "normal_breathing_present",
+        "is_alias": true,
+        "note": "Kotlin's granular 'breathing is normal' name."
+      },
+      {
+        "intent_normalized": "no_normal_breathing",
+        "intent_raw": "normal_breathing_absent",
+        "is_alias": true,
+        "note": "Kotlin's granular 'breathing is not normal' name."
+      },
+      {
+        "intent_normalized": "no_normal_breathing",
+        "intent_raw": "breathing_absent",
+        "is_alias": true,
+        "note": "Legacy name for the same observation as normal_breathing_absent."
+      },
+      {
+        "intent_normalized": "patient_unresponsive",
+        "intent_raw": "unresponsive",
+        "is_alias": true,
+        "note": "Short form of patient_unresponsive."
+      },
+      {
+        "intent_normalized": "patient_responsive",
+        "intent_raw": "responsive",
+        "is_alias": true,
+        "note": "Short form of patient_responsive."
+      },
+      {
+        "intent_normalized": "normal_breathing",
+        "intent_raw": "normal_breathing",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "no_normal_breathing",
+        "intent_raw": "no_normal_breathing",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "patient_unresponsive",
+        "intent_raw": "patient_unresponsive",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "patient_responsive",
+        "intent_raw": "patient_responsive",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "agonal_breathing",
+        "intent_raw": "agonal_breathing",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "signs_of_life",
+        "intent_raw": "signs_of_life",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "patient_recovered",
+        "intent_raw": "patient_recovered",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "ask_emergency_call",
+        "intent_raw": "ask_emergency_call",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "emergency_called",
+        "intent_raw": "emergency_called",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      },
+      {
+        "intent_normalized": "continue_cpr",
+        "intent_raw": "continue_cpr",
+        "is_alias": false,
+        "note": "Canonical name: normalisation is the identity."
+      }
+    ],
+    "idempotent": true
+  },
+  "kind": "intent_alias",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "alias"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

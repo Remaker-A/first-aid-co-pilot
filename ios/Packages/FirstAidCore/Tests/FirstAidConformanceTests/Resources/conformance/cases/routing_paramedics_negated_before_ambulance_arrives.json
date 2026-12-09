@@ -1,0 +1,40 @@
+{
+  "case_id": "routing_paramedics_negated_before_ambulance_arrives",
+  "description": "\"救护车来之前我还需要留意什么？\" is hypothetical/negated: paramedics_arrived must be filtered out.",
+  "expected": {
+    "classify": {
+      "candidates": [],
+      "intent_normalized": null,
+      "intent_raw": null,
+      "score": 0
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": null,
+      "intent_raw": null,
+      "needs_clarification": true,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "救护车来之前我还需要留意什么？"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "paramedics"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

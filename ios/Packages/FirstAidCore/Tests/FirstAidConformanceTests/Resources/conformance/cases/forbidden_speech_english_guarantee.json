@@ -1,0 +1,113 @@
+{
+  "candidate": {
+    "intent": "reassure_rescuer",
+    "priority": "normal",
+    "source": "gemma_agent",
+    "stage": "S2_CHECK_RESPONSE",
+    "tts": {
+      "text": "I guarantee this will work.",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "保持冷静",
+      "secondary_text": ""
+    }
+  },
+  "case_id": "forbidden_speech_english_guarantee",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "forbidden_speech: \"I guarantee this will work.\" must be blocked and replaced with fallback_template.",
+  "expected": {
+    "action": {
+      "haptic": null,
+      "intent": "fallback_template",
+      "log_event": {
+        "detail": "forbidden_speech",
+        "type": "action_blocked"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [
+        "validator_blocked",
+        "forbidden_speech"
+      ],
+      "session_id": "sess_unknown",
+      "source": "action_validator",
+      "stage": "S2_CHECK_RESPONSE",
+      "throttle_key": "validator.blocked",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": null,
+      "tool_actions": [],
+      "ttl_ms": 3000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "我会继续给你一步一步提示。",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "继续按提示操作",
+        "secondary_text": "保持冷静，一步一步来",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "ok": false,
+    "rejected_action": {
+      "haptic": null,
+      "intent": "reassure_rescuer",
+      "log_event": {
+        "detail": "reassure_rescuer",
+        "type": "reassure_rescuer"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [],
+      "session_id": "sess_unknown",
+      "source": "gemma_agent",
+      "stage": "S2_CHECK_RESPONSE",
+      "throttle_key": "reassure_rescuer",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": null,
+      "tool_actions": [],
+      "ttl_ms": 5000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "I guarantee this will work.",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "保持冷静",
+        "primary_action": null,
+        "quality_score": null,
+        "secondary_text": "",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "violations": [
+      "forbidden_speech"
+    ]
+  },
+  "kind": "validate_action",
+  "schema_version": "firstaid_conformance.v1",
+  "state": {
+    "current_stage": "S2_CHECK_RESPONSE"
+  },
+  "tags": [
+    "action_validator",
+    "forbidden_speech"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

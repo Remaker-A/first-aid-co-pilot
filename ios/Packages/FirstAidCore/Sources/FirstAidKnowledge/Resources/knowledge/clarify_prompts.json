@@ -1,0 +1,89 @@
+{
+  "schema_version": "clarify_prompts.v1",
+  "knowledge_version": "adult_cpr_mvp_2026_05_30",
+  "language": "zh-CN",
+  "description": "L3 阶段化澄清追问的话术表。识别没命中时，必须**出声**再问一次，而且问的是当前这一步的二选一问题——不是『我没听懂』这种无信息反馈。第二次连续没命中就改成指向屏幕上那个按钮，让施救者有一条不依赖语音的出路。",
+  "why": "今天一次识别失败的结果是**静音**：没写事实 → StageTransition 停在原地 → 状态机重发同一句 → ThrottleChecker.isRepeatTts 认定 60 秒内重复、把 tts.text 清空。施救者什么都听不到，于是把那句已经失败的话再说一遍，再失败一次。这张表就是为了让那一轮至少有声音，并且这个声音本身在教施救者该怎么说。",
+  "consumers": ["FirstAidLiveCore/ClarifyPrompter.swift"],
+  "policy": {
+    "min_interval_ms": 3500,
+    "min_interval_ms_why": "两次澄清之间的最短间隔。第一次没命中不受它约束（没有前一次可比），所以现场感受是『立刻有反应』。3500ms 大于一次 ASR final 的典型间隔，所以连续几个碎片识别不会连着追问三遍。",
+    "tap_after_consecutive_misses": 2,
+    "tap_after_consecutive_misses_why": "第 2 次连续没命中就改口指按钮。第 1 次就指按钮会显得系统不肯听；到第 3 次才指，施救者已经在浪费按压时间了。",
+    "repeat_interval_ms": 9000,
+    "repeat_interval_ms_why": "已经指过按钮之后，再重复的间隔。拉长是因为这时候的正确行为是让施救者动手，而不是继续被追问。",
+    "max_zh_chars": 30,
+    "max_zh_chars_why": "沿用 actionValidator.js 的 recommended_tts_max_zh_chars=30。澄清追问不走 gemma 来源、validator 不校验它，但那条限制的理由（别用长句堵住首响）在这里同样成立。ClarifyPromptsTests 会逐条断言。"
+  },
+  "stage_notes": [
+    "S0_INIT / S4_SUSPECTED_ARREST / S9_HANDOVER 故意不在表里：S4 是状态机自动判定、不等用户输入，S9 已经交接。表里没有的阶段一律保持今天的行为（不出声），而不是退回一句无信息的『没听清』。",
+    "S7_CPR_LOOP 的 ask 不是二选一提问，是安抚 + 关键词提示。这一步施救者正在按压，打断节奏去问『你还在按吗』既没用又有害；这时候没命中的真实原因基本都是他在问问题（『我还得按多久』），所以正确的回应是告诉他怎么问。",
+    "只有 S1/S2/S3/S5/S6 有按钮（RescuerButton 的五个 case，由 AgentTurnRunner.buildStateAction 挂在 primary_button 上）。其余阶段没有 tap 字段，第二次没命中就按 repeat_interval_ms 重复 ask。",
+    "S3 的 tap 话术刻意写成条件句（『如果他没有正常呼吸，就点…』），不是『点无正常呼吸』。这个事实必须仍然由施救者判断——指路可以，替他下结论不行。"
+  ],
+  "stages": {
+    "S1_SCENE_SAFE": {
+      "ask": "现场安全吗？安全就说安全，不安全就说不安全。",
+      "secondary": "说「安全」或「不安全」",
+      "tap": {
+        "text": "没听清。现场安全的话，点屏幕上那个按钮。",
+        "button": "mark_scene_safe",
+        "label": "现场安全"
+      }
+    },
+    "S2_CHECK_RESPONSE": {
+      "ask": "拍他肩膀喊他，他有反应吗？没有就说没有反应。",
+      "secondary": "说「没有反应」或「他醒了」",
+      "tap": {
+        "text": "没听清。他没有反应的话，点屏幕上那个按钮。",
+        "button": "mark_unresponsive",
+        "label": "无反应"
+      }
+    },
+    "S3_CHECK_BREATHING": {
+      "ask": "他有没有正常呼吸？有就说有呼吸，没有就说没有呼吸。",
+      "secondary": "说「有呼吸」或「没有呼吸」",
+      "tap": {
+        "text": "没听清。如果他没有正常呼吸，就点屏幕上那个按钮。",
+        "button": "mark_no_normal_breathing",
+        "label": "无正常呼吸"
+      }
+    },
+    "S5_CALL_EMERGENCY": {
+      "ask": "120 打了吗？打了就说打了。",
+      "secondary": "说「打了」",
+      "tap": {
+        "text": "没听清。已经打了 120 的话，点屏幕上那个按钮。",
+        "button": "mark_emergency_called",
+        "label": "已呼叫 120"
+      }
+    },
+    "S6_CPR_READY": {
+      "ask": "可以开始按压了吗？可以就说开始。",
+      "secondary": "说「开始」",
+      "tap": {
+        "text": "没听清。开始按压了就点屏幕上那个按钮。",
+        "button": "mark_cpr_ready",
+        "label": "开始按压"
+      }
+    },
+    "S7_CPR_LOOP": {
+      "ask": "没听清，你继续按。要问什么就说下一步。",
+      "secondary": "说「下一步」",
+      "min_interval_ms": 12000
+    },
+    "S8_ASSISTANCE": {
+      "ask": "没听清。AED 到了就说 AED 来了，没到就继续按。",
+      "secondary": "说「AED 来了」",
+      "min_interval_ms": 12000
+    },
+    "MONITOR_RESPONSE": {
+      "ask": "他现在有反应吗？有就说他有反应。",
+      "secondary": "说「他有反应」或「又没反应了」"
+    },
+    "MONITOR_BREATHING": {
+      "ask": "他现在还有呼吸吗？有就说他在呼吸。",
+      "secondary": "说「他在呼吸」或「又不喘了」"
+    }
+  }
+}

@@ -308,12 +308,27 @@ export class CprMetricsTracker {
     this.baseline = this.baseline === null ? y : this.baseline + o.baselineAlpha * (y - this.baseline);
     const dev = y - this.baseline;
     const sign = dev >= 0 ? 1 : -1;
-    // 一次向上过零（谷→升）记为一次按压周期。
+
+    // 先维护运动窗口，使下面的振幅门控能看到当前帧。运动窗口的振幅同时用于
+    // 按压周期门控与中断判定，必须在两处读取前完成更新。
+    this.motionWindow.push({ t, y });
+    const motionMinT = t - o.interruptionWindowMs;
+    while (this.motionWindow.length && this.motionWindow[0].t < motionMinT) {
+      this.motionWindow.shift();
+    }
+
+    // 一次向上过零（谷→升）记为一次按压周期——但仅当近期手腕振幅超过
+    // motionAmplitude 时才算。慢速 EMA 会滞后于信号，亚阈值抖动（如相机噪声）
+    // 反复穿越基线，若不加门控会被误记为按压；并且这里刷新 lastMotionAt 会
+    // 绕过下方的 motionAmplitude 门控，使中断检测永远无法触发。门控未通过的
+    // 过零不记周期、也不刷新 lastMotionAt，让中断检测看到运动已停止。
     if (this.lastDevSign === -1 && sign === 1) {
-      this.cycleTimestamps.push(t);
-      this.totalCompressions += 1;
-      this.started = true;
-      this.lastMotionAt = t;
+      if (amplitude(this.motionWindow) >= o.motionAmplitude) {
+        this.cycleTimestamps.push(t);
+        this.totalCompressions += 1;
+        this.started = true;
+        this.lastMotionAt = t;
+      }
     }
     this.lastDevSign = sign;
 
@@ -322,11 +337,8 @@ export class CprMetricsTracker {
       this.cycleTimestamps.shift();
     }
 
-    this.motionWindow.push({ t, y });
-    const motionMinT = t - o.interruptionWindowMs;
-    while (this.motionWindow.length && this.motionWindow[0].t < motionMinT) {
-      this.motionWindow.shift();
-    }
+    // 即便没有过零（缓慢或浅幅按压可能始终不穿越基线），只要振幅足够也视为
+    // 正在按压，避免把吃力的施救者误判为停止。
     if (this.lastMotionAt === null || amplitude(this.motionWindow) >= o.motionAmplitude) {
       this.lastMotionAt = t;
     }

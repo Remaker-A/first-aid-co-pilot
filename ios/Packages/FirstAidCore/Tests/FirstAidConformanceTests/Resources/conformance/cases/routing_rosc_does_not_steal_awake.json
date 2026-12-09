@@ -1,0 +1,53 @@
+{
+  "case_id": "routing_rosc_does_not_steal_awake",
+  "description": "Rule ordering: 醒了 is a substring of 醒过来了 but patient_responsive owns it.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "patient_responsive",
+          "intent_raw": "patient_responsive",
+          "rule_index": 3,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "patient_responsive",
+      "intent_raw": "patient_responsive",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "patient_responsive",
+      "intent_raw": "patient_responsive",
+      "needs_clarification": false,
+      "slots": {
+        "responsive": {
+          "confidence": 0.9,
+          "value": true
+        }
+      },
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "他醒了"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "rosc",
+    "rule_order"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

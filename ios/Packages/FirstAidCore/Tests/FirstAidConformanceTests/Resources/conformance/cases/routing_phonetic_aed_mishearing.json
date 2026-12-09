@@ -1,0 +1,45 @@
+{
+  "case_id": "routing_phonetic_aed_mishearing",
+  "description": "The documented SenseVoice mishearing 除颤仪 -> 出差移: rescued as aed_available.",
+  "expected": {
+    "classify": {
+      "candidates": [],
+      "intent_normalized": null,
+      "intent_raw": null,
+      "score": 0
+    },
+    "is_response_check_question": false,
+    "phonetic": {
+      "intent_normalized": "aed_available",
+      "intent_raw": "aed_available",
+      "keyword_cost": 0.1,
+      "score": 0.9
+    },
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "intent_normalized": "aed_available",
+      "intent_raw": "aed_available",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "phonetic_fuzzy"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "出差移来了怎么办"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "phonetic"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

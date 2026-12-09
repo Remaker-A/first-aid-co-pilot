@@ -1,0 +1,99 @@
+{
+  "action": {
+    "action_id": "act_fixture_unknown_intent_fallback",
+    "haptic": {
+      "enabled": false
+    },
+    "intent": "diagnose_and_promise_cure",
+    "log_event": {
+      "detail": "android_adapter_should_show_safe_ui_fallback",
+      "intent": "diagnose_and_promise_cure",
+      "log_event_id": "log_fixture_unknown_intent_fallback",
+      "metadata": {
+        "expected_outcome": "ui_fallback",
+        "fixture": true
+      },
+      "reason_codes": [
+        "fixture_unknown_intent"
+      ],
+      "schema_version": "log_event.v0.1",
+      "session_id": "sess_android_fixture",
+      "source": "gemma_agent",
+      "stage": "S7_CPR_LOOP",
+      "timestamp": "2026-06-03T20:31:15+08:00",
+      "type": "unknown_intent_fixture"
+    },
+    "min_interval_ms": 0,
+    "priority": "normal",
+    "reason_codes": [
+      "fixture_unknown_intent"
+    ],
+    "schema_version": "guidance_action.v0.1",
+    "session_id": "sess_android_fixture",
+    "source": "gemma_agent",
+    "stage": "S7_CPR_LOOP",
+    "throttle_key": "unknown_intent",
+    "timestamp": "2026-06-03T20:31:15+08:00",
+    "tool_actions": [],
+    "ttl_ms": 5000,
+    "tts": {
+      "interrupt_policy": "queue",
+      "speed": "normal",
+      "text": "",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "",
+      "primary_button": null,
+      "quality_score": null,
+      "secondary_text": "",
+      "status_tags": []
+    },
+    "visual_overlay": null
+  },
+  "case_id": "dispatch_08_unknown_intent_fallback",
+  "description": "Dispatch fixture 08_unknown_intent_fallback.json: covers unknown_intent, safe_ui_fallback.",
+  "expected": {
+    "channels": [
+      "ui"
+    ],
+    "deliveries": [
+      {
+        "channel": "ui",
+        "payload": {
+          "banner": "info",
+          "fallback": true,
+          "fallback_reason": "no_channel_delivered",
+          "main_text": "请继续按当前提示操作",
+          "primary_button": null,
+          "quality_score": null,
+          "secondary_text": "保持冷静，跟随上一条指令，我会尽快给出下一步。",
+          "status_tags": [],
+          "visual_overlay": null
+        },
+        "status": "delivered"
+      }
+    ],
+    "expected_android_channels": [
+      "ui_fallback",
+      "log"
+    ],
+    "fallback": true,
+    "unknown_intent": false,
+    "warnings": []
+  },
+  "kind": "dispatch_only",
+  "schema_version": "firstaid_conformance.v1",
+  "source_fixture": "android/app/src/main/assets/fixtures/08_unknown_intent_fallback.json",
+  "tags": [
+    "dispatch",
+    "unknown_intent",
+    "safe_ui_fallback"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

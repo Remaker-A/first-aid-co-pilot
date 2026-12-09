@@ -1,0 +1,148 @@
+{
+  "action": {
+    "action_id": "act_fixture_cpr_haptic_update",
+    "haptic": {
+      "bpm": 110,
+      "enabled": true,
+      "pattern": "metronome"
+    },
+    "intent": "continue_cpr_loop",
+    "log_event": {
+      "detail": "compression_rate_low",
+      "intent": "continue_cpr_loop",
+      "log_event_id": "log_fixture_cpr_haptic_update",
+      "metadata": {
+        "fixture": true
+      },
+      "reason_codes": [
+        "compression_rate_low"
+      ],
+      "schema_version": "log_event.v0.1",
+      "session_id": "sess_android_fixture",
+      "source": "rule_feedback",
+      "stage": "S7_CPR_LOOP",
+      "timestamp": "2026-06-03T20:30:15+08:00",
+      "type": "cpr_feedback"
+    },
+    "min_interval_ms": 3000,
+    "priority": "high",
+    "reason_codes": [
+      "compression_rate_low"
+    ],
+    "schema_version": "guidance_action.v0.1",
+    "session_id": "sess_android_fixture",
+    "source": "rule_feedback",
+    "stage": "S7_CPR_LOOP",
+    "throttle_key": "cpr.rate_feedback",
+    "timestamp": "2026-06-03T20:30:15+08:00",
+    "tool_actions": [
+      {
+        "bpm": 110,
+        "requires_user_confirmation": false,
+        "type": "update_haptic_metronome"
+      }
+    ],
+    "ttl_ms": 5000,
+    "tts": {
+      "interrupt_policy": "do_not_interrupt_critical",
+      "speed": "normal",
+      "text": "跟着节拍按，稍微加快一点。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "稍微加快",
+      "primary_button": null,
+      "quality_score": 68,
+      "secondary_text": "跟着节拍按压",
+      "status_tags": [
+        "CPR进行中",
+        "频率偏慢"
+      ]
+    },
+    "visual_overlay": {
+      "highlight_target": "chest_center",
+      "mode": "cpr_quality_feedback"
+    }
+  },
+  "case_id": "dispatch_03_cpr_haptic_update",
+  "description": "Dispatch fixture 03_cpr_haptic_update.json: covers ui, tts, haptic_update, visual_overlay.",
+  "expected": {
+    "channels": [
+      "ui",
+      "tts",
+      "haptic"
+    ],
+    "deliveries": [
+      {
+        "channel": "ui",
+        "payload": {
+          "banner": "warning",
+          "fallback": false,
+          "fallback_reason": null,
+          "main_text": "稍微加快",
+          "primary_button": null,
+          "quality_score": 68,
+          "secondary_text": "跟着节拍按压",
+          "status_tags": [
+            "CPR进行中",
+            "频率偏慢"
+          ],
+          "visual_overlay": {
+            "highlight_target": "chest_center",
+            "mode": "cpr_quality_feedback"
+          }
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tts",
+        "payload": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "mode": "queue_behind_critical",
+          "priority": "high",
+          "speed": "normal",
+          "text": "跟着节拍按，稍微加快一点。",
+          "tone": "calm_firm"
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "haptic",
+        "command": "start",
+        "payload": {
+          "bpm": 110,
+          "changed": true,
+          "command": "start",
+          "pattern": "metronome",
+          "running": true
+        },
+        "status": "delivered"
+      }
+    ],
+    "expected_android_channels": [
+      "ui",
+      "tts",
+      "haptic",
+      "log"
+    ],
+    "fallback": false,
+    "unknown_intent": false,
+    "warnings": []
+  },
+  "kind": "dispatch_only",
+  "schema_version": "firstaid_conformance.v1",
+  "source_fixture": "android/app/src/main/assets/fixtures/03_cpr_haptic_update.json",
+  "tags": [
+    "dispatch",
+    "ui",
+    "tts",
+    "haptic_update",
+    "visual_overlay"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

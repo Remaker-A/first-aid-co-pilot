@@ -1,0 +1,10 @@
+.build/
+.derived-data/
+GemmaRunner.xcodeproj/project.xcworkspace/xcuserdata/
+GemmaRunner.xcodeproj/xcuserdata/
+
+# The relocated LiteRT-LM binary (82MB) and the 2.4GB model are intentionally
+# NOT committed — they are large binaries reproduced from /private/tmp on setup.
+# See ios/GemmaRunner/Vendor/README.md for how to repopulate them.
+Vendor/LiteRT-LM/CLiteRTLM.xcframework
+GemmaRunner/gemma-4-E2B-it.litertlm

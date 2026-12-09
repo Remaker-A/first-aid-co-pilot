@@ -417,6 +417,15 @@ function buildStateAction(state, currentStage, nextStage, decision, event) {
         });
       }
 
+      // S9 is terminal and its entry action is one-shot. Once already in S9,
+      // camera/device/speech events may still arrive while the host shuts those
+      // inputs down; they must not recreate the critical arrival announcement or
+      // run the report tool again. The dedicated report-ready event above is the
+      // sole post-entry action.
+      if (currentStage === AgentStage.S9_HANDOVER) {
+        return null;
+      }
+
       return action(state, {
         stage: nextStage,
         intent: "generate_handover_report",

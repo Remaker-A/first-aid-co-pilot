@@ -1,0 +1,130 @@
+{
+  "candidate": {
+    "intent": "share_recorded_video",
+    "priority": "normal",
+    "source": "state_machine",
+    "stage": "S9_HANDOVER",
+    "tool_actions": [
+      {
+        "requires_user_confirmation": true,
+        "type": "share_video"
+      }
+    ],
+    "tts": {
+      "text": "是否分享视频？",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "分享视频？",
+      "secondary_text": ""
+    }
+  },
+  "case_id": "tool_share_video_unconfirmed_requires_confirmation",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "share_video without user confirmation: blocked and rewritten to request_share_confirmation.",
+  "expected": {
+    "action": {
+      "haptic": null,
+      "intent": "request_share_confirmation",
+      "log_event": {
+        "detail": "tool_requires_user_confirmation:share_video",
+        "type": "action_blocked"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [
+        "validator_blocked",
+        "tool_requires_user_confirmation:share_video"
+      ],
+      "session_id": "sess_unknown",
+      "source": "action_validator",
+      "stage": "S9_HANDOVER",
+      "throttle_key": "validator.blocked",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": null,
+      "tool_actions": [],
+      "ttl_ms": 3000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "请先确认是否分享报告或视频。",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "需要你确认",
+        "secondary_text": "确认后才能分享报告或视频",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "ok": false,
+    "rejected_action": {
+      "haptic": null,
+      "intent": "share_recorded_video",
+      "log_event": {
+        "detail": "share_recorded_video",
+        "type": "share_recorded_video"
+      },
+      "min_interval_ms": 0,
+      "priority": "normal",
+      "reason_codes": [],
+      "session_id": "sess_unknown",
+      "source": "state_machine",
+      "stage": "S9_HANDOVER",
+      "throttle_key": "share_recorded_video",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "tool_action": [
+        {
+          "requires_user_confirmation": true,
+          "type": "share_video"
+        }
+      ],
+      "tool_actions": [
+        {
+          "requires_user_confirmation": true,
+          "type": "share_video"
+        }
+      ],
+      "ttl_ms": 5000,
+      "tts": {
+        "interrupt_policy": "queue",
+        "speed": "normal",
+        "text": "是否分享视频？",
+        "tone": "calm_firm"
+      },
+      "ui": {
+        "main_text": "分享视频？",
+        "primary_action": null,
+        "quality_score": null,
+        "secondary_text": "",
+        "status_tags": []
+      },
+      "visual_overlay": null
+    },
+    "violations": [
+      "tool_requires_user_confirmation:share_video"
+    ]
+  },
+  "kind": "validate_action",
+  "schema_version": "firstaid_conformance.v1",
+  "state": {
+    "current_stage": "S9_HANDOVER"
+  },
+  "tags": [
+    "action_validator",
+    "tool_allowlist",
+    "share_guard"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

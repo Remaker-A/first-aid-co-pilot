@@ -1,0 +1,40 @@
+{
+  "case_id": "routing_phonetic_not_before_cpr_live",
+  "description": "The same utterance outside the CPR-live stages must NOT be rescued.",
+  "expected": {
+    "classify": {
+      "candidates": [],
+      "intent_normalized": null,
+      "intent_raw": null,
+      "score": 0
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": null,
+      "intent_raw": null,
+      "needs_clarification": true,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S1_SCENE_SAFE",
+    "transcript": "出差移来了怎么办"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "phonetic"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

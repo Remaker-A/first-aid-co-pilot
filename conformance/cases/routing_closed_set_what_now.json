@@ -1,0 +1,47 @@
+{
+  "case_id": "routing_closed_set_what_now",
+  "description": "Closed-set CPR-live question: \"现在怎么办\" -> ask_next_step.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "ask_next_step",
+          "intent_raw": "ask_next_step",
+          "rule_index": 14,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "ask_next_step",
+      "intent_raw": "ask_next_step",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "ask_next_step",
+      "intent_raw": "ask_next_step",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "现在怎么办"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "closed_set"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

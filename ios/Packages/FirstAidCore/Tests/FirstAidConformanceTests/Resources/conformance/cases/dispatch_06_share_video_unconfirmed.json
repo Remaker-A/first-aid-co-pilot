@@ -1,0 +1,151 @@
+{
+  "action": {
+    "action_id": "act_fixture_share_video_unconfirmed",
+    "haptic": {
+      "enabled": false
+    },
+    "intent": "share_recorded_video",
+    "log_event": {
+      "detail": "blocked_until_user_confirmation",
+      "intent": "share_recorded_video",
+      "log_event_id": "log_fixture_share_video_unconfirmed",
+      "metadata": {
+        "expected_outcome": "blocked_requires_confirmation",
+        "fixture": true
+      },
+      "reason_codes": [
+        "handover_report_ready"
+      ],
+      "schema_version": "log_event.v0.1",
+      "session_id": "sess_android_fixture",
+      "source": "state_machine",
+      "stage": "S9_HANDOVER",
+      "timestamp": "2026-06-03T20:31:05+08:00",
+      "type": "share_video_requested"
+    },
+    "min_interval_ms": 0,
+    "priority": "normal",
+    "reason_codes": [
+      "handover_report_ready"
+    ],
+    "schema_version": "guidance_action.v0.1",
+    "session_id": "sess_android_fixture",
+    "source": "state_machine",
+    "stage": "S9_HANDOVER",
+    "throttle_key": "handover.share_video",
+    "timestamp": "2026-06-03T20:31:05+08:00",
+    "tool_actions": [
+      {
+        "requires_user_confirmation": true,
+        "type": "share_video"
+      }
+    ],
+    "ttl_ms": 5000,
+    "tts": {
+      "interrupt_policy": "queue",
+      "speed": "normal",
+      "text": "是否把现场视频分享给急救团队？",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "分享视频？",
+      "primary_button": {
+        "action": "confirm_share_video",
+        "label": "确认分享"
+      },
+      "quality_score": null,
+      "secondary_text": "需要你确认后才会分享",
+      "status_tags": [
+        "分享",
+        "待确认"
+      ]
+    },
+    "visual_overlay": null
+  },
+  "case_id": "dispatch_06_share_video_unconfirmed",
+  "description": "Dispatch fixture 06_share_video_unconfirmed.json: covers share_video, requires_confirmation, blocked.",
+  "expected": {
+    "channels": [
+      "ui",
+      "tts"
+    ],
+    "deliveries": [
+      {
+        "channel": "ui",
+        "payload": {
+          "banner": "info",
+          "fallback": false,
+          "fallback_reason": null,
+          "main_text": "分享视频？",
+          "primary_button": {
+            "action": "confirm_share_video",
+            "label": "确认分享"
+          },
+          "quality_score": null,
+          "secondary_text": "需要你确认后才会分享",
+          "status_tags": [
+            "分享",
+            "待确认"
+          ],
+          "visual_overlay": null
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tts",
+        "payload": {
+          "interrupt_policy": "queue",
+          "mode": "queue",
+          "priority": "normal",
+          "speed": "normal",
+          "text": "是否把现场视频分享给急救团队？",
+          "tone": "calm_firm"
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tool",
+        "payload": {
+          "tools": [
+            {
+              "confirmed": false,
+              "outcome": "blocked_requires_confirmation",
+              "reason": "需要用户确认后才能分享 / 外发",
+              "type": "share_video",
+              "warnings": [
+                "tool_blocked_requires_confirmation:share_video"
+              ]
+            }
+          ]
+        },
+        "status": "blocked"
+      }
+    ],
+    "expected_android_channels": [
+      "ui",
+      "tts",
+      "tool_blocked",
+      "log"
+    ],
+    "fallback": false,
+    "unknown_intent": false,
+    "warnings": [
+      "tool_blocked_requires_confirmation:share_video"
+    ]
+  },
+  "kind": "dispatch_only",
+  "schema_version": "firstaid_conformance.v1",
+  "source_fixture": "android/app/src/main/assets/fixtures/06_share_video_unconfirmed.json",
+  "tags": [
+    "dispatch",
+    "share_video",
+    "requires_confirmation",
+    "blocked"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

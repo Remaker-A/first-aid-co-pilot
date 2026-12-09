@@ -1,0 +1,47 @@
+{
+  "case_id": "routing_closed_set_how_to_use_aed",
+  "description": "Closed-set CPR-live question: \"AED 怎么用\" -> ask_aed_help.",
+  "expected": {
+    "classify": {
+      "candidates": [
+        {
+          "intent_normalized": "ask_aed_help",
+          "intent_raw": "ask_aed_help",
+          "rule_index": 13,
+          "score": 0.9
+        }
+      ],
+      "intent_normalized": "ask_aed_help",
+      "intent_raw": "ask_aed_help",
+      "score": 0.9
+    },
+    "is_response_check_question": false,
+    "phonetic": null,
+    "resolved": {
+      "confidence": 0.9,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "intent_normalized": "ask_aed_help",
+      "intent_raw": "ask_aed_help",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "regex"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "AED 怎么用"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "closed_set"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

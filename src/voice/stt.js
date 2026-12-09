@@ -50,7 +50,12 @@ const INTENT_RULES = [
   },
   {
     intent: "no_normal_breathing",
-    pattern: /(not breathing|no breathing|abnormal breathing|没有正常呼吸|没有呼吸|没呼吸|无呼吸|没气|没有气|没喘气|胸口(?:没|没有|不)(?:动|起伏)|看不到(?:胸口)?起伏|呼吸不正常|不正常呼吸)/i,
+    // 「无正常呼吸」/「没 有 正常呼吸」必须列举：本规则先于 normal_breathing 匹配，
+    // 但 normal_breathing 裸匹配子串「正常呼吸」且不做否定检查，任何未被这里捕获的
+    // 否定说法都会 fall-through 抢给 normal_breathing —— 即阻止 CPR 启动的反转。
+    // 「无正常呼吸」还是 S3 界面主按钮的字面文案（stateMachine.js primaryButton）。
+    // 与 Kotlin LiveFastIntentRouter 的同名规则逐字对齐，勿单侧修改。
+    pattern: /(not breathing|no breathing|abnormal breathing|没有正常呼吸|没\s*有\s*正常呼吸|无\s*正常呼吸|没有呼吸|没呼吸|无呼吸|没气|没有气|没喘气|胸口(?:没|没有|不)(?:动|起伏)|看不到(?:胸口)?起伏|呼吸不正常|不正常呼吸)/i,
   },
   {
     intent: "normal_breathing",

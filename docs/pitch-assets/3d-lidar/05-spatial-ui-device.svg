@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" fill="none">
+  <defs>
+    <linearGradient id="screen" x1="390" y1="120" x2="810" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35413F"/>
+      <stop offset="0.48" stop-color="#172125"/>
+      <stop offset="1" stop-color="#080B10"/>
+    </linearGradient>
+    <linearGradient id="depth" x1="472" y1="300" x2="746" y2="665" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64D2FF"/>
+      <stop offset="0.55" stop-color="#F5F5F7"/>
+      <stop offset="1" stop-color="#FFD60A"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="444" y1="0" x2="758" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A84FF"/>
+      <stop offset="0.52" stop-color="#64D2FF"/>
+      <stop offset="1" stop-color="#FFD60A"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="600" y1="66" x2="600" y2="1134" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#000" stop-opacity="0.42"/>
+      <stop offset="0.20" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.60" stop-color="#000" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.58"/>
+    </linearGradient>
+    <filter id="phoneShadow" x="250" y="10" width="700" height="1190" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="28" stdDeviation="38" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+    <filter id="glass" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="screenClip"><rect x="368" y="66" width="464" height="1068" rx="66"/></clipPath>
+  </defs>
+
+  <g filter="url(#phoneShadow)">
+    <rect x="342" y="40" width="516" height="1120" rx="88" fill="#020204"/>
+    <rect x="350" y="48" width="500" height="1104" rx="80" stroke="#3B3B40" stroke-width="3"/>
+    <g clip-path="url(#screenClip)">
+      <rect x="368" y="66" width="464" height="1068" fill="url(#screen)"/>
+      <ellipse cx="606" cy="490" rx="210" ry="270" fill="#65716E" opacity="0.23"/>
+      <path d="M368 200C480 145 721 156 832 248V730C720 650 497 667 368 751V200Z" fill="#1A2327" opacity="0.62"/>
+      <rect x="368" y="66" width="464" height="1068" fill="url(#vignette)"/>
+
+      <!-- sparse depth evidence -->
+      <g fill="#64D2FF" opacity="0.42">
+        <circle cx="480" cy="295" r="2"/><circle cx="493" cy="318" r="1.5"/><circle cx="512" cy="348" r="2"/>
+        <circle cx="455" cy="374" r="1.6"/><circle cx="476" cy="402" r="1.8"/><circle cx="526" cy="420" r="1.5"/>
+        <circle cx="681" cy="307" r="1.7"/><circle cx="708" cy="335" r="2"/><circle cx="730" cy="372" r="1.5"/>
+        <circle cx="690" cy="405" r="1.8"/><circle cx="743" cy="430" r="1.4"/><circle cx="653" cy="446" r="1.6"/>
+        <circle cx="536" cy="512" r="1.6"/><circle cx="565" cy="548" r="1.8"/><circle cx="641" cy="525" r="1.6"/>
+        <circle cx="672" cy="566" r="2"/><circle cx="515" cy="596" r="1.4"/><circle cx="700" cy="610" r="1.7"/>
+      </g>
+      <g stroke="#64D2FF" opacity="0.13" stroke-width="2">
+        <path d="M438 356C492 330 540 350 599 380C661 412 714 401 776 369"/>
+        <path d="M422 404C485 379 536 402 594 432C656 464 724 452 790 416"/>
+        <path d="M410 454C474 431 530 455 591 485C658 517 731 505 804 466"/>
+        <path d="M402 508C472 489 532 511 594 541C661 573 739 560 812 520"/>
+      </g>
+
+      <!-- navigation -->
+      <text x="400" y="126" fill="white" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="23" font-weight="650">开始按压</text>
+      <text x="400" y="148" fill="white" fill-opacity="0.55" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12">支架固定</text>
+      <rect x="676" y="104" width="126" height="38" rx="12" fill="#000" fill-opacity="0.30" stroke="white" stroke-opacity="0.12"/>
+      <text x="695" y="128" fill="white" fill-opacity="0.48" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">指导</text>
+      <rect x="738" y="108" width="60" height="30" rx="9" fill="white" fill-opacity="0.18"/>
+      <text x="754" y="128" fill="white" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="600">空间</text>
+
+      <rect x="482" y="174" width="236" height="40" rx="20" fill="#0D0F12" fill-opacity="0.58" stroke="white" stroke-opacity="0.10"/>
+      <circle cx="505" cy="194" r="5" fill="#30D158"/>
+      <text x="520" y="199" fill="white" fill-opacity="0.92" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="650">3D 姿态与深度已融合</text>
+
+      <!-- aligned 3D pose -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="white" stroke-opacity="0.16" stroke-width="4" transform="translate(0 -15)">
+          <path d="M487 296L707 310M487 296L455 412L567 543M707 310L747 420L628 543M487 296L520 632M707 310L683 632M520 632L683 632"/>
+        </g>
+        <path d="M487 296L707 310M487 296L520 632M707 310L683 632M520 632L683 632" stroke="white" stroke-opacity="0.88" stroke-width="6"/>
+        <path d="M487 296L455 412L567 543M707 310L747 420L628 543" stroke="url(#depth)" stroke-width="8"/>
+        <path d="M532 371L672 381" stroke="#FFD60A" stroke-opacity="0.74" stroke-width="2" stroke-dasharray="8 7"/>
+      </g>
+      <g fill="white">
+        <circle cx="487" cy="296" r="6"/><circle cx="707" cy="310" r="6"/>
+        <circle cx="455" cy="412" r="6"/><circle cx="747" cy="420" r="6"/>
+        <circle cx="567" cy="543" r="6"/><circle cx="628" cy="543" r="6"/>
+      </g>
+      <ellipse cx="598" cy="543" rx="29" ry="14" stroke="#FFD60A" stroke-width="4"/>
+      <path d="M598 493V585" stroke="#30D158" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10" opacity="0.92"/>
+      <circle cx="598" cy="543" r="10" fill="#30D158" stroke="white" stroke-width="3"/>
+
+      <!-- metric material card -->
+      <rect x="388" y="728" width="424" height="370" rx="38" fill="#19191D" fill-opacity="0.82" stroke="white" stroke-opacity="0.13"/>
+      <text x="420" y="783" fill="white" fill-opacity="0.56" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16" font-weight="650">实验性按压位移</text>
+      <text x="420" y="850" fill="white" font-family="-apple-system, 'SF Pro Rounded', 'PingFang SC', sans-serif" font-size="58" font-weight="650" letter-spacing="-2">4.8</text>
+      <text x="522" y="850" fill="white" fill-opacity="0.56" font-family="-apple-system, sans-serif" font-size="21" font-weight="600">cm</text>
+      <rect x="689" y="758" width="91" height="30" rx="15" fill="#FF9F0A" fill-opacity="0.15"/>
+      <text x="704" y="778" fill="#FFB340" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="11" font-weight="750">DEMO 估算</text>
+      <path d="M420 910C438 910 438 873 456 873C474 873 474 912 492 912C510 912 510 872 528 872C546 872 546 910 564 910C582 910 582 874 600 874C618 874 618 911 636 911C654 911 654 872 672 872C690 872 690 911 708 911C726 911 726 875 744 875C758 875 765 900 780 907" stroke="url(#wave)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M420 942H780" stroke="white" stroke-opacity="0.10"/>
+      <line x1="600" y1="973" x2="600" y2="1058" stroke="white" stroke-opacity="0.09"/>
+      <circle cx="444" cy="1005" r="22" fill="#0A84FF" fill-opacity="0.15"/>
+      <path d="M436 1007L443 993L451 1007" stroke="#64D2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="478" y="994" fill="white" fill-opacity="0.48" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">3D 肘部角度</text>
+      <text x="478" y="1025" fill="white" font-family="-apple-system, sans-serif" font-size="23" font-weight="650">168°</text>
+      <circle cx="636" cy="1005" r="22" fill="#0A84FF" fill-opacity="0.15"/>
+      <circle cx="636" cy="1005" r="8" stroke="#64D2FF" stroke-width="3"/>
+      <circle cx="636" cy="1005" r="2" fill="#64D2FF"/>
+      <text x="670" y="994" fill="white" fill-opacity="0.48" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">相机距离</text>
+      <text x="670" y="1025" fill="white" font-family="-apple-system, sans-serif" font-size="23" font-weight="650">1.4 m</text>
+    </g>
+    <rect x="510" y="76" width="180" height="42" rx="22" fill="#000"/>
+    <circle cx="666" cy="97" r="5" fill="#17171A"/>
+    <rect x="548" y="1123" width="104" height="5" rx="2.5" fill="white" fill-opacity="0.92"/>
+  </g>
+</svg>

@@ -11,6 +11,8 @@ import {
   runDemoPipeline,
   validateAction
 } from "../src/index.js";
+import { createInitialSessionState } from "../src/engine/sessionReducer.js";
+import { stepAgentTurn } from "../src/agent/runPipeline.js";
 
 const ALL_STAGES = [
   "S0_INIT",
@@ -111,6 +113,58 @@ test("demo replay reaches handover and generates a report", async () => {
   );
   assert.equal(result.actions.at(-1).intent, "explain_handover");
   assert.match(result.report.text, /交接报告/);
+});
+
+test("handover stays silent after the report-ready confirmation", () => {
+  const sessionId = "sess_terminal_handover";
+  let state = createInitialSessionState({
+    session_id: sessionId,
+    current_stage: AgentStage.S7_CPR_LOOP,
+    scope: { adult_likely: true },
+    confirmed_facts: { responsive: false, normal_breathing: false },
+  });
+
+  const arrival = stepAgentTurn(state, {
+    event_id: "evt_arrival",
+    session_id: sessionId,
+    timestamp: "2026-08-12T10:00:00.000Z",
+    source: "stt",
+    event_type: "handover_requested",
+    metadata: { ems_arrived: true },
+  });
+  assert.equal(arrival.action?.intent, "generate_handover_report");
+
+  const duplicateArrival = stepAgentTurn(arrival.state, {
+    event_id: "evt_duplicate_arrival",
+    session_id: sessionId,
+    timestamp: "2026-08-12T10:00:00.500Z",
+    source: "stt",
+    event_type: "handover_requested",
+    metadata: { ems_arrived: true },
+  });
+  assert.equal(duplicateArrival.action, null);
+
+  const reportReady = stepAgentTurn(duplicateArrival.state, {
+    event_id: "evt_report_ready",
+    session_id: sessionId,
+    timestamp: "2026-08-12T10:00:01.000Z",
+    source: "device",
+    event_type: "tool_result",
+    metadata: { handover_report_generated: true },
+  });
+  assert.equal(reportReady.action?.intent, "explain_handover");
+
+  const lateDeviceEvent = stepAgentTurn(reportReady.state, {
+    event_id: "evt_late_device",
+    session_id: sessionId,
+    timestamp: "2026-08-12T10:00:02.000Z",
+    source: "device",
+    event_type: "device_state_update",
+    device_state: { network: "online" },
+  });
+
+  assert.equal(lateDeviceEvent.state.current_stage, AgentStage.S9_HANDOVER);
+  assert.equal(lateDeviceEvent.action, null);
 });
 
 test("monitor branches can call emergency services without CPR diagnosis", () => {

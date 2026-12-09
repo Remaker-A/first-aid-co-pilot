@@ -1,0 +1,5870 @@
+{
+  "case_id": "replay_scenario_collapse_vision_v1",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z",
+      "2026-01-01T00:00:04.000Z",
+      "2026-01-01T00:00:09.000Z",
+      "2026-01-01T00:00:18.000Z",
+      "2026-01-01T00:00:24.000Z",
+      "2026-01-01T00:00:30.000Z",
+      "2026-01-01T00:00:36.000Z",
+      "2026-01-01T00:00:45.000Z",
+      "2026-01-01T00:00:55.000Z",
+      "2026-01-01T00:01:05.000Z",
+      "2026-01-01T00:01:15.000Z",
+      "2026-01-01T00:01:25.000Z",
+      "2026-01-01T00:01:40.000Z",
+      "2026-01-01T00:01:55.000Z",
+      "2026-01-01T00:02:15.000Z",
+      "2026-01-01T00:02:40.000Z",
+      "2026-01-01T00:02:55.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "STT-free vision-only S0->S9 replay of knowledge/scenario_collapse_vision_v1.json (17 steps, 175s).",
+  "events": [
+    {
+      "device_state": {
+        "camera_available": true,
+        "emergency_call_started": false,
+        "gps_available": true,
+        "mic_available": true,
+        "network": "offline",
+        "recording": true
+      },
+      "event_id": "evt_demo_0001",
+      "event_type": "session_started",
+      "mode": "demo_replay",
+      "patient_state": {
+        "adult_likely": true,
+        "agonal_breathing": null,
+        "chest_movement": "unknown",
+        "confidence": 0.82,
+        "lying_down": true,
+        "normal_breathing": null,
+        "observed_duration_ms": 0,
+        "responsive": null
+      },
+      "sequence_id": 1,
+      "session_id": "sess_conformance",
+      "source": "demo_script",
+      "stage_hint": "S0_INIT",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "event_id": "evt_demo_0002",
+      "event_type": "patient_state_update",
+      "metadata": {
+        "scene_safe": true
+      },
+      "mode": "demo_replay",
+      "patient_state": {
+        "adult_likely": true,
+        "agonal_breathing": null,
+        "chest_movement": "unknown",
+        "confidence": 0.86,
+        "lying_down": true,
+        "normal_breathing": null,
+        "observed_duration_ms": 1500,
+        "responsive": null
+      },
+      "sequence_id": 2,
+      "session_id": "sess_conformance",
+      "source": "vision_patient",
+      "stage_hint": "S1_SCENE_SAFE",
+      "timestamp": "2026-01-01T00:00:04.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "event_id": "evt_demo_0003",
+      "event_type": "patient_state_update",
+      "mode": "demo_replay",
+      "patient_state": {
+        "adult_likely": true,
+        "agonal_breathing": null,
+        "chest_movement": "unknown",
+        "confidence": 0.91,
+        "lying_down": true,
+        "normal_breathing": null,
+        "observed_duration_ms": 3000,
+        "responsive": false
+      },
+      "sequence_id": 3,
+      "session_id": "sess_conformance",
+      "source": "vision_patient",
+      "stage_hint": "S2_CHECK_RESPONSE",
+      "timestamp": "2026-01-01T00:00:09.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "event_id": "evt_demo_0004",
+      "event_type": "breathing_update",
+      "mode": "demo_replay",
+      "patient_state": {
+        "adult_likely": true,
+        "agonal_breathing": true,
+        "chest_movement": "irregular",
+        "confidence": 0.9,
+        "lying_down": true,
+        "normal_breathing": false,
+        "observed_duration_ms": 9000,
+        "responsive": false
+      },
+      "sequence_id": 4,
+      "session_id": "sess_conformance",
+      "source": "vision_patient",
+      "stage_hint": "S3_CHECK_BREATHING",
+      "timestamp": "2026-01-01T00:00:18.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "device_state": {
+        "camera_available": true,
+        "emergency_call_started": true,
+        "gps_available": true,
+        "mic_available": true,
+        "network": "offline",
+        "recording": true
+      },
+      "event_id": "evt_demo_0005",
+      "event_type": "device_state_update",
+      "mode": "demo_replay",
+      "sequence_id": 5,
+      "session_id": "sess_conformance",
+      "source": "device",
+      "stage_hint": "S5_CALL_EMERGENCY",
+      "timestamp": "2026-01-01T00:00:24.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "event_id": "evt_demo_0006",
+      "event_type": "patient_state_update",
+      "mode": "demo_replay",
+      "patient_state": {
+        "adult_likely": true,
+        "agonal_breathing": true,
+        "chest_movement": "irregular",
+        "confidence": 0.89,
+        "lying_down": true,
+        "normal_breathing": false,
+        "observed_duration_ms": 4000,
+        "responsive": false
+      },
+      "sequence_id": 6,
+      "session_id": "sess_conformance",
+      "source": "vision_patient",
+      "stage_hint": "S6_CPR_READY",
+      "timestamp": "2026-01-01T00:00:30.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "cpr_quality": {
+        "arm_posture": "straight",
+        "average_rate": 100,
+        "compressions_started": true,
+        "current_rate": 100,
+        "hand_position": "center",
+        "interruption_seconds": 0,
+        "quality_score": 35,
+        "total_compressions": 10
+      },
+      "event_id": "evt_demo_0007",
+      "event_type": "cpr_quality_update",
+      "mode": "demo_replay",
+      "sequence_id": 7,
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "stage_hint": "S7_CPR_LOOP",
+      "timestamp": "2026-01-01T00:00:36.000Z",
+      "ttl_ms": 3000
+    },
+    {
+      "cpr_quality": {
+        "arm_posture": "straight",
+        "average_rate": 105,
+        "compressions_started": true,
+        "current_rate": 110,
+        "hand_position": "left",
+        "interruption_seconds": 0,
+        "quality_score": 42,
+        "total_compressions": 40
+      },
+      "event_id": "evt_demo_0008",
+      "event_type": "cpr_quality_update",
+      "mode": "demo_replay",
+      "sequence_id": 8,
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "stage_hint": "S7_CPR_LOOP",
+      "timestamp": "2026-01-01T00:00:45.000Z",
+      "ttl_ms": 3000
+    },
+    {
+      "cpr_quality": {
+        "arm_posture": "straight",
+        "average_rate": 95,
+        "compressions_started": true,
+        "current_rate": 82,
+        "hand_position": "center",
+        "interruption_seconds": 0,
+        "quality_score": 50,
+        "total_compressions": 70
+      },
+      "event_id": "evt_demo_0009",
+      "event_type": "cpr_quality_update",
+      "mode": "demo_replay",
+      "sequence_id": 9,
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "stage_hint": "S7_CPR_LOOP",
+      "timestamp": "2026-01-01T00:00:55.000Z",
+      "ttl_ms": 3000
+    },
+    {
+      "cpr_quality": {
+        "arm_posture": "bent",
+        "average_rate": 102,
+        "compressions_started": true,
+        "current_rate": 112,
+        "hand_position": "center",
+        "interruption_seconds": 0,
+        "quality_score": 58,
+        "total_compressions": 100
+      },
+      "event_id": "evt_demo_0010",
+      "event_type": "cpr_quality_update",
+      "mode": "demo_replay",
+      "sequence_id": 10,
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "stage_hint": "S7_CPR_LOOP",
+      "timestamp": "2026-01-01T00:01:05.000Z",
+      "ttl_ms": 3000
+    },
+    {
+      "cpr_quality": {
+        "arm_posture": "straight",
+        "average_rate": 100,
+        "compressions_started": false,
+        "current_rate": 0,
+        "hand_position": "center",
+        "interruption_seconds": 4,
+        "quality_score": 55,
+        "total_compressions": 120
+      },
+      "event_id": "evt_demo_0011",
+      "event_type": "cpr_quality_update",
+      "mode": "demo_replay",
+      "sequence_id": 11,
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "stage_hint": "S7_CPR_LOOP",
+      "timestamp": "2026-01-01T00:01:15.000Z",
+      "ttl_ms": 3000
+    },
+    {
+      "cpr_quality": {
+        "arm_posture": "straight",
+        "average_rate": 108,
+        "compressions_started": true,
+        "current_rate": 112,
+        "hand_position": "center",
+        "interruption_seconds": 0,
+        "quality_score": 88,
+        "total_compressions": 160
+      },
+      "event_id": "evt_demo_0012",
+      "event_type": "cpr_quality_update",
+      "mode": "demo_replay",
+      "sequence_id": 12,
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "stage_hint": "S7_CPR_LOOP",
+      "timestamp": "2026-01-01T00:01:25.000Z",
+      "ttl_ms": 3000
+    },
+    {
+      "event_id": "evt_demo_0013",
+      "event_type": "rescuer_state_update",
+      "mode": "demo_replay",
+      "rescuer_state": {
+        "confidence": 0.8,
+        "emotion": "anxious",
+        "fatigue_level": "high",
+        "hesitation_seconds": 0
+      },
+      "sequence_id": 13,
+      "session_id": "sess_conformance",
+      "source": "vision_rescuer",
+      "stage_hint": "S8_ASSISTANCE",
+      "timestamp": "2026-01-01T00:01:40.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "event_id": "evt_demo_0014",
+      "event_type": "patient_state_update",
+      "metadata": {
+        "aed_available": true,
+        "helper_arrived": true
+      },
+      "mode": "demo_replay",
+      "sequence_id": 14,
+      "session_id": "sess_conformance",
+      "source": "vision_patient",
+      "stage_hint": "S8_ASSISTANCE",
+      "timestamp": "2026-01-01T00:01:55.000Z",
+      "ttl_ms": 5000
+    },
+    {
+      "cpr_quality": {
+        "arm_posture": "straight",
+        "average_rate": 109,
+        "compressions_started": true,
+        "current_rate": 110,
+        "hand_position": "center",
+        "interruption_seconds": 0,
+        "quality_score": 90,
+        "total_compressions": 240
+      },
+      "event_id": "evt_demo_0015",
+      "event_type": "cpr_quality_update",
+      "mode": "demo_replay",
+      "sequence_id": 15,
+      "session_id": "sess_conformance",
+      "source": "vision_cpr",
+      "stage_hint": "S7_CPR_LOOP",
+      "timestamp": "2026-01-01T00:02:15.000Z",
+      "ttl_ms": 3000
+    },
+    {
+      "event_id": "evt_demo_0016",
+      "event_type": "handover_requested",
+      "metadata": {
+        "ems_arrived": true
+      },
+      "mode": "demo_replay",
+      "sequence_id": 16,
+      "session_id": "sess_conformance",
+      "source": "vision_patient",
+      "stage_hint": "S9_HANDOVER",
+      "timestamp": "2026-01-01T00:02:40.000Z",
+      "ttl_ms": 10000
+    },
+    {
+      "event_id": "evt_demo_0017",
+      "event_type": "tool_result",
+      "metadata": {
+        "handover_report_generated": true,
+        "local_video_saved": true
+      },
+      "mode": "demo_replay",
+      "sequence_id": 17,
+      "session_id": "sess_conformance",
+      "source": "device",
+      "stage_hint": "S9_HANDOVER",
+      "timestamp": "2026-01-01T00:02:55.000Z",
+      "ttl_ms": 10000
+    }
+  ],
+  "expected": [
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "ensure_scene_safe",
+        "log_event": {
+          "detail": "ask_scene_safe",
+          "type": "scene_safety_check"
+        },
+        "min_interval_ms": 0,
+        "priority": "normal",
+        "reason_codes": [
+          "session_started"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S1_SCENE_SAFE",
+        "throttle_key": "ensure_scene_safe",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "开始录制，先确认周围安全；安全后靠近患者。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "确认现场安全",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "安全后靠近患者",
+          "status_tags": [
+            "现场安全",
+            "靠近患者"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": 0.82,
+          "agonal_breathing_source": "demo_script",
+          "breathing_confidence": 0.82,
+          "breathing_source": "demo_script",
+          "chest_movement": "unknown",
+          "chest_movement_confidence": 0.82,
+          "chest_movement_source": "demo_script",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            }
+          ],
+          "normal_breathing": null,
+          "normal_breathing_confidence": 0.82,
+          "normal_breathing_source": "demo_script",
+          "responsive": null,
+          "responsive_confidence": 0.82,
+          "responsive_source": "demo_script",
+          "suspected_cardiac_arrest": false
+        },
+        "cpr_state": {
+          "average_rate": null,
+          "current_rate": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_score": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "S1_SCENE_SAFE",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0001",
+          "event_type": "session_started",
+          "sequence_id": 1,
+          "source": "demo_script",
+          "stage_hint": "S0_INIT",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S0_INIT",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.82,
+          "adult_likely_source": "demo_script",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": null
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:00.000Z"
+      },
+      "transition": {
+        "current_stage": "S0_INIT",
+        "decision": "MONITOR_AND_CALL_HELP",
+        "next_stage": "S1_SCENE_SAFE"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "ask_response_check",
+        "log_event": {
+          "detail": "ask_response_check",
+          "type": "response_check_started"
+        },
+        "min_interval_ms": 0,
+        "priority": "normal",
+        "reason_codes": [
+          "scene_safe"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S2_CHECK_RESPONSE",
+        "throttle_key": "ask_response_check",
+        "timestamp": "2026-01-01T00:00:04.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "请大声叫他，并轻拍双肩。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "检查反应",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "呼叫并轻拍双肩",
+          "status_tags": [
+            "呼叫",
+            "拍肩"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": 0.86,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.86,
+          "breathing_source": "vision_patient",
+          "chest_movement": "unknown",
+          "chest_movement_confidence": 0.86,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            }
+          ],
+          "normal_breathing": null,
+          "normal_breathing_confidence": 0.86,
+          "normal_breathing_source": "vision_patient",
+          "responsive": null,
+          "responsive_confidence": 0.86,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": false
+        },
+        "cpr_state": {
+          "average_rate": null,
+          "current_rate": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_score": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "S2_CHECK_RESPONSE",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0002",
+          "event_type": "patient_state_update",
+          "sequence_id": 2,
+          "source": "vision_patient",
+          "stage_hint": "S1_SCENE_SAFE",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:04.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S1_SCENE_SAFE",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.86,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:04.000Z"
+      },
+      "transition": {
+        "current_stage": "S1_SCENE_SAFE",
+        "decision": "MONITOR_AND_CALL_HELP",
+        "next_stage": "S2_CHECK_RESPONSE"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "ask_breathing_check",
+        "log_event": {
+          "detail": "ask_breathing_check",
+          "type": "breathing_check_started"
+        },
+        "min_interval_ms": 0,
+        "priority": "high",
+        "reason_codes": [
+          "unresponsive_or_uncertain"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S3_CHECK_BREATHING",
+        "throttle_key": "ask_breathing_check",
+        "timestamp": "2026-01-01T00:00:09.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "看他的胸口。只是偶尔大口喘，或者完全不动，都算没有呼吸。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "检查呼吸",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "偶尔大口喘或不动，都算没有呼吸",
+          "status_tags": [
+            "看胸口",
+            "没有呼吸"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": 0.91,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.91,
+          "breathing_source": "vision_patient",
+          "chest_movement": "unknown",
+          "chest_movement_confidence": 0.91,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            }
+          ],
+          "normal_breathing": null,
+          "normal_breathing_confidence": 0.91,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.91,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": false
+        },
+        "cpr_state": {
+          "average_rate": null,
+          "current_rate": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_score": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "S3_CHECK_BREATHING",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0003",
+          "event_type": "patient_state_update",
+          "sequence_id": 3,
+          "source": "vision_patient",
+          "stage_hint": "S2_CHECK_RESPONSE",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:09.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S2_CHECK_RESPONSE",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.91,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:09.000Z"
+      },
+      "transition": {
+        "current_stage": "S2_CHECK_RESPONSE",
+        "decision": "PREPARE_EMERGENCY_CALL",
+        "next_stage": "S3_CHECK_BREATHING"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "state_suspected_arrest_handling",
+        "log_event": {
+          "detail": "unresponsive_and_no_normal_breathing",
+          "type": "suspected_cardiac_arrest"
+        },
+        "min_interval_ms": 0,
+        "priority": "critical",
+        "reason_codes": [
+          "adult_scope",
+          "unresponsive",
+          "no_normal_breathing"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S4_SUSPECTED_ARREST",
+        "throttle_key": "stage.suspected_arrest",
+        "timestamp": "2026-01-01T00:00:18.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "请按疑似心脏骤停处理。现在准备胸外按压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "疑似心脏骤停",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "准备呼叫 120 和胸外按压",
+          "status_tags": [
+            "无反应",
+            "无正常呼吸",
+            "CPR准备"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "prepare_cpr_position"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.9,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.9,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.9,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.9,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.9,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "average_rate": null,
+          "current_rate": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_score": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "S4_SUSPECTED_ARREST",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0004",
+          "event_type": "breathing_update",
+          "sequence_id": 4,
+          "source": "vision_patient",
+          "stage_hint": "S3_CHECK_BREATHING",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:18.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S3_CHECK_BREATHING",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.9,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:18.000Z"
+      },
+      "transition": {
+        "current_stage": "S3_CHECK_BREATHING",
+        "decision": "START_CPR",
+        "next_stage": "S4_SUSPECTED_ARREST"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "call_brief": {
+          "assessment": {
+            "adult_suspected_cardiac_arrest": true,
+            "cpr_in_progress": false,
+            "no_normal_breathing": true,
+            "suspected_cardiac_arrest_handling": true,
+            "unresponsive": true
+          },
+          "callback_number": null,
+          "destination": "120",
+          "flags": [
+            "missing_location",
+            "missing_callback_number"
+          ],
+          "generated_at": "2026-01-01T00:00:24.000Z",
+          "location": null,
+          "patient": {
+            "adult_likely": true,
+            "agonal_breathing": true,
+            "normal_breathing": false,
+            "responsive": false
+          },
+          "schema": "firstaid_call_brief_v1",
+          "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码未提供。请派救护车。"
+        },
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "start_emergency_call_and_cpr",
+        "log_event": {
+          "detail": "call_120_gps_recording",
+          "type": "emergency_call_started"
+        },
+        "min_interval_ms": 0,
+        "priority": "critical",
+        "reason_codes": [
+          "adult_scope",
+          "unresponsive",
+          "no_normal_breathing"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S5_CALL_EMERGENCY",
+        "throttle_key": "stage.call_emergency",
+        "timestamp": "2026-01-01T00:00:24.000Z",
+        "tool_action": [
+          {
+            "audit": {
+              "demo_hack": true,
+              "real_emergency_test_requires_manual_approval": true
+            },
+            "briefing": {
+              "mode": "speaker_tts_best_effort",
+              "repeat_interval_seconds": 12,
+              "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码未提供。请派救护车。",
+              "visible_script_required": true
+            },
+            "cancel_window_seconds": 3,
+            "demo_modes": [
+              "test_auto_call",
+              "accessibility_click_120",
+              "dial_only_fallback"
+            ],
+            "mode": "demo_configured",
+            "requires_user_confirmation": false,
+            "speakerphone": true,
+            "target": "120",
+            "type": "emergency_call",
+            "visible_script_required": true
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "start_local_recording"
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "attach_gps_location"
+          }
+        ],
+        "tool_actions": [
+          {
+            "audit": {
+              "demo_hack": true,
+              "real_emergency_test_requires_manual_approval": true
+            },
+            "briefing": {
+              "mode": "speaker_tts_best_effort",
+              "repeat_interval_seconds": 12,
+              "script": "这里是位置未获取，坐标未获取，定位精度未知。现场成人无反应、无正常呼吸，可能喘息样呼吸，按疑似心脏骤停处理，准备胸外按压。回拨号码未提供。请派救护车。",
+              "visible_script_required": true
+            },
+            "cancel_window_seconds": 3,
+            "demo_modes": [
+              "test_auto_call",
+              "accessibility_click_120",
+              "dial_only_fallback"
+            ],
+            "mode": "demo_configured",
+            "requires_user_confirmation": false,
+            "speakerphone": true,
+            "target": "120",
+            "type": "emergency_call",
+            "visible_script_required": true
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "start_local_recording"
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "attach_gps_location"
+          }
+        ],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "我将为你拨打 120，请保持手机免提。现在准备胸外按压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "正在呼叫 120",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "保持免提，准备胸外按压",
+          "status_tags": [
+            "呼叫120",
+            "GPS",
+            "录制"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "prepare_cpr_position"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.9,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.9,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.9,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.9,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.9,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "average_rate": null,
+          "current_rate": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_score": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "S5_CALL_EMERGENCY",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0005",
+          "event_type": "device_state_update",
+          "sequence_id": 5,
+          "source": "device",
+          "stage_hint": "S5_CALL_EMERGENCY",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:24.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S4_SUSPECTED_ARREST",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.9,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:24.000Z"
+      },
+      "transition": {
+        "current_stage": "S4_SUSPECTED_ARREST",
+        "decision": "START_CPR",
+        "next_stage": "S5_CALL_EMERGENCY"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "guide_cpr_position",
+        "log_event": {
+          "detail": "hands_chest_center_arms_straight_confirm_to_start",
+          "type": "cpr_ready_guidance"
+        },
+        "min_interval_ms": 0,
+        "priority": "critical",
+        "reason_codes": [
+          "emergency_call_started",
+          "prepare_cpr"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S6_CPR_READY",
+        "throttle_key": "guide_cpr_position",
+        "timestamp": "2026-01-01T00:00:30.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "双手叠在他胸口中央，胳膊伸直。准备好就说“开始”，或点开始按压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "双手叠在胸口中央",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "胳膊伸直，准备好就说“开始”",
+          "status_tags": [
+            "胸口中央",
+            "胳膊伸直",
+            "开始按压"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "prepare_cpr_position"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "average_rate": null,
+          "current_rate": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_score": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "S6_CPR_READY",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0006",
+          "event_type": "patient_state_update",
+          "sequence_id": 6,
+          "source": "vision_patient",
+          "stage_hint": "S6_CPR_READY",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:30.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S5_CALL_EMERGENCY",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:30.000Z"
+      },
+      "transition": {
+        "current_stage": "S5_CALL_EMERGENCY",
+        "decision": "START_CPR",
+        "next_stage": "S6_CPR_READY"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "start_cpr_loop",
+        "log_event": {
+          "detail": "cpr_loop",
+          "type": "cpr_started"
+        },
+        "min_interval_ms": 0,
+        "priority": "critical",
+        "reason_codes": [
+          "cpr_loop"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "stage.cpr_loop",
+        "timestamp": "2026-01-01T00:00:36.000Z",
+        "tool_action": [
+          {
+            "bpm": 110,
+            "requires_user_confirmation": false,
+            "type": "start_haptic_metronome"
+          }
+        ],
+        "tool_actions": [
+          {
+            "bpm": 110,
+            "requires_user_confirmation": false,
+            "type": "start_haptic_metronome"
+          }
+        ],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "现在开始按压，跟着节拍，用力快压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "开始按压",
+          "primary_action": null,
+          "quality_score": 35,
+          "secondary_text": "目标 100-120 次/分钟",
+          "status_tags": [
+            "快速有力",
+            "跟着节拍"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "cpr_loop"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 100,
+          "current_rate": 100,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 35,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 10
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0007",
+          "event_type": "cpr_quality_update",
+          "sequence_id": 7,
+          "source": "vision_cpr",
+          "stage_hint": "S7_CPR_LOOP",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:36.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S6_CPR_READY",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:36.000Z"
+      },
+      "transition": {
+        "current_stage": "S6_CPR_READY",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "correct_hand_position",
+        "log_event": {
+          "detail": "hand_position_left_offset",
+          "type": "correction"
+        },
+        "min_interval_ms": 8000,
+        "priority": "high",
+        "reason_codes": [
+          "hand_position_left_offset"
+        ],
+        "session_id": "sess_conformance",
+        "source": "rule_feedback",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "correction.hand_position",
+        "timestamp": "2026-01-01T00:00:45.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 3000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "往右一点，胸口中央。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "位置偏左",
+          "primary_action": null,
+          "quality_score": 42,
+          "secondary_text": "往右一点，胸口中央",
+          "status_tags": [
+            "位置偏左",
+            "往右一点"
+          ]
+        },
+        "visual_overlay": {
+          "correction_arrow": "right",
+          "highlight_target": "chest_center",
+          "mode": "hand_position_feedback"
+        }
+      },
+      "source": "rule_feedback",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 105,
+          "current_rate": 110,
+          "hand_position": "left",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 42,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 40
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0008",
+          "event_type": "cpr_quality_update",
+          "sequence_id": 8,
+          "source": "vision_cpr",
+          "stage_hint": "S7_CPR_LOOP",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:45.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:45.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "correct_compression_rate",
+        "log_event": {
+          "detail": "compression_rate_low",
+          "type": "correction"
+        },
+        "min_interval_ms": 8000,
+        "priority": "high",
+        "reason_codes": [
+          "compression_rate_low",
+          "rate_82_per_min"
+        ],
+        "session_id": "sess_conformance",
+        "source": "rule_feedback",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "correction.rate_low",
+        "timestamp": "2026-01-01T00:00:55.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 3000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "再快一点，跟着节拍按。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "按压偏慢",
+          "primary_action": null,
+          "quality_score": 50,
+          "secondary_text": "目标 100-120 次/分钟",
+          "status_tags": [
+            "偏慢",
+            "跟着节拍"
+          ]
+        },
+        "visual_overlay": {
+          "mode": "rate_feedback"
+        }
+      },
+      "source": "rule_feedback",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 95,
+          "current_rate": 82,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 50,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 70
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0009",
+          "event_type": "cpr_quality_update",
+          "sequence_id": 9,
+          "source": "vision_cpr",
+          "stage_hint": "S7_CPR_LOOP",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:55.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:00:55.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "correct_arm_posture",
+        "log_event": {
+          "detail": "arm_bent",
+          "type": "correction"
+        },
+        "min_interval_ms": 8000,
+        "priority": "high",
+        "reason_codes": [
+          "arm_bent"
+        ],
+        "session_id": "sess_conformance",
+        "source": "rule_feedback",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "correction.arm_bent",
+        "timestamp": "2026-01-01T00:01:05.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 3000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "手臂伸直，用上半身向下压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "手臂伸直",
+          "primary_action": null,
+          "quality_score": 58,
+          "secondary_text": "用上半身向下压",
+          "status_tags": [
+            "手臂伸直",
+            "向下压"
+          ]
+        },
+        "visual_overlay": {
+          "mode": "arm_posture_feedback"
+        }
+      },
+      "source": "rule_feedback",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": false,
+          "average_rate": 102,
+          "current_rate": 112,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 58,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 100
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0010",
+          "event_type": "cpr_quality_update",
+          "sequence_id": 10,
+          "source": "vision_cpr",
+          "stage_hint": "S7_CPR_LOOP",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:01:05.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:01:05.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "correct_compression_interruption",
+        "log_event": {
+          "detail": "compression_interrupted",
+          "type": "correction"
+        },
+        "min_interval_ms": 5000,
+        "priority": "critical",
+        "reason_codes": [
+          "compression_interrupted",
+          "interruption_4s"
+        ],
+        "session_id": "sess_conformance",
+        "source": "rule_feedback",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "correction.interruption",
+        "timestamp": "2026-01-01T00:01:15.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 3000,
+        "tts": {
+          "interrupt_policy": "interrupt_lower_priority",
+          "speed": "normal",
+          "text": "不要停，继续按压。",
+          "tone": "urgent"
+        },
+        "ui": {
+          "main_text": "继续按压",
+          "primary_action": null,
+          "quality_score": 55,
+          "secondary_text": "中断时间过长",
+          "status_tags": [
+            "不要停",
+            "继续按压"
+          ]
+        },
+        "visual_overlay": {
+          "mode": "continue_compressions"
+        }
+      },
+      "source": "rule_feedback",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 100,
+          "current_rate": 0,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 4,
+          "quality_confidence": null,
+          "quality_score": 55,
+          "quality_source": "vision_cpr",
+          "started": false,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 120
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0011",
+            "time": "2026-01-01T00:01:15.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0011",
+          "event_type": "cpr_quality_update",
+          "sequence_id": 11,
+          "source": "vision_cpr",
+          "stage_hint": "S7_CPR_LOOP",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:01:15.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:01:15.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "continue_cpr_loop",
+        "log_event": {
+          "detail": "cpr_loop",
+          "type": "cpr_continued"
+        },
+        "min_interval_ms": 8000,
+        "priority": "normal",
+        "reason_codes": [
+          "cpr_loop"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "stage.continue_cpr",
+        "timestamp": "2026-01-01T00:01:25.000Z",
+        "tool_action": [
+          {
+            "bpm": 110,
+            "requires_user_confirmation": false,
+            "type": "start_haptic_metronome"
+          }
+        ],
+        "tool_actions": [
+          {
+            "bpm": 110,
+            "requires_user_confirmation": false,
+            "type": "start_haptic_metronome"
+          }
+        ],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "继续保持这个节奏。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "持续 CPR",
+          "primary_action": null,
+          "quality_score": 88,
+          "secondary_text": "目标 100-120 次/分钟",
+          "status_tags": [
+            "快速有力",
+            "跟着节拍"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "cpr_loop"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 108,
+          "current_rate": 112,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 88,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 160
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0011",
+            "time": "2026-01-01T00:01:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0012",
+            "time": "2026-01-01T00:01:25.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0012",
+          "event_type": "cpr_quality_update",
+          "sequence_id": 12,
+          "source": "vision_cpr",
+          "stage_hint": "S7_CPR_LOOP",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:01:25.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {},
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:01:25.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "assist_rescuer_fatigue",
+        "log_event": {
+          "detail": "rescuer_fatigue",
+          "type": "assistance"
+        },
+        "min_interval_ms": 15000,
+        "priority": "normal",
+        "reason_codes": [
+          "rescuer_fatigue"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S8_ASSISTANCE",
+        "throttle_key": "assistance.fatigue",
+        "timestamp": "2026-01-01T00:01:40.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "如果旁边有人，请准备换手。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "准备换手",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "继续胸外按压",
+          "status_tags": [
+            "换手",
+            "不要中断"
+          ]
+        },
+        "visual_overlay": {
+          "mode": "rescuer_assistance"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 108,
+          "current_rate": 112,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 88,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 160
+        },
+        "current_stage": "S8_ASSISTANCE",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0011",
+            "time": "2026-01-01T00:01:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0012",
+            "time": "2026-01-01T00:01:25.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_rescuer",
+            "event_id": "evt_demo_0013",
+            "time": "2026-01-01T00:01:40.000Z",
+            "type": "rescuer_state_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0013",
+          "event_type": "rescuer_state_update",
+          "sequence_id": 13,
+          "source": "vision_rescuer",
+          "stage_hint": "S8_ASSISTANCE",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:01:40.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {
+          "confidence": 0.8,
+          "emotion": "anxious",
+          "fatigue_level": "high",
+          "hesitation_seconds": 0,
+          "source": "vision_rescuer"
+        },
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:01:40.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S8_ASSISTANCE"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "assist_aed",
+        "log_event": {
+          "detail": "aed_event",
+          "type": "assistance"
+        },
+        "min_interval_ms": 15000,
+        "priority": "normal",
+        "reason_codes": [
+          "aed_event"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S8_ASSISTANCE",
+        "throttle_key": "assistance.aed",
+        "timestamp": "2026-01-01T00:01:55.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "AED 到了，让旁人打开它并跟着语音做；你先继续按压。分析或电击时所有人离开，结束后马上继续按压。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "AED 到达",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "打开 AED，分析/电击时所有人离开",
+          "status_tags": [
+            "AED",
+            "继续按压"
+          ]
+        },
+        "visual_overlay": {
+          "mode": "aed_assistance"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 108,
+          "current_rate": 112,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 88,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 160
+        },
+        "current_stage": "S8_ASSISTANCE",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0011",
+            "time": "2026-01-01T00:01:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0012",
+            "time": "2026-01-01T00:01:25.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_rescuer",
+            "event_id": "evt_demo_0013",
+            "time": "2026-01-01T00:01:40.000Z",
+            "type": "rescuer_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0014",
+            "time": "2026-01-01T00:01:55.000Z",
+            "type": "patient_state_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0014",
+          "event_type": "patient_state_update",
+          "sequence_id": 14,
+          "source": "vision_patient",
+          "stage_hint": "S8_ASSISTANCE",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:01:55.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S8_ASSISTANCE",
+        "rescuer_state": {
+          "confidence": 0.8,
+          "emotion": "anxious",
+          "fatigue_level": "high",
+          "hesitation_seconds": 0,
+          "source": "vision_rescuer"
+        },
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "aed_status": "available",
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:01:55.000Z"
+      },
+      "transition": {
+        "current_stage": "S8_ASSISTANCE",
+        "decision": "START_CPR",
+        "next_stage": "S8_ASSISTANCE"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "bpm": 110,
+          "enabled": true,
+          "pattern": "metronome"
+        },
+        "intent": "continue_cpr_loop",
+        "log_event": {
+          "detail": "cpr_loop",
+          "type": "cpr_continued"
+        },
+        "min_interval_ms": 8000,
+        "priority": "normal",
+        "reason_codes": [
+          "cpr_loop"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S7_CPR_LOOP",
+        "throttle_key": "stage.continue_cpr",
+        "timestamp": "2026-01-01T00:02:15.000Z",
+        "tool_action": [
+          {
+            "bpm": 110,
+            "requires_user_confirmation": false,
+            "type": "start_haptic_metronome"
+          }
+        ],
+        "tool_actions": [
+          {
+            "bpm": 110,
+            "requires_user_confirmation": false,
+            "type": "start_haptic_metronome"
+          }
+        ],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "持续 CPR",
+          "primary_action": null,
+          "quality_score": 90,
+          "secondary_text": "目标 100-120 次/分钟",
+          "status_tags": [
+            "快速有力",
+            "跟着节拍"
+          ]
+        },
+        "visual_overlay": {
+          "highlight_target": "chest_center",
+          "mode": "cpr_loop"
+        }
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 109,
+          "current_rate": 110,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 90,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 240
+        },
+        "current_stage": "S7_CPR_LOOP",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0011",
+            "time": "2026-01-01T00:01:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0012",
+            "time": "2026-01-01T00:01:25.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_rescuer",
+            "event_id": "evt_demo_0013",
+            "time": "2026-01-01T00:01:40.000Z",
+            "type": "rescuer_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0014",
+            "time": "2026-01-01T00:01:55.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0015",
+            "time": "2026-01-01T00:02:15.000Z",
+            "type": "cpr_quality_update"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0015",
+          "event_type": "cpr_quality_update",
+          "sequence_id": 15,
+          "source": "vision_cpr",
+          "stage_hint": "S7_CPR_LOOP",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:02:15.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S8_ASSISTANCE",
+        "rescuer_state": {
+          "confidence": 0.8,
+          "emotion": "anxious",
+          "fatigue_level": "high",
+          "hesitation_seconds": 0,
+          "source": "vision_rescuer"
+        },
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "aed_status": "available",
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": false,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:02:15.000Z"
+      },
+      "transition": {
+        "current_stage": "S8_ASSISTANCE",
+        "decision": "START_CPR",
+        "next_stage": "S7_CPR_LOOP"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "generate_handover_report",
+        "log_event": {
+          "detail": "generate_handover_report",
+          "type": "handover_requested"
+        },
+        "min_interval_ms": 0,
+        "priority": "critical",
+        "reason_codes": [
+          "handover_requested"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S9_HANDOVER",
+        "throttle_key": "stage.handover",
+        "timestamp": "2026-01-01T00:02:40.000Z",
+        "tool_action": [
+          {
+            "requires_user_confirmation": false,
+            "type": "stop_haptic_metronome"
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "generate_handover_report"
+          }
+        ],
+        "tool_actions": [
+          {
+            "requires_user_confirmation": false,
+            "type": "stop_haptic_metronome"
+          },
+          {
+            "requires_user_confirmation": false,
+            "type": "generate_handover_report"
+          }
+        ],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "急救员到达，把位置让给他们，后面听他们的。我在生成交接报告。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "交给急救员",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "让位并听从急救员，生成交接报告",
+          "status_tags": [
+            "交接报告",
+            "听急救员"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 109,
+          "current_rate": 110,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 90,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 240
+        },
+        "current_stage": "S9_HANDOVER",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0011",
+            "time": "2026-01-01T00:01:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0012",
+            "time": "2026-01-01T00:01:25.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_rescuer",
+            "event_id": "evt_demo_0013",
+            "time": "2026-01-01T00:01:40.000Z",
+            "type": "rescuer_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0014",
+            "time": "2026-01-01T00:01:55.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0015",
+            "time": "2026-01-01T00:02:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0016",
+            "time": "2026-01-01T00:02:40.000Z",
+            "type": "handover_requested"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0016",
+          "event_type": "handover_requested",
+          "sequence_id": 16,
+          "source": "vision_patient",
+          "stage_hint": "S9_HANDOVER",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:02:40.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S7_CPR_LOOP",
+        "rescuer_state": {
+          "confidence": 0.8,
+          "emotion": "anxious",
+          "fatigue_level": "high",
+          "hesitation_seconds": 0,
+          "source": "vision_rescuer"
+        },
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "aed_status": "available",
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": true,
+          "network": "offline",
+          "recording_status": "recording"
+        },
+        "updated_at": "2026-01-01T00:02:40.000Z"
+      },
+      "transition": {
+        "current_stage": "S7_CPR_LOOP",
+        "decision": "START_CPR",
+        "next_stage": "S9_HANDOVER"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    },
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "explain_handover",
+        "log_event": {
+          "detail": "handover_report_and_local_video_ready",
+          "type": "report_displayed"
+        },
+        "min_interval_ms": 0,
+        "priority": "normal",
+        "reason_codes": [
+          "handover_report_generated"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "S9_HANDOVER",
+        "throttle_key": "stage.handover_ready",
+        "timestamp": "2026-01-01T00:02:55.000Z",
+        "tool_action": null,
+        "tool_actions": [],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "交接报告已生成，视频记录已本地保存。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "报告已生成",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "视频记录已本地保存，分享前需要你确认",
+          "status_tags": [
+            "报告已生成",
+            "本地保存"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": true,
+          "agonal_breathing_confidence": 0.89,
+          "agonal_breathing_source": "vision_patient",
+          "breathing_confidence": 0.89,
+          "breathing_source": "vision_patient",
+          "chest_movement": "irregular",
+          "chest_movement_confidence": 0.89,
+          "chest_movement_source": "vision_patient",
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "responsive",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "normal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.82,
+              "event_id": "evt_demo_0001",
+              "field": "agonal_breathing",
+              "source": "demo_script",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.86,
+              "event_id": "evt_demo_0002",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:04.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.91,
+              "event_id": "evt_demo_0003",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:09.000Z",
+              "value": null
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.9,
+              "event_id": "evt_demo_0004",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:18.000Z",
+              "value": true
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "responsive",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "normal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": false
+            },
+            {
+              "confidence": 0.89,
+              "event_id": "evt_demo_0006",
+              "field": "agonal_breathing",
+              "source": "vision_patient",
+              "timestamp": "2026-01-01T00:00:30.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": false,
+          "normal_breathing_confidence": 0.89,
+          "normal_breathing_source": "vision_patient",
+          "responsive": false,
+          "responsive_confidence": 0.89,
+          "responsive_source": "vision_patient",
+          "suspected_cardiac_arrest": true
+        },
+        "cpr_state": {
+          "arm_straight": true,
+          "average_rate": 109,
+          "current_rate": 110,
+          "hand_position": "center",
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": 90,
+          "quality_source": "vision_cpr",
+          "started": true,
+          "started_at": "2026-01-01T00:00:36.000Z",
+          "total_compressions": 240
+        },
+        "current_stage": "S9_HANDOVER",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "demo_script",
+            "event_id": "evt_demo_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "session_started"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0002",
+            "time": "2026-01-01T00:00:04.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0003",
+            "time": "2026-01-01T00:00:09.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0004",
+            "time": "2026-01-01T00:00:18.000Z",
+            "type": "breathing_update"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0005",
+            "time": "2026-01-01T00:00:24.000Z",
+            "type": "device_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0006",
+            "time": "2026-01-01T00:00:30.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0007",
+            "time": "2026-01-01T00:00:36.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0008",
+            "time": "2026-01-01T00:00:45.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0009",
+            "time": "2026-01-01T00:00:55.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0010",
+            "time": "2026-01-01T00:01:05.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0011",
+            "time": "2026-01-01T00:01:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0012",
+            "time": "2026-01-01T00:01:25.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_rescuer",
+            "event_id": "evt_demo_0013",
+            "time": "2026-01-01T00:01:40.000Z",
+            "type": "rescuer_state_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0014",
+            "time": "2026-01-01T00:01:55.000Z",
+            "type": "patient_state_update"
+          },
+          {
+            "detail": "vision_cpr",
+            "event_id": "evt_demo_0015",
+            "time": "2026-01-01T00:02:15.000Z",
+            "type": "cpr_quality_update"
+          },
+          {
+            "detail": "vision_patient",
+            "event_id": "evt_demo_0016",
+            "time": "2026-01-01T00:02:40.000Z",
+            "type": "handover_requested"
+          },
+          {
+            "detail": "device",
+            "event_id": "evt_demo_0017",
+            "time": "2026-01-01T00:02:55.000Z",
+            "type": "tool_result"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_demo_0017",
+          "event_type": "tool_result",
+          "sequence_id": 17,
+          "source": "device",
+          "stage_hint": "S9_HANDOVER",
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:02:55.000Z"
+        },
+        "location": null,
+        "mode": "demo_replay",
+        "previous_stage": "S9_HANDOVER",
+        "rescuer_state": {
+          "confidence": 0.8,
+          "emotion": "anxious",
+          "fatigue_level": "high",
+          "hesitation_seconds": 0,
+          "source": "vision_rescuer"
+        },
+        "schema_version": "session_state.v0.1",
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.89,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "aed_status": "available",
+          "emergency_call_status": "started",
+          "gps_attached": false,
+          "gps_available": true,
+          "handover_generated": true,
+          "network": "offline",
+          "recording_status": "saved"
+        },
+        "updated_at": "2026-01-01T00:02:55.000Z"
+      },
+      "transition": {
+        "current_stage": "S9_HANDOVER",
+        "decision": "START_CPR",
+        "next_stage": "S9_HANDOVER"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "initial_state": {
+    "action_control": {
+      "active_priority": "normal",
+      "cooldowns": {}
+    },
+    "confirmed_facts": {
+      "agonal_breathing": null,
+      "breathing_confidence": null,
+      "breathing_source": null,
+      "normal_breathing": null,
+      "responsive": null,
+      "responsive_confidence": null,
+      "responsive_source": null,
+      "suspected_cardiac_arrest": false
+    },
+    "cpr_state": {
+      "average_rate": null,
+      "current_rate": null,
+      "last_correction": null,
+      "last_interruption_seconds": 0,
+      "quality_score": null,
+      "started": false,
+      "started_at": null,
+      "total_compressions": 0
+    },
+    "current_stage": "S0_INIT",
+    "demo_state": {
+      "current_step": null,
+      "elapsed_ms": 0,
+      "script_id": null
+    },
+    "dialogue_state": {
+      "last_tts_at": null,
+      "last_tts_intent": null,
+      "pending_question": null,
+      "repeat_count": 0,
+      "spoken_intents": []
+    },
+    "handover_timeline": [],
+    "location": null,
+    "mode": "demo_replay",
+    "previous_stage": null,
+    "schema_version": "session_state.v0.1",
+    "scope": {
+      "adult_likely": null,
+      "scenario": "adult_suspected_cardiac_arrest_cpr",
+      "scene_safe": null
+    },
+    "session_id": "sess_conformance",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "tool_state": {
+      "emergency_call_status": "not_started",
+      "gps_attached": false,
+      "handover_generated": false,
+      "recording_status": "not_started"
+    },
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "kind": "reduce_and_act",
+  "schema_version": "firstaid_conformance.v1",
+  "script_expected_agent": [
+    {
+      "intent": "ensure_scene_safe",
+      "stage_hint": "S0_INIT",
+      "step_id": "session_start",
+      "tts": "开始录制，先确认周围安全。",
+      "ui_main_text": "确认现场安全"
+    },
+    {
+      "intent": "ask_response_check",
+      "stage_hint": "S1_SCENE_SAFE",
+      "step_id": "scene_safe_vision",
+      "tts": "请大声叫他，并轻拍双肩。",
+      "ui_main_text": "检查反应"
+    },
+    {
+      "intent": "ask_breathing_check",
+      "stage_hint": "S2_CHECK_RESPONSE",
+      "step_id": "vision_unresponsive",
+      "tts": "他没有反应。看他的胸口，只是偶尔大口喘、或者完全不动，都算没有呼吸。",
+      "ui_main_text": "检查呼吸"
+    },
+    {
+      "intent": "state_suspected_arrest_handling",
+      "stage_hint": "S3_CHECK_BREATHING",
+      "step_id": "vision_no_normal_breathing",
+      "tts": "无反应、无正常呼吸，按疑似心脏骤停处理。",
+      "ui_main_text": "疑似心脏骤停"
+    },
+    {
+      "intent": "start_emergency_call_and_cpr",
+      "stage_hint": "S5_CALL_EMERGENCY",
+      "step_id": "emergency_call_started",
+      "tts": "我将为你拨打 120，请保持手机免提。现在准备胸外按压。",
+      "ui_main_text": "正在呼叫 120"
+    },
+    {
+      "intent": "guide_cpr_position",
+      "stage_hint": "S6_CPR_READY",
+      "step_id": "cpr_ready_vision",
+      "tts": "让他平躺在硬地面，双手掌根放在胸口中央。如果手机能稳住，放在患者胸侧，屏幕朝向你；放不好不要耽误，立刻开始按压。",
+      "ui_main_text": "硬地面 · 胸口中央 · 不延误按压"
+    },
+    {
+      "intent": "start_cpr_loop",
+      "stage_hint": "S7_CPR_LOOP",
+      "step_id": "cpr_start_vision",
+      "tts": "现在开始胸外按压，跟着节拍快速有力地按。",
+      "ui_main_text": "开始按压"
+    },
+    {
+      "intent": "correct_hand_position",
+      "stage_hint": "S7_CPR_LOOP",
+      "step_id": "vision_hand_left",
+      "tts": "位置向右一点。",
+      "ui_main_text": "位置偏左"
+    },
+    {
+      "intent": "correct_compression_rate",
+      "stage_hint": "S7_CPR_LOOP",
+      "step_id": "vision_rate_low",
+      "tts": "再快一点，跟着节拍按。",
+      "ui_main_text": "按压偏慢"
+    },
+    {
+      "intent": "correct_arm_posture",
+      "stage_hint": "S7_CPR_LOOP",
+      "step_id": "vision_arm_bent",
+      "tts": "手臂伸直，用上半身向下压。",
+      "ui_main_text": "手臂伸直"
+    },
+    {
+      "intent": "correct_compression_interruption",
+      "stage_hint": "S7_CPR_LOOP",
+      "step_id": "vision_interruption",
+      "tts": "不要停，继续按压。",
+      "ui_main_text": "继续按压"
+    },
+    {
+      "intent": "continue_cpr_loop",
+      "stage_hint": "S7_CPR_LOOP",
+      "step_id": "vision_quality_high",
+      "tts": "继续保持这个节奏。",
+      "ui_main_text": "持续 CPR"
+    },
+    {
+      "intent": "assist_rescuer_fatigue",
+      "stage_hint": "S8_ASSISTANCE",
+      "step_id": "vision_rescuer_fatigue",
+      "tts": "如果旁边有人，请准备换手。",
+      "ui_main_text": "准备换手"
+    },
+    {
+      "intent": "assist_aed",
+      "stage_hint": "S8_ASSISTANCE",
+      "step_id": "vision_aed_arrived",
+      "tts": "打开 AED，跟着它的语音做，先继续按压。",
+      "ui_main_text": "AED 到达"
+    },
+    {
+      "intent": "continue_cpr_loop",
+      "stage_hint": "S7_CPR_LOOP",
+      "step_id": "vision_back_to_cpr",
+      "tts": "继续按压，直到急救员接手。",
+      "ui_main_text": "持续 CPR"
+    },
+    {
+      "intent": "generate_handover_report",
+      "stage_hint": "S9_HANDOVER",
+      "step_id": "ems_arrived_vision",
+      "tts": "急救员到达，把位置让给他们，后面听他们的；我正在生成交接报告。",
+      "ui_main_text": "交接报告"
+    },
+    {
+      "intent": "explain_handover",
+      "stage_hint": "S9_HANDOVER",
+      "step_id": "report_ready",
+      "tts": "交接报告已生成，视频记录已本地保存。",
+      "ui_main_text": "报告已生成"
+    }
+  ],
+  "source_script": "knowledge/scenario_collapse_vision_v1.json",
+  "tags": [
+    "demo_replay",
+    "s0_to_s9"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

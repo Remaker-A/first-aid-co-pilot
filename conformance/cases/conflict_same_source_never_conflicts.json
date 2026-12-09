@@ -1,0 +1,330 @@
+{
+  "case_id": "conflict_same_source_never_conflicts",
+  "clock": {
+    "now_iso": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "start_iso": "2026-01-01T00:00:00.000Z",
+    "tick_ms": 0
+  },
+  "description": "A source contradicting itself is a correction, not a conflict: no recheck even at high confidence.",
+  "events": [
+    {
+      "event_id": "evt_conf_0001",
+      "event_type": "user_response",
+      "session_id": "sess_conformance",
+      "source": "stt",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "ttl_ms": 5000,
+      "user_input": {
+        "confidence": 0.3,
+        "intent": "patient_responsive"
+      }
+    }
+  ],
+  "expected": [
+    {
+      "action": {
+        "haptic": {
+          "enabled": false
+        },
+        "intent": "monitor_responsive_patient",
+        "log_event": {
+          "detail": "patient_responsive",
+          "type": "monitor_response"
+        },
+        "min_interval_ms": 0,
+        "priority": "normal",
+        "reason_codes": [
+          "patient_responsive"
+        ],
+        "session_id": "sess_conformance",
+        "source": "state_machine",
+        "stage": "MONITOR_RESPONSE",
+        "throttle_key": "monitor_responsive_patient",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_action": [
+          {
+            "audit": {
+              "demo_hack": true,
+              "real_emergency_test_requires_manual_approval": true
+            },
+            "briefing": {
+              "mode": "speaker_tts_best_effort",
+              "repeat_interval_seconds": 12,
+              "visible_script_required": true
+            },
+            "cancel_window_seconds": 3,
+            "demo_modes": [
+              "test_auto_call",
+              "accessibility_click_120",
+              "dial_only_fallback"
+            ],
+            "mode": "demo_configured",
+            "requires_user_confirmation": false,
+            "speakerphone": true,
+            "target": "120",
+            "type": "emergency_call",
+            "visible_script_required": true
+          }
+        ],
+        "tool_actions": [
+          {
+            "audit": {
+              "demo_hack": true,
+              "real_emergency_test_requires_manual_approval": true
+            },
+            "briefing": {
+              "mode": "speaker_tts_best_effort",
+              "repeat_interval_seconds": 12,
+              "visible_script_required": true
+            },
+            "cancel_window_seconds": 3,
+            "demo_modes": [
+              "test_auto_call",
+              "accessibility_click_120",
+              "dial_only_fallback"
+            ],
+            "mode": "demo_configured",
+            "requires_user_confirmation": false,
+            "speakerphone": true,
+            "target": "120",
+            "type": "emergency_call",
+            "visible_script_required": true
+          }
+        ],
+        "ttl_ms": 5000,
+        "tts": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "speed": "normal",
+          "text": "他有反应，先不要做胸外按压。请呼叫 120 并持续观察。",
+          "tone": "calm_firm"
+        },
+        "ui": {
+          "main_text": "持续观察",
+          "primary_action": null,
+          "quality_score": null,
+          "secondary_text": "呼叫 120，不做胸外按压",
+          "status_tags": [
+            "有反应",
+            "观察",
+            "呼叫120"
+          ]
+        },
+        "visual_overlay": null
+      },
+      "source": "state_machine",
+      "state": {
+        "action_control": {
+          "active_priority": "normal",
+          "cooldowns": {}
+        },
+        "confirmed_facts": {
+          "agonal_breathing": null,
+          "agonal_breathing_confidence": null,
+          "agonal_breathing_source": null,
+          "breathing_confidence": null,
+          "breathing_source": null,
+          "conflicts": [],
+          "evidence": [
+            {
+              "confidence": 0.3,
+              "event_id": "evt_conf_0001",
+              "field": "responsive",
+              "source": "stt",
+              "timestamp": "2026-01-01T00:00:00.000Z",
+              "value": true
+            }
+          ],
+          "normal_breathing": null,
+          "normal_breathing_confidence": null,
+          "normal_breathing_source": null,
+          "recheck_required": false,
+          "responsive": true,
+          "responsive_confidence": 0.3,
+          "responsive_source": "stt",
+          "suspected_cardiac_arrest": false
+        },
+        "cpr_state": {
+          "arm_straight": null,
+          "average_rate": null,
+          "current_rate": null,
+          "hand_position": null,
+          "last_correction": null,
+          "last_interruption_seconds": 0,
+          "quality_confidence": null,
+          "quality_score": null,
+          "quality_source": null,
+          "started": false,
+          "started_at": null,
+          "total_compressions": 0
+        },
+        "current_stage": "MONITOR_RESPONSE",
+        "demo_state": {
+          "current_step": null,
+          "elapsed_ms": 0,
+          "script_id": null
+        },
+        "dialogue_state": {
+          "last_tts_at": null,
+          "last_tts_intent": null,
+          "pending_question": null,
+          "repeat_count": 0,
+          "spoken_intents": []
+        },
+        "handover_timeline": [
+          {
+            "detail": "patient_responsive",
+            "event_id": "evt_conf_0001",
+            "time": "2026-01-01T00:00:00.000Z",
+            "type": "user_response"
+          }
+        ],
+        "last_event": {
+          "event_id": "evt_conf_0001",
+          "event_type": "user_response",
+          "sequence_id": null,
+          "source": "stt",
+          "stage_hint": null,
+          "status": "accepted",
+          "timestamp": "2026-01-01T00:00:00.000Z"
+        },
+        "location": null,
+        "mode": "demo_assisted",
+        "previous_stage": "S2_CHECK_RESPONSE",
+        "rescuer_state": {
+          "confidence": null,
+          "emotion": null,
+          "fatigue_level": null,
+          "hesitation_seconds": 0,
+          "source": null
+        },
+        "scope": {
+          "adult_likely": true,
+          "adult_likely_confidence": 0.9,
+          "adult_likely_source": "vision_patient",
+          "scenario": "adult_suspected_cardiac_arrest_cpr",
+          "scene_safe": true,
+          "scene_safe_confidence": 0.9,
+          "scene_safe_source": "vision_patient"
+        },
+        "session_id": "sess_conformance",
+        "started_at": "2026-01-01T00:00:00.000Z",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "tool_state": {
+          "emergency_call_status": "not_started",
+          "gps_attached": false,
+          "gps_available": null,
+          "handover_generated": false,
+          "network": null,
+          "recording_status": "not_started"
+        },
+        "updated_at": "2026-01-01T00:00:00.000Z"
+      },
+      "transition": {
+        "current_stage": "S2_CHECK_RESPONSE",
+        "decision": "MONITOR_AND_CALL_HELP",
+        "next_stage": "MONITOR_RESPONSE"
+      },
+      "validation": {
+        "ok": true,
+        "violations": []
+      }
+    }
+  ],
+  "initial_state": {
+    "action_control": {
+      "active_priority": "normal",
+      "cooldowns": {}
+    },
+    "confirmed_facts": {
+      "agonal_breathing": null,
+      "agonal_breathing_confidence": null,
+      "agonal_breathing_source": null,
+      "breathing_confidence": null,
+      "breathing_source": null,
+      "conflicts": [],
+      "evidence": [],
+      "normal_breathing": null,
+      "normal_breathing_confidence": null,
+      "normal_breathing_source": null,
+      "recheck_required": false,
+      "responsive": false,
+      "responsive_confidence": 0.9,
+      "responsive_source": "stt",
+      "suspected_cardiac_arrest": false
+    },
+    "cpr_state": {
+      "arm_straight": null,
+      "average_rate": null,
+      "current_rate": null,
+      "hand_position": null,
+      "last_correction": null,
+      "last_interruption_seconds": 0,
+      "quality_confidence": null,
+      "quality_score": null,
+      "quality_source": null,
+      "started": false,
+      "started_at": null,
+      "total_compressions": 0
+    },
+    "current_stage": "S2_CHECK_RESPONSE",
+    "demo_state": {
+      "current_step": null,
+      "elapsed_ms": 0,
+      "script_id": null
+    },
+    "dialogue_state": {
+      "last_tts_at": null,
+      "last_tts_intent": null,
+      "pending_question": null,
+      "repeat_count": 0,
+      "spoken_intents": []
+    },
+    "handover_timeline": [],
+    "last_event": null,
+    "location": null,
+    "mode": "demo_assisted",
+    "previous_stage": null,
+    "rescuer_state": {
+      "confidence": null,
+      "emotion": null,
+      "fatigue_level": null,
+      "hesitation_seconds": 0,
+      "source": null
+    },
+    "scope": {
+      "adult_likely": true,
+      "adult_likely_confidence": 0.9,
+      "adult_likely_source": "vision_patient",
+      "scenario": "adult_suspected_cardiac_arrest_cpr",
+      "scene_safe": true,
+      "scene_safe_confidence": 0.9,
+      "scene_safe_source": "vision_patient"
+    },
+    "session_id": "sess_conformance",
+    "started_at": "2026-01-01T00:00:00.000Z",
+    "timestamp": "2026-01-01T00:00:00.000Z",
+    "tool_state": {
+      "emergency_call_status": "not_started",
+      "gps_attached": false,
+      "gps_available": null,
+      "handover_generated": false,
+      "network": null,
+      "recording_status": "not_started"
+    },
+    "updated_at": "2026-01-01T00:00:00.000Z"
+  },
+  "kind": "reduce_and_act",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "reducer",
+    "conflict"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

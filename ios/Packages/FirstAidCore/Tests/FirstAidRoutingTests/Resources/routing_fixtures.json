@@ -1,0 +1,4054 @@
+{
+  "generator": "scripts/parity/genRoutingFixtures.mjs",
+  "note": "Generated from src/voice/*.js. Do not hand-edit; regenerate instead.",
+  "intent_aliases": {
+    "normal_breathing_present": "normal_breathing",
+    "normal_breathing_absent": "no_normal_breathing",
+    "breathing_absent": "no_normal_breathing",
+    "unresponsive": "patient_unresponsive",
+    "responsive": "patient_responsive"
+  },
+  "rule_order": [
+    "scene_unsafe",
+    "scene_safe",
+    "patient_unresponsive",
+    "patient_responsive",
+    "agonal_breathing",
+    "no_normal_breathing",
+    "normal_breathing",
+    "patient_recovered",
+    "signs_of_life",
+    "ask_cpr_quality",
+    "ask_can_stop",
+    "aed_available",
+    "ask_aed_cpr_alternation",
+    "ask_aed_help",
+    "ask_next_step",
+    "ask_emergency_call",
+    "emergency_called",
+    "continue_cpr",
+    "paramedics_arrived",
+    "compressions_reported",
+    "step_done"
+  ],
+  "classification": [
+    {
+      "transcript": "现场有危险",
+      "intent_raw": "scene_unsafe",
+      "intent_normalized": "scene_unsafe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_unsafe",
+          "intent_normalized": "scene_unsafe",
+          "score": 0.9,
+          "rule_index": 0
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "不要靠近",
+      "intent_raw": "scene_unsafe",
+      "intent_normalized": "scene_unsafe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_unsafe",
+          "intent_normalized": "scene_unsafe",
+          "score": 0.9,
+          "rule_index": 0
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "unsafe",
+      "intent_raw": "scene_unsafe",
+      "intent_normalized": "scene_unsafe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_unsafe",
+          "intent_normalized": "scene_unsafe",
+          "score": 0.9,
+          "rule_index": 0
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "有触电风险",
+      "intent_raw": "scene_unsafe",
+      "intent_normalized": "scene_unsafe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_unsafe",
+          "intent_normalized": "scene_unsafe",
+          "score": 0.9,
+          "rule_index": 0
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "现场安全了",
+      "intent_raw": "scene_safe",
+      "intent_normalized": "scene_safe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_safe",
+          "intent_normalized": "scene_safe",
+          "score": 0.9,
+          "rule_index": 1
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "确认安全，我已经在患者身旁",
+      "intent_raw": "scene_safe",
+      "intent_normalized": "scene_safe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_safe",
+          "intent_normalized": "scene_safe",
+          "score": 0.9,
+          "rule_index": 1
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "scene safe",
+      "intent_raw": "scene_safe",
+      "intent_normalized": "scene_safe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_safe",
+          "intent_normalized": "scene_safe",
+          "score": 0.9,
+          "rule_index": 1
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "周围没有危险",
+      "intent_raw": "scene_safe",
+      "intent_normalized": "scene_safe",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "scene_safe",
+          "intent_normalized": "scene_safe",
+          "score": 0.9,
+          "rule_index": 1
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他没有反应",
+      "intent_raw": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_unresponsive",
+          "intent_normalized": "patient_unresponsive",
+          "score": 0.9,
+          "rule_index": 2
+        },
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "没反应",
+      "intent_raw": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_unresponsive",
+          "intent_normalized": "patient_unresponsive",
+          "score": 0.9,
+          "rule_index": 2
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "叫不醒",
+      "intent_raw": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_unresponsive",
+          "intent_normalized": "patient_unresponsive",
+          "score": 0.9,
+          "rule_index": 2
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "unresponsive",
+      "intent_raw": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_unresponsive",
+          "intent_normalized": "patient_unresponsive",
+          "score": 0.9,
+          "rule_index": 2
+        },
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "还没有反应",
+      "intent_raw": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_unresponsive",
+          "intent_normalized": "patient_unresponsive",
+          "score": 0.9,
+          "rule_index": 2
+        },
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他醒了",
+      "intent_raw": "patient_responsive",
+      "intent_normalized": "patient_responsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "有反应",
+      "intent_raw": "patient_responsive",
+      "intent_normalized": "patient_responsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "会回应",
+      "intent_raw": "patient_responsive",
+      "intent_normalized": "patient_responsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "responsive",
+      "intent_raw": "patient_responsive",
+      "intent_normalized": "patient_responsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "只是偶尔喘一下",
+      "intent_raw": "agonal_breathing",
+      "intent_normalized": "agonal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "agonal_breathing",
+          "intent_normalized": "agonal_breathing",
+          "score": 0.9,
+          "rule_index": 4
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "疑似濒死呼吸",
+      "intent_raw": "agonal_breathing",
+      "intent_normalized": "agonal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "agonal_breathing",
+          "intent_normalized": "agonal_breathing",
+          "score": 0.9,
+          "rule_index": 4
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "只是偶尔点头样呼吸",
+      "intent_raw": "agonal_breathing",
+      "intent_normalized": "agonal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "agonal_breathing",
+          "intent_normalized": "agonal_breathing",
+          "score": 0.9,
+          "rule_index": 4
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "gasping",
+      "intent_raw": "agonal_breathing",
+      "intent_normalized": "agonal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "agonal_breathing",
+          "intent_normalized": "agonal_breathing",
+          "score": 0.9,
+          "rule_index": 4
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他没有呼吸",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他没气了",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "无正常呼吸",
+      "intent_raw": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "normal_breathing",
+          "intent_normalized": "normal_breathing",
+          "score": 0.9,
+          "rule_index": 6
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "胸口没有起伏",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "no breathing",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "呼吸不正常",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他有正常呼吸",
+      "intent_raw": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "normal_breathing",
+          "intent_normalized": "normal_breathing",
+          "score": 0.9,
+          "rule_index": 6
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "正常呼吸",
+      "intent_raw": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "normal_breathing",
+          "intent_normalized": "normal_breathing",
+          "score": 0.9,
+          "rule_index": 6
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "breathing normally",
+      "intent_raw": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "normal_breathing",
+          "intent_normalized": "normal_breathing",
+          "score": 0.9,
+          "rule_index": 6
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他醒过来了",
+      "intent_raw": "patient_recovered",
+      "intent_normalized": "patient_recovered",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_recovered",
+          "intent_normalized": "patient_recovered",
+          "score": 0.9,
+          "rule_index": 7
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "恢复意识了",
+      "intent_raw": "patient_recovered",
+      "intent_normalized": "patient_recovered",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_recovered",
+          "intent_normalized": "patient_recovered",
+          "score": 0.9,
+          "rule_index": 7
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "缓过来了",
+      "intent_raw": "patient_recovered",
+      "intent_normalized": "patient_recovered",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_recovered",
+          "intent_normalized": "patient_recovered",
+          "score": 0.9,
+          "rule_index": 7
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "活过来了",
+      "intent_raw": "patient_recovered",
+      "intent_normalized": "patient_recovered",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_recovered",
+          "intent_normalized": "patient_recovered",
+          "score": 0.9,
+          "rule_index": 7
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "有意识了",
+      "intent_raw": "patient_recovered",
+      "intent_normalized": "patient_recovered",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_recovered",
+          "intent_normalized": "patient_recovered",
+          "score": 0.9,
+          "rule_index": 7
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他动了",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他有呼吸了",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他睁眼了",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "有脉搏",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "心跳回来了",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "在喘气",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "会动了",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "开始呼吸了",
+      "intent_raw": "signs_of_life",
+      "intent_normalized": "signs_of_life",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我按得对吗",
+      "intent_raw": "ask_cpr_quality",
+      "intent_normalized": "ask_cpr_quality",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_cpr_quality",
+          "intent_normalized": "ask_cpr_quality",
+          "score": 0.9,
+          "rule_index": 9
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我爱的对吗",
+      "intent_raw": "ask_cpr_quality",
+      "intent_normalized": "ask_cpr_quality",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_cpr_quality",
+          "intent_normalized": "ask_cpr_quality",
+          "score": 0.9,
+          "rule_index": 9
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "节奏对吗",
+      "intent_raw": "ask_cpr_quality",
+      "intent_normalized": "ask_cpr_quality",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_cpr_quality",
+          "intent_normalized": "ask_cpr_quality",
+          "score": 0.9,
+          "rule_index": 9
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "质量怎么样",
+      "intent_raw": "ask_cpr_quality",
+      "intent_normalized": "ask_cpr_quality",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_cpr_quality",
+          "intent_normalized": "ask_cpr_quality",
+          "score": 0.9,
+          "rule_index": 9
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我能不能停",
+      "intent_raw": "ask_can_stop",
+      "intent_normalized": "ask_can_stop",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_can_stop",
+          "intent_normalized": "ask_can_stop",
+          "score": 0.9,
+          "rule_index": 10
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我们就一直按吗",
+      "intent_raw": "ask_can_stop",
+      "intent_normalized": "ask_can_stop",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_can_stop",
+          "intent_normalized": "ask_can_stop",
+          "score": 0.9,
+          "rule_index": 10
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "还要继续按吗",
+      "intent_raw": "ask_can_stop",
+      "intent_normalized": "ask_can_stop",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_can_stop",
+          "intent_normalized": "ask_can_stop",
+          "score": 0.9,
+          "rule_index": 10
+        },
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "按到什么时候",
+      "intent_raw": "ask_can_stop",
+      "intent_normalized": "ask_can_stop",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_can_stop",
+          "intent_normalized": "ask_can_stop",
+          "score": 0.9,
+          "rule_index": 10
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "AED 来了",
+      "intent_raw": "aed_available",
+      "intent_normalized": "aed_available",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "aed_available",
+          "intent_normalized": "aed_available",
+          "score": 0.9,
+          "rule_index": 11
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "自动体外除颤器到了",
+      "intent_raw": "aed_available",
+      "intent_normalized": "aed_available",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "aed_available",
+          "intent_normalized": "aed_available",
+          "score": 0.9,
+          "rule_index": 11
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "除颤仪拿来了",
+      "intent_raw": "aed_available",
+      "intent_normalized": "aed_available",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "aed_available",
+          "intent_normalized": "aed_available",
+          "score": 0.9,
+          "rule_index": 11
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "AED 和按压怎么交替",
+      "intent_raw": "ask_aed_cpr_alternation",
+      "intent_normalized": "ask_aed_cpr_alternation",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_aed_cpr_alternation",
+          "intent_normalized": "ask_aed_cpr_alternation",
+          "score": 0.9,
+          "rule_index": 12
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "按压和 AED 怎么配合",
+      "intent_raw": "ask_aed_cpr_alternation",
+      "intent_normalized": "ask_aed_cpr_alternation",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_aed_cpr_alternation",
+          "intent_normalized": "ask_aed_cpr_alternation",
+          "score": 0.9,
+          "rule_index": 12
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "AED 怎么用",
+      "intent_raw": "ask_aed_help",
+      "intent_normalized": "ask_aed_help",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_aed_help",
+          "intent_normalized": "ask_aed_help",
+          "score": 0.9,
+          "rule_index": 13
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "intent_raw": "ask_aed_help",
+      "intent_normalized": "ask_aed_help",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_aed_help",
+          "intent_normalized": "ask_aed_help",
+          "score": 0.9,
+          "rule_index": 13
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "电击器怎么贴",
+      "intent_raw": "ask_aed_help",
+      "intent_normalized": "ask_aed_help",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_aed_help",
+          "intent_normalized": "ask_aed_help",
+          "score": 0.9,
+          "rule_index": 13
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "下一步做什么",
+      "intent_raw": "ask_next_step",
+      "intent_normalized": "ask_next_step",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_next_step",
+          "intent_normalized": "ask_next_step",
+          "score": 0.9,
+          "rule_index": 14
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "接下来呢",
+      "intent_raw": "ask_next_step",
+      "intent_normalized": "ask_next_step",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_next_step",
+          "intent_normalized": "ask_next_step",
+          "score": 0.9,
+          "rule_index": 14
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "现在怎么办",
+      "intent_raw": "ask_next_step",
+      "intent_normalized": "ask_next_step",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_next_step",
+          "intent_normalized": "ask_next_step",
+          "score": 0.9,
+          "rule_index": 14
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "然后呢",
+      "intent_raw": "ask_next_step",
+      "intent_normalized": "ask_next_step",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_next_step",
+          "intent_normalized": "ask_next_step",
+          "score": 0.9,
+          "rule_index": 14
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "要不要打120",
+      "intent_raw": "ask_emergency_call",
+      "intent_normalized": "ask_emergency_call",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_emergency_call",
+          "intent_normalized": "ask_emergency_call",
+          "score": 0.9,
+          "rule_index": 15
+        },
+        {
+          "intent_raw": "emergency_called",
+          "intent_normalized": "emergency_called",
+          "score": 0.9,
+          "rule_index": 16
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "需不需要打120",
+      "intent_raw": "ask_emergency_call",
+      "intent_normalized": "ask_emergency_call",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_emergency_call",
+          "intent_normalized": "ask_emergency_call",
+          "score": 0.9,
+          "rule_index": 15
+        },
+        {
+          "intent_raw": "emergency_called",
+          "intent_normalized": "emergency_called",
+          "score": 0.9,
+          "rule_index": 16
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "120要不要打",
+      "intent_raw": "ask_emergency_call",
+      "intent_normalized": "ask_emergency_call",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_emergency_call",
+          "intent_normalized": "ask_emergency_call",
+          "score": 0.9,
+          "rule_index": 15
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "急救电话要不要打",
+      "intent_raw": "ask_emergency_call",
+      "intent_normalized": "ask_emergency_call",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_emergency_call",
+          "intent_normalized": "ask_emergency_call",
+          "score": 0.9,
+          "rule_index": 15
+        },
+        {
+          "intent_raw": "emergency_called",
+          "intent_normalized": "emergency_called",
+          "score": 0.9,
+          "rule_index": 16
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我已经打了120",
+      "intent_raw": "emergency_called",
+      "intent_normalized": "emergency_called",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "emergency_called",
+          "intent_normalized": "emergency_called",
+          "score": 0.9,
+          "rule_index": 16
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "拨打120",
+      "intent_raw": "emergency_called",
+      "intent_normalized": "emergency_called",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "emergency_called",
+          "intent_normalized": "emergency_called",
+          "score": 0.9,
+          "rule_index": 16
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "已拨打 120",
+      "intent_raw": "emergency_called",
+      "intent_normalized": "emergency_called",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "emergency_called",
+          "intent_normalized": "emergency_called",
+          "score": 0.9,
+          "rule_index": 16
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "急救电话打通了",
+      "intent_raw": "emergency_called",
+      "intent_normalized": "emergency_called",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "emergency_called",
+          "intent_normalized": "emergency_called",
+          "score": 0.9,
+          "rule_index": 16
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "准备好了",
+      "intent_raw": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我好了",
+      "intent_raw": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        },
+        {
+          "intent_raw": "step_done",
+          "intent_normalized": "step_done",
+          "score": 0.9,
+          "rule_index": 20
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "开始胸外按压",
+      "intent_raw": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "怎么按压",
+      "intent_raw": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "继续按",
+      "intent_raw": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "120 到了",
+      "intent_raw": "paramedics_arrived",
+      "intent_normalized": "paramedics_arrived",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "paramedics_arrived",
+          "intent_normalized": "paramedics_arrived",
+          "score": 0.9,
+          "rule_index": 18
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "救护车到了",
+      "intent_raw": "paramedics_arrived",
+      "intent_normalized": "paramedics_arrived",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "paramedics_arrived",
+          "intent_normalized": "paramedics_arrived",
+          "score": 0.9,
+          "rule_index": 18
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "医护人员赶到了",
+      "intent_raw": "paramedics_arrived",
+      "intent_normalized": "paramedics_arrived",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "paramedics_arrived",
+          "intent_normalized": "paramedics_arrived",
+          "score": 0.9,
+          "rule_index": 18
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "急救员来了",
+      "intent_raw": "paramedics_arrived",
+      "intent_normalized": "paramedics_arrived",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "paramedics_arrived",
+          "intent_normalized": "paramedics_arrived",
+          "score": 0.9,
+          "rule_index": 18
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "按了30次",
+      "intent_raw": "compressions_reported",
+      "intent_normalized": "compressions_reported",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "compressions_reported",
+          "intent_normalized": "compressions_reported",
+          "score": 0.9,
+          "rule_index": 19
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "已经按了",
+      "intent_raw": "compressions_reported",
+      "intent_normalized": "compressions_reported",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "compressions_reported",
+          "intent_normalized": "compressions_reported",
+          "score": 0.9,
+          "rule_index": 19
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "按完了",
+      "intent_raw": "compressions_reported",
+      "intent_normalized": "compressions_reported",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "compressions_reported",
+          "intent_normalized": "compressions_reported",
+          "score": 0.9,
+          "rule_index": 19
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "压了三十",
+      "intent_raw": "compressions_reported",
+      "intent_normalized": "compressions_reported",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "compressions_reported",
+          "intent_normalized": "compressions_reported",
+          "score": 0.9,
+          "rule_index": 19
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "放好了",
+      "intent_raw": "step_done",
+      "intent_normalized": "step_done",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "step_done",
+          "intent_normalized": "step_done",
+          "score": 0.9,
+          "rule_index": 20
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "明白了",
+      "intent_raw": "step_done",
+      "intent_normalized": "step_done",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "step_done",
+          "intent_normalized": "step_done",
+          "score": 0.9,
+          "rule_index": 20
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "知道了",
+      "intent_raw": "step_done",
+      "intent_normalized": "step_done",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "step_done",
+          "intent_normalized": "step_done",
+          "score": 0.9,
+          "rule_index": 20
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "好了",
+      "intent_raw": "step_done",
+      "intent_normalized": "step_done",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "step_done",
+          "intent_normalized": "step_done",
+          "score": 0.9,
+          "rule_index": 20
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "搞定了",
+      "intent_raw": "step_done",
+      "intent_normalized": "step_done",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "step_done",
+          "intent_normalized": "step_done",
+          "score": 0.9,
+          "rule_index": 20
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "救护车还没到",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "120还没来",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "急救员还没到我该注意什么？",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "救护车来之前我还需要留意什么？",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "120 来以前我还要做什么？",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "救护车在路上",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "医护还未到达",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "the ambulance hasn't arrived",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "急救人员到了",
+      "intent_raw": "paramedics_arrived",
+      "intent_normalized": "paramedics_arrived",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "paramedics_arrived",
+          "intent_normalized": "paramedics_arrived",
+          "score": 0.9,
+          "rule_index": 18
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "患者有没有反应",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "有没有反应",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "是否有反应",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "有反应吗",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "有反应么",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "有反应嘛",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "有反应没有",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "还有没有反应",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "没有反应吗",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "没反应吗",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "无反应吗",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": true
+    },
+    {
+      "transcript": "没有反应",
+      "intent_raw": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_unresponsive",
+          "intent_normalized": "patient_unresponsive",
+          "score": 0.9,
+          "rule_index": 2
+        },
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他没有反应了",
+      "intent_raw": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "patient_unresponsive",
+          "intent_normalized": "patient_unresponsive",
+          "score": 0.9,
+          "rule_index": 2
+        },
+        {
+          "intent_raw": "patient_responsive",
+          "intent_normalized": "patient_responsive",
+          "score": 0.9,
+          "rule_index": 3
+        },
+        {
+          "intent_raw": "signs_of_life",
+          "intent_normalized": "signs_of_life",
+          "score": 0.9,
+          "rule_index": 8
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "除颤仪来了还要继续按吗",
+      "intent_raw": "ask_can_stop",
+      "intent_normalized": "ask_can_stop",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_can_stop",
+          "intent_normalized": "ask_can_stop",
+          "score": 0.9,
+          "rule_index": 10
+        },
+        {
+          "intent_raw": "aed_available",
+          "intent_normalized": "aed_available",
+          "score": 0.9,
+          "rule_index": 11
+        },
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "AED来了我按得对吗",
+      "intent_raw": "ask_cpr_quality",
+      "intent_normalized": "ask_cpr_quality",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_cpr_quality",
+          "intent_normalized": "ask_cpr_quality",
+          "score": 0.9,
+          "rule_index": 9
+        },
+        {
+          "intent_raw": "aed_available",
+          "intent_normalized": "aed_available",
+          "score": 0.9,
+          "rule_index": 11
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "除颤仪在哪还要一直按吗",
+      "intent_raw": "ask_can_stop",
+      "intent_normalized": "ask_can_stop",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_can_stop",
+          "intent_normalized": "ask_can_stop",
+          "score": 0.9,
+          "rule_index": 10
+        },
+        {
+          "intent_raw": "ask_aed_help",
+          "intent_normalized": "ask_aed_help",
+          "score": 0.9,
+          "rule_index": 13
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "AED怎么用，我按得对吗",
+      "intent_raw": "ask_cpr_quality",
+      "intent_normalized": "ask_cpr_quality",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_cpr_quality",
+          "intent_normalized": "ask_cpr_quality",
+          "score": 0.9,
+          "rule_index": 9
+        },
+        {
+          "intent_raw": "ask_aed_help",
+          "intent_normalized": "ask_aed_help",
+          "score": 0.9,
+          "rule_index": 13
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "自动体外除颤器到了，能不能停",
+      "intent_raw": "ask_can_stop",
+      "intent_normalized": "ask_can_stop",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "ask_can_stop",
+          "intent_normalized": "ask_can_stop",
+          "score": 0.9,
+          "rule_index": 10
+        },
+        {
+          "intent_raw": "aed_available",
+          "intent_normalized": "aed_available",
+          "score": 0.9,
+          "rule_index": 11
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "   ",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "\n\t ",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "完全不相关的一句话",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "  他没有呼吸  ",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我准备好了",
+      "intent_raw": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "continue_cpr",
+          "intent_normalized": "continue_cpr",
+          "score": 0.9,
+          "rule_index": 17
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "AED",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "有呼吸吗",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他是不是还有呼吸",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "有 没 有 呼吸",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "这算不算正常呼吸",
+      "intent_raw": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "normal_breathing",
+          "intent_normalized": "normal_breathing",
+          "score": 0.9,
+          "rule_index": 6
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "胸口起伏吗",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "像点头样呼吸",
+      "intent_raw": "agonal_breathing",
+      "intent_normalized": "agonal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "agonal_breathing",
+          "intent_normalized": "agonal_breathing",
+          "score": 0.9,
+          "rule_index": 4
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "他能正常喘气",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "没正常呼吸",
+      "intent_raw": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "normal_breathing",
+          "intent_normalized": "normal_breathing",
+          "score": 0.9,
+          "rule_index": 6
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "没 有 正常呼吸",
+      "intent_raw": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "normal_breathing",
+          "intent_normalized": "normal_breathing",
+          "score": 0.9,
+          "rule_index": 6
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "停止呼吸",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "not breathing",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "看不到胸部起伏",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "腹部不动",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "胸口有起伏",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "呼吸正常",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "呼吸平稳",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "胸口有规律起伏",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "能看到胸部动",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "看到腹部起伏",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "有点动",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我不确定他还有没有呼吸",
+      "intent_raw": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "score": 0.9,
+      "candidates": [
+        {
+          "intent_raw": "no_normal_breathing",
+          "intent_normalized": "no_normal_breathing",
+          "score": 0.9,
+          "rule_index": 5
+        }
+      ],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "看不清起伏",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "呼吸说不准",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "好像有起伏",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    },
+    {
+      "transcript": "我不确定该怎么办",
+      "intent_raw": null,
+      "intent_normalized": null,
+      "score": 0,
+      "candidates": [],
+      "is_response_check_question": false
+    }
+  ],
+  "resolved": [
+    {
+      "transcript": "我看不太清楚他有没有呼吸",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "no_normal_breathing",
+      "classification_intent": "no_normal_breathing",
+      "intent_normalized": "clarify_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "clarify_breathing",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "uncertain_breathing_claim",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "uncertain_breathing_claim"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他好像没有呼吸吧",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "no_normal_breathing",
+      "classification_intent": "no_normal_breathing",
+      "intent_normalized": "clarify_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "clarify_breathing",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "uncertain_breathing_claim",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "uncertain_breathing_claim"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他是不是没有呼吸",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "no_normal_breathing",
+      "classification_intent": "no_normal_breathing",
+      "intent_normalized": "clarify_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "clarify_breathing",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "uncertain_breathing_claim",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "uncertain_breathing_claim"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "有没有呼吸",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "no_normal_breathing",
+      "classification_intent": "no_normal_breathing",
+      "intent_normalized": "clarify_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "clarify_breathing",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "uncertain_breathing_claim",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "uncertain_breathing_claim"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "没有呼吸但是有点动",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "no_normal_breathing",
+      "classification_intent": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "normal_breathing": {
+          "value": false,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "no_normal_breathing",
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "regex_confident",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他没有呼吸",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "no_normal_breathing",
+      "classification_intent": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "normal_breathing": {
+          "value": false,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "no_normal_breathing",
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "regex_confident",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他没气了",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "no_normal_breathing",
+      "classification_intent": "no_normal_breathing",
+      "intent_normalized": "no_normal_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "normal_breathing": {
+          "value": false,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "no_normal_breathing",
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "regex_confident",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他好像只是偶尔喘一下",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "agonal_breathing",
+      "classification_intent": "agonal_breathing",
+      "intent_normalized": "agonal_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "agonal_breathing": {
+          "value": true,
+          "confidence": 0.9
+        },
+        "normal_breathing": {
+          "value": false,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "agonal_breathing",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "uncertain_or_contrastive_text",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "uncertain_or_contrastive_text"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "好像没有呼吸、偶尔喘一下",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "agonal_breathing",
+      "classification_intent": "agonal_breathing",
+      "intent_normalized": "agonal_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "agonal_breathing": {
+          "value": true,
+          "confidence": 0.9
+        },
+        "normal_breathing": {
+          "value": false,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "agonal_breathing",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_ambiguous",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_ambiguous"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他好像有正常呼吸",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": "normal_breathing",
+      "classification_intent": "normal_breathing",
+      "intent_normalized": "normal_breathing",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "normal_breathing": {
+          "value": true,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "normal_breathing",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "uncertain_or_contrastive_text",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "uncertain_or_contrastive_text"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他没有反应",
+      "stage": "S2_CHECK_RESPONSE",
+      "intent_raw": "patient_unresponsive",
+      "classification_intent": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "responsive": {
+          "value": false,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "patient_unresponsive",
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "regex_confident",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "准备好了",
+      "stage": "S6_CPR_READY",
+      "intent_raw": "continue_cpr",
+      "classification_intent": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "我好了",
+      "stage": "S6_CPR_READY",
+      "intent_raw": "continue_cpr",
+      "classification_intent": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_ambiguous"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "我们准备好了",
+      "stage": "S6_CPR_READY",
+      "intent_raw": "continue_cpr",
+      "classification_intent": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "好",
+      "stage": "S6_CPR_READY",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "好的",
+      "stage": "S5_CALL_EMERGENCY",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "可以",
+      "stage": "S6_CPR_READY",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "来吧",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": "continue_cpr",
+      "classification_intent": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "开始吧",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": "continue_cpr",
+      "classification_intent": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "rule_flow_fast_path",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "flow_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "rule_flow_fast_path",
+        "escalated": false,
+        "escalation_reason": "flow_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "好",
+      "stage": "S2_CHECK_RESPONSE",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "准备好了",
+      "stage": "S1_SCENE_SAFE",
+      "intent_raw": "continue_cpr",
+      "classification_intent": "continue_cpr",
+      "intent_normalized": "continue_cpr",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "continue_cpr",
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "regex_confident",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "好的",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "aed_available",
+      "confidence": 0.9,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "aed_available",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "aed_available",
+        "score": 0.9,
+        "keyword_cost": 0.1
+      }
+    },
+    {
+      "transcript": "出差仪到了怎么用",
+      "stage": "S8_ASSISTANCE",
+      "intent_raw": "aed_available",
+      "classification_intent": "aed_available",
+      "intent_normalized": "aed_available",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "aed_available",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_ambiguous",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_ambiguous"
+      },
+      "phonetic": {
+        "intent": "aed_available",
+        "score": 0.9,
+        "keyword_cost": 0.1
+      }
+    },
+    {
+      "transcript": "出柴疑来了怎么办",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "aed_available",
+      "confidence": 0.9,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "aed_available",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "aed_available",
+        "score": 0.9,
+        "keyword_cost": 0.1
+      }
+    },
+    {
+      "transcript": "数差异怎么用",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "ask_aed_help",
+      "confidence": 0.8333,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "ask_aed_help",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "ask_aed_help",
+        "score": 0.8333,
+        "keyword_cost": 0.1667
+      }
+    },
+    {
+      "transcript": "心脏起搏器来了",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "aed_available",
+      "confidence": 1,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "aed_available",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "aed_available",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "出差移和按压怎么交替",
+      "stage": "S8_ASSISTANCE",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "ask_aed_cpr_alternation",
+      "confidence": 0.9,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "ask_aed_cpr_alternation",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "ask_aed_cpr_alternation",
+        "score": 0.9,
+        "keyword_cost": 0.1
+      }
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "ask_cpr_quality",
+      "confidence": 1,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "ask_cpr_quality",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "ask_cpr_quality",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "ask_can_stop",
+      "confidence": 1,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "ask_can_stop",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "ask_can_stop",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": "ask_emergency_call",
+      "confidence": 1,
+      "source": "phonetic_fuzzy",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "ask_emergency_call",
+        "source": "phonetic_fuzzy",
+        "escalated": false,
+        "escalation_reason": "phonetic_fuzzy_fast_path",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": {
+        "intent": "ask_emergency_call",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S2_CHECK_RESPONSE",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S1_SCENE_SAFE",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "我有点紧张怎么办",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "继续保持节奏",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "我爱你",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_miss",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_miss"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "除颤仪来了怎么办",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": "aed_available",
+      "classification_intent": "aed_available",
+      "intent_normalized": "aed_available",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": "aed_available",
+        "source": "stt",
+        "escalated": true,
+        "escalation_reason": "regex_ambiguous",
+        "fallback_reason": "nlu_runtime_unavailable"
+      },
+      "escalation": {
+        "escalate": true,
+        "reason": "regex_ambiguous"
+      },
+      "phonetic": {
+        "intent": "aed_available",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "他没有反应",
+      "stage": "S7_CPR_LOOP",
+      "intent_raw": "patient_unresponsive",
+      "classification_intent": "patient_unresponsive",
+      "intent_normalized": "patient_unresponsive",
+      "confidence": 0.9,
+      "source": "regex",
+      "needs_clarification": false,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {
+        "responsive": {
+          "value": false,
+          "confidence": 0.9
+        }
+      },
+      "nlu_on": {
+        "intent_normalized": "patient_unresponsive",
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "regex_confident",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "regex_confident"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "有没有反应",
+      "stage": "S2_CHECK_RESPONSE",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "response_check_question",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "response_check_question",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "response_check_question"
+      },
+      "phonetic": null
+    },
+    {
+      "transcript": "",
+      "stage": "S3_CHECK_BREATHING",
+      "intent_raw": null,
+      "classification_intent": null,
+      "intent_normalized": null,
+      "confidence": 0,
+      "source": "regex",
+      "needs_clarification": true,
+      "escalated": false,
+      "escalation_reason": "nlu_disabled",
+      "slots": {},
+      "nlu_on": {
+        "intent_normalized": null,
+        "source": "stt",
+        "escalated": false,
+        "escalation_reason": "empty_transcript",
+        "fallback_reason": null
+      },
+      "escalation": {
+        "escalate": false,
+        "reason": "empty_transcript"
+      },
+      "phonetic": null
+    }
+  ],
+  "phonetic": [
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S6_CPR_READY",
+      "match": {
+        "intent": "aed_available",
+        "score": 0.9,
+        "keyword_cost": 0.1
+      }
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S7_CPR_LOOP",
+      "match": {
+        "intent": "aed_available",
+        "score": 0.9,
+        "keyword_cost": 0.1
+      }
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S8_ASSISTANCE",
+      "match": {
+        "intent": "aed_available",
+        "score": 0.9,
+        "keyword_cost": 0.1
+      }
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "出差移来了怎么办",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S6_CPR_READY",
+      "match": {
+        "intent": "ask_aed_help",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S7_CPR_LOOP",
+      "match": {
+        "intent": "ask_aed_help",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S8_ASSISTANCE",
+      "match": {
+        "intent": "ask_aed_help",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "除颤仪在哪",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S6_CPR_READY",
+      "match": {
+        "intent": "ask_can_stop",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S7_CPR_LOOP",
+      "match": {
+        "intent": "ask_can_stop",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S8_ASSISTANCE",
+      "match": {
+        "intent": "ask_can_stop",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "能不能婷",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S6_CPR_READY",
+      "match": {
+        "intent": "ask_cpr_quality",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S7_CPR_LOOP",
+      "match": {
+        "intent": "ask_cpr_quality",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S8_ASSISTANCE",
+      "match": {
+        "intent": "ask_cpr_quality",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "我爱的可以吗",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S6_CPR_READY",
+      "match": {
+        "intent": "ask_emergency_call",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S7_CPR_LOOP",
+      "match": {
+        "intent": "ask_emergency_call",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S8_ASSISTANCE",
+      "match": {
+        "intent": "ask_emergency_call",
+        "score": 1,
+        "keyword_cost": 0
+      }
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "急就电话要不要打",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S6_CPR_READY",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S7_CPR_LOOP",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S8_ASSISTANCE",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "他还能不能救回来呀",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S6_CPR_READY",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S7_CPR_LOOP",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S8_ASSISTANCE",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "我去拿除颤仪",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S6_CPR_READY",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S7_CPR_LOOP",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S8_ASSISTANCE",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "在哪里",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S0_INIT",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S1_SCENE_SAFE",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S2_CHECK_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S3_CHECK_BREATHING",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S4_SUSPECTED_ARREST",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S5_CALL_EMERGENCY",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S6_CPR_READY",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S7_CPR_LOOP",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S8_ASSISTANCE",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "S9_HANDOVER",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "MONITOR_RESPONSE",
+      "match": null
+    },
+    {
+      "transcript": "",
+      "stage": "MONITOR_BREATHING",
+      "match": null
+    }
+  ],
+  "breathing_nlu": [
+    {
+      "transcript": "有呼吸吗",
+      "rule": "question",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "他是不是还有呼吸",
+      "rule": "question",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "有 没 有 呼吸",
+      "rule": "question",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "这算不算正常呼吸",
+      "rule": "question",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "胸口起伏吗",
+      "rule": "question",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "他有正常呼吸",
+      "rule": "question_near_miss",
+      "expect": "normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "只是偶尔喘一下",
+      "rule": "agonal",
+      "expect": "agonal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "疑似濒死呼吸",
+      "rule": "agonal",
+      "expect": "agonal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "像点头样呼吸",
+      "rule": "agonal",
+      "expect": "agonal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "gasping",
+      "rule": "agonal",
+      "expect": "agonal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "他能正常喘气",
+      "rule": "agonal_near_miss",
+      "expect": null,
+      "needs_clarification": null
+    },
+    {
+      "transcript": "没正常呼吸",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "没 有 正常呼吸",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "无正常呼吸",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "他没有呼吸",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "他没气了",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "停止呼吸",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "呼吸不正常",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "not breathing",
+      "rule": "absent_normal",
+      "expect": "no_normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "正常呼吸",
+      "rule": "absent_normal_near_miss",
+      "expect": "normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "胸口没有起伏",
+      "rule": "absent_movement",
+      "expect": "normal_breathing_absent",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "看不到胸部起伏",
+      "rule": "absent_movement",
+      "expect": "normal_breathing_absent",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "腹部不动",
+      "rule": "absent_movement",
+      "expect": "normal_breathing_absent",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "胸口有起伏",
+      "rule": "absent_movement_near_miss",
+      "expect": "normal_breathing_present",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "呼吸正常",
+      "rule": "present_normal",
+      "expect": "normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "呼吸平稳",
+      "rule": "present_normal",
+      "expect": "normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "breathing normally",
+      "rule": "present_normal",
+      "expect": "normal_breathing",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "胸口有规律起伏",
+      "rule": "present_movement",
+      "expect": "normal_breathing_present",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "能看到胸部动",
+      "rule": "present_movement",
+      "expect": "normal_breathing_present",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "看到腹部起伏",
+      "rule": "present_movement",
+      "expect": "normal_breathing_present",
+      "needs_clarification": false
+    },
+    {
+      "transcript": "有点动",
+      "rule": "present_movement_near_miss",
+      "expect": null,
+      "needs_clarification": null
+    },
+    {
+      "transcript": "我不确定他还有没有呼吸",
+      "rule": "question",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "看不清起伏",
+      "rule": "uncertain",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "呼吸说不准",
+      "rule": "uncertain",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "好像有起伏",
+      "rule": "uncertain",
+      "expect": "clarify_breathing",
+      "needs_clarification": true
+    },
+    {
+      "transcript": "我不确定该怎么办",
+      "rule": "uncertain_near_miss",
+      "expect": null,
+      "needs_clarification": null
+    },
+    {
+      "transcript": "完全不相关的一句话",
+      "rule": "none",
+      "expect": null,
+      "needs_clarification": null
+    },
+    {
+      "transcript": "",
+      "rule": "none",
+      "expect": null,
+      "needs_clarification": null
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { AgentStage } from "../domain/stages.js";
+import { getCooldownsForSession } from "./throttleChecker.js";
 import { isActionableCprQualityEvent } from "./cprEventGuards.js";
 
 const DEFAULT_SCENARIO = "adult_suspected_cardiac_arrest_cpr";
@@ -13,7 +14,7 @@ const STAGES = Object.freeze({
 export function createInitialSessionState(overrides = {}) {
   const timestamp = overrides.timestamp ?? new Date().toISOString();
 
-  return mergeObjects(
+  const baseState = mergeObjects(
     {
       session_id: overrides.session_id ?? null,
       mode: overrides.mode ?? "demo_assisted",
@@ -98,26 +99,85 @@ export function createInitialSessionState(overrides = {}) {
     },
     overrides,
   );
+
+  // `cooldowns` is exposed as a top-level alias for action_control.cooldowns so
+  // callers (and the cadence tests) can read throttle state off SessionState
+  // directly. It is a non-enumerable getter/setter so it does NOT appear in
+  // JSON.stringify / Object.keys / deepEqual output, keeping the serialized
+  // state shape stable for the conformance corpus and other snapshot tests.
+  installCooldownsAlias(baseState);
+  return baseState;
 }
 
-export function sessionReducer(state, event) {
+function installCooldownsAlias(state) {
+  if (!state || typeof state !== "object") return state;
+  // Avoid re-installing if a getter already exists.
+  const existing = Object.getOwnPropertyDescriptor(state, "cooldowns");
+  if (existing && typeof existing.get === "function") return state;
+
+  Object.defineProperty(state, "cooldowns", {
+    enumerable: false,
+    configurable: true,
+    get() {
+      // Read from the side-channel store so the cooldown records do not appear
+      // in the serialized state shape (which would break conformance snapshots).
+      return getCooldownsForSession(this.session_id);
+    },
+    set(value) {
+      if (!this.action_control) {
+        this.action_control = { active_priority: "normal", cooldowns: {} };
+      }
+      this.action_control.cooldowns = value;
+    },
+  });
+  return state;
+}
+
+// Ensure a state object (which may have been deserialized from JSON without the
+// non-enumerable alias) has the `cooldowns` getter/setter installed.
+function ensureCooldownsAlias(state) {
+  if (!state || typeof state !== "object") return state;
+  const existing = Object.getOwnPropertyDescriptor(state, "cooldowns");
+  if (existing && typeof existing.get === "function") return state;
+  installCooldownsAlias(state);
+  return state;
+}
+
+export { installCooldownsAlias };
+
+// TTL expiry is judged against an injected clock so callers that replay event
+// history (e.g. the voice service's full-history replay) can pin each turn to
+// the time it was *originally* received. Without this, the wall clock would
+// expire old events on every replay and unwind long sessions (issue #13).
+//
+// `options.now` may be either a function (matching the pipeline's `now` shape)
+// or a fixed ISO string. When omitted, the wall clock is used -- preserving the
+// previous behavior for direct callers such as the conformance tests.
+export function sessionReducer(state, event, options = {}) {
   if (!event || typeof event !== "object") {
-    return state ?? createInitialSessionState();
+    const fallback = state ?? createInitialSessionState();
+    installCooldownsAlias(fallback);
+    return fallback;
   }
 
-  const receivedAt = new Date().toISOString();
+  const nowClock = options.now ?? (() => new Date().toISOString());
+  const receivedAt = typeof nowClock === "function" ? nowClock() : nowClock;
   const timestamp = event.timestamp ?? receivedAt;
-  const base = state ?? createInitialSessionState({
-    session_id: event.session_id,
-    mode: event.mode,
-    timestamp,
-  });
+  const base = state
+    ? ensureCooldownsAlias(state)
+    : createInitialSessionState({
+        session_id: event.session_id,
+        mode: event.mode,
+        timestamp,
+      });
 
   if (isExpiredEvent(event, receivedAt)) {
-    return {
+    const expired = {
       ...base,
       last_event: createEventSummary(event, timestamp, "expired"),
     };
+    installCooldownsAlias(expired);
+    return expired;
   }
 
   const next = cloneSessionState(base);
@@ -145,7 +205,7 @@ export const reduceSessionEvent = sessionReducer;
 export const reduceSession = sessionReducer;
 
 function cloneSessionState(state) {
-  return {
+  const next = {
     ...state,
     scope: { ...(state.scope ?? {}) },
     confirmed_facts: {
@@ -170,6 +230,12 @@ function cloneSessionState(state) {
     handover_timeline: [...(state.handover_timeline ?? [])],
     demo_state: { ...(state.demo_state ?? {}) },
   };
+
+  // Re-install the non-enumerable `cooldowns` alias on the cloned state. The
+  // spread above does not copy non-enumerable properties, so without this the
+  // alias would be lost across reducer calls.
+  installCooldownsAlias(next);
+  return next;
 }
 
 function reduceUserIntent(next, event, timestamp) {

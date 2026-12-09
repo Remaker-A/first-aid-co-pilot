@@ -1,0 +1,45 @@
+{
+  "case_id": "routing_phonetic_cpr_quality",
+  "description": "Misheard 我按得可以吗: rescued as ask_cpr_quality.",
+  "expected": {
+    "classify": {
+      "candidates": [],
+      "intent_normalized": null,
+      "intent_raw": null,
+      "score": 0
+    },
+    "is_response_check_question": false,
+    "phonetic": {
+      "intent_normalized": "ask_cpr_quality",
+      "intent_raw": "ask_cpr_quality",
+      "keyword_cost": 0,
+      "score": 1
+    },
+    "resolved": {
+      "confidence": 1,
+      "escalated": false,
+      "escalation_reason": "phonetic_fuzzy_fast_path",
+      "intent_normalized": "ask_cpr_quality",
+      "intent_raw": "ask_cpr_quality",
+      "needs_clarification": false,
+      "slots": {},
+      "source": "phonetic_fuzzy"
+    }
+  },
+  "input": {
+    "stage": "S7_CPR_LOOP",
+    "transcript": "我爱的可以吗"
+  },
+  "kind": "intent_routing",
+  "schema_version": "firstaid_conformance.v1",
+  "tags": [
+    "routing",
+    "phonetic"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

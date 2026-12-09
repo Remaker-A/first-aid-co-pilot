@@ -1,0 +1,124 @@
+{
+  "action": {
+    "action_id": "act_fixture_ui_tts_response_check",
+    "haptic": {
+      "enabled": false
+    },
+    "intent": "ask_response_check",
+    "log_event": {
+      "detail": "ask_response_check",
+      "intent": "ask_response_check",
+      "log_event_id": "log_fixture_ui_tts_response_check",
+      "metadata": {
+        "fixture": true
+      },
+      "reason_codes": [
+        "response_unknown"
+      ],
+      "schema_version": "log_event.v0.1",
+      "session_id": "sess_android_fixture",
+      "source": "gemma_agent",
+      "stage": "S2_CHECK_RESPONSE",
+      "timestamp": "2026-06-03T20:30:01+08:00",
+      "type": "dialogue_prompt"
+    },
+    "min_interval_ms": 1000,
+    "priority": "normal",
+    "reason_codes": [
+      "response_unknown"
+    ],
+    "schema_version": "guidance_action.v0.1",
+    "session_id": "sess_android_fixture",
+    "source": "gemma_agent",
+    "stage": "S2_CHECK_RESPONSE",
+    "throttle_key": "dialogue.ask_response_check",
+    "timestamp": "2026-06-03T20:30:01+08:00",
+    "tool_actions": [],
+    "ttl_ms": 5000,
+    "tts": {
+      "interrupt_policy": "do_not_interrupt_critical",
+      "speed": "normal",
+      "text": "请大声叫他，并轻拍双肩。",
+      "tone": "calm_firm"
+    },
+    "ui": {
+      "main_text": "检查反应",
+      "primary_button": {
+        "action": "mark_unresponsive",
+        "label": "没有反应"
+      },
+      "quality_score": null,
+      "secondary_text": "呼叫并轻拍双肩",
+      "status_tags": [
+        "呼叫",
+        "拍肩"
+      ]
+    },
+    "visual_overlay": null
+  },
+  "case_id": "dispatch_01_ui_tts_response_check",
+  "description": "Dispatch fixture 01_ui_tts_response_check.json: covers ui, tts.",
+  "expected": {
+    "channels": [
+      "ui",
+      "tts"
+    ],
+    "deliveries": [
+      {
+        "channel": "ui",
+        "payload": {
+          "banner": "info",
+          "fallback": false,
+          "fallback_reason": null,
+          "main_text": "检查反应",
+          "primary_button": {
+            "action": "mark_unresponsive",
+            "label": "没有反应"
+          },
+          "quality_score": null,
+          "secondary_text": "呼叫并轻拍双肩",
+          "status_tags": [
+            "呼叫",
+            "拍肩"
+          ],
+          "visual_overlay": null
+        },
+        "status": "delivered"
+      },
+      {
+        "channel": "tts",
+        "payload": {
+          "interrupt_policy": "do_not_interrupt_critical",
+          "mode": "queue_behind_critical",
+          "priority": "normal",
+          "speed": "normal",
+          "text": "请大声叫他，并轻拍双肩。",
+          "tone": "calm_firm"
+        },
+        "status": "delivered"
+      }
+    ],
+    "expected_android_channels": [
+      "ui",
+      "tts",
+      "log"
+    ],
+    "fallback": false,
+    "unknown_intent": false,
+    "warnings": []
+  },
+  "kind": "dispatch_only",
+  "schema_version": "firstaid_conformance.v1",
+  "source_fixture": "android/app/src/main/assets/fixtures/01_ui_tts_response_check.json",
+  "tags": [
+    "dispatch",
+    "ui",
+    "tts"
+  ],
+  "volatile_fields": [
+    "action_id",
+    "log_event.log_event_id",
+    "rejected_action.action_id",
+    "rejected_action.log_event.log_event_id"
+  ]
+}

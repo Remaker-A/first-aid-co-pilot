@@ -1,0 +1,41 @@
+<style>
+  .arch{max-width:1120px;margin:0 auto}.flow{display:grid;grid-template-columns:1.05fr .18fr 1.2fr .18fr 1.1fr;gap:12px;align-items:center}.col{display:grid;gap:12px}.node{padding:14px 15px;border-radius:17px;background:rgba(16,22,35,.82);border:1px solid rgba(148,163,184,.22);box-shadow:0 10px 25px rgba(0,0,0,.12)}.node h3{font-size:14px;margin:0 0 5px}.node p{font-size:11px;line-height:1.45;color:#98a8bd;margin:0}.node.apple{border-color:rgba(10,132,255,.45);background:rgba(10,132,255,.09)}.node.depth{border-color:rgba(175,82,222,.48);background:rgba(175,82,222,.09)}.node.safe{border-color:rgba(48,209,88,.4);background:rgba(48,209,88,.07)}.node.ui{border-color:rgba(255,214,10,.42);background:rgba(255,214,10,.07)}.tag{display:inline-block;padding:3px 6px;border-radius:999px;font-size:8px;font-weight:700;margin-bottom:7px;background:rgba(255,255,255,.09);color:#cbd5e1}.arrow{text-align:center;color:#6e86a6;font-size:25px}.branch{display:flex;gap:10px;margin-top:12px}.branch .node{flex:1}.divider{text-align:center;font-size:10px;color:#70839e;letter-spacing:.1em;margin:19px 0 12px}.guardrail{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.guard{padding:12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);font-size:11px;color:#a5b3c6;line-height:1.45}.guard b{display:block;color:#f2f4f8;margin-bottom:4px}.confirm-arch{margin:20px auto 0;text-align:center;padding:14px;border-radius:16px;border:1px solid rgba(10,132,255,.35);background:rgba(10,132,255,.08);cursor:pointer}.confirm-arch.selected{outline:3px solid #0a84ff}.buttonish{display:inline-block;margin-top:8px;padding:8px 15px;border-radius:999px;color:white;background:#0a84ff;font-size:12px;font-weight:700}@media(max-width:900px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.guardrail{grid-template-columns:1fr}}
+</style>
+
+<div class="arch">
+  <h2>固定支架：2D 身份主线 + 3D/真实深度并行融合</h2>
+  <p class="subtitle">现有 CPR 判断链保持不动；空间数据是一条可降级、只服务 Demo 展示的旁路。</p>
+
+  <div class="flow">
+    <div class="col">
+      <div class="node apple"><span class="tag">CAPTURE</span><h3>后置 LiDAR 深度相机</h3><p>同一个虚拟设备输出 720p RGB 与透视校正后的真实深度。</p></div>
+      <div class="branch">
+        <div class="node"><h3>Video</h3><p>CMSampleBuffer</p></div>
+        <div class="node depth"><h3>Depth</h3><p>AVDepthData</p></div>
+      </div>
+      <div class="node"><h3>AVCaptureDataOutputSynchronizer</h3><p>以 RGB 为主时钟，对齐同一时刻的视频与深度；记录同步差和丢帧原因。</p></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="node"><span class="tag">BOUNDED MAILBOX</span><h3>最新同步帧邮箱</h3><p>最多保留 1 个推理中帧 + 1 个最新待处理帧，旧的 RGB/Depth 对一起释放。</p></div>
+      <div class="node safe"><span class="tag">IDENTITY · EVERY FRAME</span><h3>Vision 2D 多人姿态</h3><p>维持现有候选选择、300 ms 锁定和患者/旁观者隔离；它仍然决定“谁是施救者”。</p></div>
+      <div class="node depth"><span class="tag">SPATIAL · ~10 HZ</span><h3>Vision 3D + AVDepthData</h3><p>在同一同步帧上运行 3D 请求；读取米制关节、相机变换和 measured 深度标志。</p></div>
+      <div class="node"><h3>3D ↔ 已锁定 2D 目标匹配</h3><p>将 3D 关节投影回原图，与已锁定施救者的肩/髋/腕比较；不匹配就拒绝空间数据。</p></div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="node safe"><span class="tag">EXISTING PATH</span><h3>原有 CPR 指标</h3><p>频率、2D 手位、可靠性、质量分数与规则引擎完全沿用，不受 Demo 空间数据影响。</p></div>
+      <div class="node depth"><span class="tag">NEW SPATIAL PATH</span><h3>SpatialMetricsTracker</h3><p>3D 肘角、相机距离、双腕空间轨迹、实验性按压位移和波形；仅保留短时数值窗口。</p></div>
+      <div class="node ui"><span class="tag">APPLE FITNESS / CAMERA</span><h3>指导 ｜ 空间</h3><p>默认“指导”；切到“空间”显示 3D 骨架、深度融合状态、实验性位移和三个辅助指标。</p></div>
+    </div>
+  </div>
+
+  <div class="divider">FAIL-SAFE DEGRADATION</div>
+  <div class="guardrail">
+    <div class="guard"><b>深度暂时丢失</b>状态变为“仅 3D 推断”，立刻隐藏厘米数；2D CPR 指导继续。</div>
+    <div class="guard"><b>3D 对错人或不稳定</b>空间骨架和指标清空，不把患者或旁观者显示成施救者。</div>
+    <div class="guard"><b>手持模式</b>不启动 LiDAR/3D 旁路，继续当前 2D 多人模式，避免性能和身份风险。</div>
+  </div>
+
+  <div class="confirm-arch" data-choice="architecture-approved" onclick="toggleSelect(this)"><b>确认这套架构与数据流</b><br><span style="color:#8fa1b8;font-size:11px">点击确认；若需要改变，请在终端指出哪一段。</span><br><span class="buttonish">采用并行融合架构</span></div>
+</div>
